@@ -321,7 +321,7 @@ const PN = {
   dijous: ["r44", "z2", "c44", "z2", "c44", "z2", "c44", "z2", "z2"]
 };
 const kg = x => String(x).replace(".", ",");
-const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10 y elevaciones de talón 2×10"];
+const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10, elevaciones de talón 2×10 y, después de la técnica, 2-3 progresivos de 40-60 m subiendo al 80-90 %. Unos 25-30 min antes del primer sprint fuerte; con frío, más trote y mallas puestas"];
 const CALMA = ["Vuelta a la calma", "5 min de trote suave"];
 const tecnica = n => ["Técnica", "2×20 m de cada: marcha A, skipping A, dribbles de tobillo" + (n >= 6 ? ", dribbles de gemelo" : "") + (n >= 8 ? ", dribbles de rodilla" : "") + (n >= 7 ? ", skipping B" : "")];
 const PROG = ["Progresivos", "2×40 m, subiendo hasta el 85 %"];
@@ -346,7 +346,7 @@ const PDIV = {
   11: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
   12: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Trineo ligero", "3×15 m con 5 kg, solo si el test de gemelo da al menos el 90 % de la otra pierna"]]
 };
-const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla"];
+const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, elevaciones de talón 2×10, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla. Después, 2-3 progresivos de 40-60 m subiendo al 80-90 %"];
 function diaPista(n, tema) {
   return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + " Apoya bajo el cuerpo: ataca el suelo hacia abajo y atrás, sin alargar la zancada.",
     ex: [ESCALF, tecnica(n), ...(PISTA[n] || []), CALMA, BAAR] };
@@ -609,7 +609,39 @@ function diesPrim(n) {
 }
 function diesDe(n) {
   const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
-  return ambMenjar(d, n);
+  return ambEscalf(ambMenjar(d, n));
+}
+
+/* ---------- Calentamiento y aproximaciones ---------- */
+const CALENT = "10-12 min: 5 min de remo o bici suave hasta sudar un poco; movilidad dinámica 3-4 min (balanceos de pierna, sentadilla profunda con giro, zancada con rotación, círculos de cadera y hombro); puente de glúteo 2×10 y elevaciones de talón a dos piernas 2×10. Sin estiramientos mantenidos";
+const GYM = /Box squat|Hip thrust|Press banca|Dominadas|Fondos|Remo sentado|Prensa|Curl de isquios|Press de hombro/;
+const r25 = x => Math.max(0, Math.round(x / 2.5) * 2.5);
+const fk = x => String(x).replace(".", ",");
+function aproximacio(nom, txt) {
+  if (!/pesad|lastrad|re-test/i.test(nom)) return "";
+  let m;
+  if ((m = txt.match(/con (\d+(?:,\d+)?) kg por lado/))) {
+    const x = parseFloat(m[1].replace(",", "."));
+    return " · Aproximación: barra sola ×8, " + fk(r25(x * 0.5)) + " kg/lado ×4, " + fk(r25(x * 0.8)) + " kg/lado ×2.";
+  }
+  if (/Dominadas|Fondos/.test(nom) && (m = txt.match(/con (\d+(?:,\d+)?) kg/))) {
+    const x = parseFloat(m[1].replace(",", "."));
+    return " · Aproximación: peso corporal ×4, +" + fk(r25(x * 0.5)) + " kg ×2.";
+  }
+  if ((m = txt.match(/a (\d+(?:,\d+)?) kg/))) {
+    const x = parseFloat(m[1].replace(",", ".")), barra = /Box squat|Press banca/.test(nom);
+    const s = [[0.5, 5], [0.7, 3], [0.85, 1]].map(([f, r]) => fk(Math.max(barra ? 20 : 0, r25(x * f))) + " kg ×" + r);
+    return " · Aproximación: " + (barra ? "barra ×8, " : "") + s.join(", ") + ".";
+  }
+  if (/Dominadas|Fondos/.test(nom)) return " · Aproximación: peso corporal ×4 y la mitad del lastre ×2.";
+  return " · Aproximación: 3 series subiendo, al 50 %, 70 % y 85 % de la carga de trabajo, con 5, 3 y 1 repeticiones.";
+}
+function ambEscalf(dies) {
+  dies.forEach(d => {
+    if (d.ex.some(e => GYM.test(e[0]))) d.calent = CALENT;
+    d.ex = d.ex.map(e => { const a = aproximacio(e[0], e[1]); return a ? [e[0], e[1] + a, e[2]] : e; });
+  });
+  return dies;
 }
 
 /* ---------- Comida y suplementos ---------- */
@@ -908,13 +940,14 @@ function pinta() {
       m.innerHTML = "<strong>" + d.titolMenjar + "</strong>" + d.menjar.map(x => "<p><b>" + x[0] + ":</b> " + x[1] + "</p>").join("");
       ll.appendChild(m);
     }
+    const files = d.ex.map((e, ei) => [e, "s" + setmana + "d" + di + "e" + ei]);
+    if (d.calent) files.unshift([["Calentamiento general", d.calent], "s" + setmana + "d" + di + "c"]);
     const actualitza = () => {
-      const k = d.ex.filter((_, ei) => fets["s" + setmana + "d" + di + "e" + ei]).length;
-      sum.querySelector(".compte").textContent = k + " de " + d.ex.length;
-      det.classList.toggle("complet", k === d.ex.length);
+      const k = files.filter(f => fets[f[1]]).length;
+      sum.querySelector(".compte").textContent = k + " de " + files.length;
+      det.classList.toggle("complet", k === files.length);
     };
-    d.ex.forEach((e, ei) => {
-      const id = "s" + setmana + "d" + di + "e" + ei;
+    files.forEach(([e, id]) => {
       const fila = document.createElement("div"); fila.className = "fila";
       const lab = document.createElement("label"); lab.className = "ex" + (e[2] ? " besso-ex" : "");
       const inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = !!fets[id];
