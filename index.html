@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Entreno: pla d'octubre a gener</title>
+<title>Entreno: plan de octubre a julio</title>
+<meta name="claude:search" content="Plan de entrenamiento semana a semana para un velocista máster, de octubre a julio: fuerza, pista, gemelo, comida y suplementos. Cada día es una lista de ejercicios que se marcan como hechos, con campos para apuntar cargas, tests de CMJ y tiempos. Incluye registro de peso y de recuperación diaria con gráfica.">
 <style>
   :root {
     --pista: #1d4e89; --pista-fosc: #153a66; --linia: #ffffff; --fons: #eef2f6;
@@ -15,18 +16,19 @@
     :root:not([data-theme="light"]) { --fons: #0f1724; --carta: #182335; --tinta: #e8edf5; --suau: #9aa8bd; --vora: #2b3a52; --pista: #24609f; --pista-fosc: #12233c; --fet: #58b98d; --vermell: #f08a80; --graf: #8db8ea; }
   }
   :root[data-theme="dark"] { --fons: #0f1724; --carta: #182335; --tinta: #e8edf5; --suau: #9aa8bd; --vora: #2b3a52; --pista: #24609f; --pista-fosc: #12233c; --fet: #58b98d; --vermell: #f08a80; --graf: #8db8ea; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--fons); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fons); color: var(--tinta); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--fons); color: var(--tinta); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
   .titol-font { font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; font-weight: 700; letter-spacing: 0.01em; }
   header { background: var(--pista); color: #fff; padding: 20px 16px 0; }
   header h1 { margin: 0; font-size: 30px; line-height: 1.05; }
   header p { margin: 6px 0 16px; font-size: 14px; opacity: 0.85; }
-  .carrers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #fff; }
-  .carrers button { appearance: none; background: transparent; color: #fff; border: 0; border-right: 2px solid #fff; padding: 10px 4px 12px; font: inherit; text-align: center; cursor: pointer; }
+  .carrers { display: flex; overflow-x: auto; border-top: 2px solid #fff; scrollbar-width: none; }
+  .carrers button { appearance: none; flex: 1 0 74px; background: transparent; color: #fff; border: 0; border-right: 2px solid #fff; padding: 10px 4px 12px; font: inherit; text-align: center; cursor: pointer; }
   .carrers button:last-child { border-right: 0; }
-  .carrers .num { display: block; font-size: 24px; line-height: 1; }
-  .carrers .dates { display: block; font-size: 11px; opacity: 0.9; margin-top: 4px; }
+  .carrers .num { display: block; font-size: 22px; line-height: 1; }
+  .carrers .dates { display: block; font-size: 11px; opacity: 0.9; margin-top: 4px; white-space: nowrap; }
   .carrers button[aria-selected="true"] { background: var(--groc); color: #14213d; }
   button:focus-visible, summary:focus-visible { outline: 3px solid var(--groc); outline-offset: -3px; }
   .setmanes { display: flex; gap: 6px; padding: 10px 12px; background: var(--pista-fosc); overflow-x: auto; }
@@ -39,6 +41,7 @@
   .resum li { margin: 3px 0; }
   details.dia { background: var(--carta); border: 1px solid var(--vora); margin-bottom: 8px; }
   details.dia.avui { border-color: var(--pista); border-width: 2px; }
+  details.dia.carrera { border-left: 6px solid var(--groc); }
   summary { list-style: none; display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   summary .nom { font-size: 20px; min-width: 92px; }
@@ -51,7 +54,7 @@
   label.ex .txt b { font-weight: 600; }
   label.ex .txt span { display: block; font-size: 14px; color: var(--suau); }
   label.ex input:checked + .txt { color: var(--suau); text-decoration: line-through; }
-  label.ex.besso-ex .txt b::after { content: "bessó"; display: inline-block; margin-left: 8px; padding: 0 6px; background: var(--groc); color: #14213d; font-size: 11px; font-weight: 600; vertical-align: 2px; }
+  label.ex.besso-ex .txt b::after { content: "gemelo"; display: inline-block; margin-left: 8px; padding: 0 6px; background: var(--groc); color: #14213d; font-size: 11px; font-weight: 600; vertical-align: 2px; }
   .menjar { border-top: 1px solid var(--vora); padding: 10px 0 6px; font-size: 14px; }
   .menjar strong { display: block; margin-bottom: 4px; color: var(--pista); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .menjar strong { color: #8db8ea; } }
@@ -70,7 +73,7 @@
   .boto { appearance: none; background: var(--pista); color: #fff; border: 0; padding: 10px 14px; font: inherit; cursor: pointer; }
   .boto.sec { background: transparent; color: var(--tinta); border: 1px solid var(--suau); }
   .avis { margin: 8px 0 0; font-size: 14px; color: var(--suau); }
-  input.real { display: block; width: 100%; margin: 0 0 10px 36px; max-width: calc(100% - 36px); padding: 7px 9px; font: inherit; font-size: 14px; border: 1px solid var(--vora); background: var(--fons); color: var(--tinta); }
+  input.real { display: block; width: 100%; margin: 0 0 10px 36px; max-width: calc(100% - 36px); padding: 7px 9px; font: inherit; font-size: 16px; border: 1px solid var(--vora); background: var(--fons); color: var(--tinta); }
   .fila { border-top: 1px solid var(--vora); }
   .fila label.ex { border-top: 0; }
   .peu { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; }
@@ -102,11 +105,11 @@
 </head>
 <body>
 <header>
-  <h1 class="titol-font">Pla d'octubre a gener</h1>
-  <p>Recuperació del bessó, força, tornada a la pista, menjar i suplements.</p>
-  <div class="carrers titol-font" role="tablist" aria-label="Mesos" id="carrers"></div>
+  <h1 class="titol-font">Plan de octubre a julio</h1>
+  <p>Gemelo, fuerza, velocidad y Campeonato de España Máster (2-4 de julio).</p>
+  <div class="carrers titol-font" role="tablist" aria-label="Meses" id="carrers"></div>
 </header>
-<div class="setmanes" role="tablist" aria-label="Setmanes" id="setmanes"></div>
+<div class="setmanes" role="tablist" aria-label="Semanas" id="setmanes"></div>
 
 <main>
   <section class="sessio" id="compte"></section>
@@ -116,73 +119,92 @@
   <div id="dies"></div>
 
   <section class="regles">
-    <h2 class="titol-font">Regles</h2>
-    <h3>Càrregues</h3>
+    <h2 class="titol-font">Reglas</h2>
+    <h3>Cargas</h3>
     <ul>
-      <li>Fes el pes que  marca cada dia. Si no completes les repeticions, repeteix el mateix pes la setmana següent i tota la progressió es retarda una setmana.</li>
-      <li>Els pesos de novembre a gener són una projecció: a final de cada mes es corregeixen amb les xifres reals.</li>
-      <li>Sèries pesades: acaba amb 1-2 repeticions en reserva. Sèries explosives: no es puja el pes, es puja la velocitat.</li>
-      <li>Autoregulació: si les explosives van lentes, fes només una pesada o cap. Escalfament llarg, amb 2-3 sèries d'aproximació ràpides.</li>
-      <li>Flexió de maluc a politja: la setmana 2 es busca la càrrega; després puja una placa cada dues setmanes si completes les repeticions.</li>
-      <li>Descansos: 3 min entre sèries pesades, 2 min entre explosives, 1-2 min en accessoris i bessó.</li>
+      <li>Haz el peso que marca cada día. Si no completas las repeticiones, repite el mismo peso la semana siguiente y toda la progresión se retrasa una semana.</li>
+      <li>Hasta enero los pesos eran una proyección. La semana 18 (1-7 de febrero) es de re-test: desde entonces, las cargas se fijan con lo que apuntes en «Hecho real» y con el re-test, no con la proyección.</li>
+      <li>Series pesadas: acaba con 1-2 repeticiones en reserva. Series explosivas: no se sube el peso, se sube la velocidad.</li>
+      <li>Autorregulación: si las explosivas van lentas, haz solo una serie pesada o ninguna. Calentamiento largo, con 2-3 series de aproximación rápidas.</li>
+      <li>Flexión de cadera en polea: la semana 2 se busca la carga; después sube una placa cada dos semanas si completas las repeticiones.</li>
+      <li>Descansos: 3 min entre series pesadas, 2 min entre explosivas, 1-2 min en accesorios y gemelo.</li>
+      <li>Desde febrero hay una semana de descarga cada cuatro (semanas 18, 22, 26 y 30): una sola serie pesada, menos volumen en pista y tests.</li>
     </ul>
-    <h3>Bessó i pista</h3>
+    <h3>Gemelo y pista</h3>
     <ul>
-      <li>Dolor màxim 3 sobre 10. Si l'endemà al matí està pitjor, torna al pas de la setmana anterior.</li>
-      <li>Octubre: res de trineu, salts amb càrrega ni trail. Ecografia de control abans de la setmana 3.</li>
-      <li>Pista i pliometria, mai en dies seguits. Sabatilles fins a la setmana 6; claus des de la 7, només a les acceleracions.</li>
-      <li>Amb fred, malles llargues i roba d'abric fins a les curses. Si el bessó protesta, repeteix la setmana de pista en lloc d'avançar.</li>
-      <li>Dos dies de pista des de la setmana 8, divendres a la tarda i diumenge al matí, si les pistes de les setmanes 5 a 7 han anat sense molèsties. Si no, continua amb una sola pista fins que el bessó estigui clarament bé.</li>
-      <li>Trail: amb dos dies de pista no hi cap. Només en lloc de la pista de divendres si se suspèn, i de nou a la primavera.</li>
-      <li>Dribbles: cursa d'amplitud mínima, recolzant sota el maluc. El peu passa per sobre del turmell, del bessó o del genoll de l'altra cama.</li>
-      <li>Gambades de cama recta: genolls gairebé estirats, estirant el terra cap enrere. Skips de distància: llargs i baixos, buscant avançar.</li>
-      <li>Test de bessó cada dues setmanes. Gambades i trineu, només si la cama lesionada fa almenys el 90 % de les repeticions de l'altra.</li>
-      <li>Mesura: CMJ cada dimecres i temps dels llançats. Si el CMJ cau més d'un 7 % respecte a la teva mitjana, treu una sèrie pesada.</li>
-      <li>Inflor visible, calor o dolor en repòs al panxell: metge sense esperar.</li>
-      <li>Segona tanda d'isomètrics a la tarda o al vespre, almenys 6 hores després, amb el col·lagen 60 min abans.</li>
+      <li>Dolor máximo 3 sobre 10 en la rehabilitación. En sprint al 95-100 %, máximo 2 sobre 10 y nada al día siguiente. Si al día siguiente por la mañana está peor, vuelve al paso de la semana anterior.</li>
+      <li>Octubre: nada de trineo, saltos con carga ni trail. Ecografía de control antes de la semana 3.</li>
+      <li>Pista y pliometría, nunca en días seguidos. Zapatillas hasta la semana 6; clavos desde la 7, solo en las aceleraciones.</li>
+      <li>Con frío, mallas largas y ropa de abrigo hasta las carreras. Si el gemelo protesta, repite la semana de pista en lugar de avanzar.</li>
+      <li>Dos días de pista desde la semana 8, viernes por la tarde y domingo por la mañana, si las pistas de las semanas 5 a 7 han ido sin molestias. Si no, sigue con una sola pista hasta que el gemelo esté claramente bien.</li>
+      <li>Trail: con dos días de pista no cabe. Solo en lugar de la pista del viernes si se suspende, y de nuevo en primavera.</li>
+      <li>Dribbles: carrera de amplitud mínima, apoyando bajo la cadera. El pie pasa por encima del tobillo, del gemelo o de la rodilla de la otra pierna.</li>
+      <li>Zancadas de pierna recta: rodillas casi estiradas, tirando del suelo hacia atrás. Skips de distancia: largos y bajos, buscando avanzar.</li>
+      <li>Test de gemelo cada dos semanas hasta julio. Zancadas, trineo y sprint al 100 %, solo si la pierna lesionada hace al menos el 90 % de las repeticiones de la otra.</li>
+      <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
+      <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
+      <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
+      <li>Segunda tanda de isométricos por la tarde o por la noche, al menos 6 horas después, con el colágeno 60 min antes.</li>
     </ul>
-    <h3>Menjar</h3>
+    <h3>Competir</h3>
     <ul>
-      <li>Proteïna: uns 110 g cada dia, en tres àpats de 35-40 g. El col·lagen no hi compta.</li>
-      <li>Dèficit en cicles: 3 setmanes de dèficit i 1 de manteniment. Dèficit: uns 1.900 kcal els dies alts i 1.500-1.600 els baixos. Manteniment: uns 2.000 cada dia.</li>
-      <li>Ous: només als esmorzars de cap de setmana, màxim 6 per setmana.</li>
-      <li>La pizza casolana, el vespre abans d'un dia alt: diumenge a l'octubre, dissabte des del novembre. Mitja pizza amb amanida.</li>
-      <li>La setmana 11 és de manteniment: coincideix amb el pic de força i els primers esprints al 100 %.</li>
-      <li>Control: pes mitjà de 7 dies en dejú, plecs mensuals i cintura. Si baixa menys de 150 g per setmana, treu fruits secs; si baixa més de 400 g, afegeix hidrats els dies alts.</li>
+      <li>Para correr una carrera: último test de gemelo con al menos el 90 % de la otra pierna, y al menos dos sesiones al 95 % sin molestias al día siguiente. Si no se cumple, esa carrera se cambia por pista suave.</li>
+      <li>Nunca una sesión dura la víspera de una carrera. El día antes, descanso; dos días antes, activación corta.</li>
+      <li>Fechas: 16 de mayo (FCA), 29 de mayo (FCA), 5 de junio (FCA, opcional), 13 de junio (Campionat de Catalunya) y 2-4 de julio (Campeonato de España). El plazo de marcas acaba el 20 de junio.</li>
+      <li>Si ya tienes la mínima o la repesca, salta la carrera opcional del 5 de junio y entrena.</li>
+      <li>Confirma en la circular de la RFEA de 2027 la mínima, la repesca y el día de tu 100 m, y ajusta la última semana para que la activación caiga dos días antes de tu serie.</li>
     </ul>
-    <h3>Recuperació</h3>
+    <h3>Comida</h3>
     <ul>
-      <li>Readiness cada dia a la mateixa hora, entre mitja hora i una hora abans d'entrenar: com de preparat et sents per rendir avui. Els dies de descans també.</li>
-      <li>Sensacions just després d'entrenar: com t'has sentit a la sessió. No és l'esforç: un passeig pot ser esforç 1 i sensacions dolentes.</li>
-      <li>Basal: mitjana dels últims 90 dies, el teu estat normal. Aguda: mitjana dels últims 7 dies. Tendència: aguda d'avui menys la de fa una setmana.</li>
-      <li>Aguda per sota de la basal i baixant: descàrrega amb una sola sèrie pesada fins que torni a pujar. Per sota però pujant: mantén la càrrega, no l'augmentis.</li>
-      <li>Sensacions clarament per sota del readiness diversos dies seguits: senyal primerenc de fatiga.</li>
+      <li>Proteína: 125-145 g al día (1,7-2,0 g/kg con 73 kg), en cuatro tomas de 30-40 g: desayuno, comida, merienda y cena. El colágeno no cuenta.</li>
+      <li>Déficit en ciclos: 3 semanas de déficit y 1 de mantenimiento, alineado con las descargas. Déficit: unos 1.900 kcal los días altos y 1.500-1.600 los bajos. Mantenimiento: unos 2.000 cada día.</li>
+      <li>Último déficit: semanas 23-25 (marzo). Desde el 29 de marzo, mantenimiento hasta el Campeonato: se llega a las carreras sin restricción.</li>
+      <li>Huevos: solo en los desayunos de fin de semana, máximo 6 por semana.</li>
+      <li>La pizza casera, la noche antes de un día alto: domingo en octubre, sábado desde noviembre. Media pizza con ensalada.</li>
+      <li>La semana 11 es de mantenimiento: coincide con el pico de fuerza y los primeros sprints al 100 %.</li>
+      <li>Control: peso medio de 7 días en ayunas, pliegues mensuales y cintura. Si baja menos de 150 g por semana, quita frutos secos; si baja más de 400 g, añade hidratos los días altos.</li>
     </ul>
-    <h3>FMD i salut</h3>
+    <h3>Recuperación</h3>
     <ul>
-      <li>FMD de l'1 al 5 de gener: descans total, només estiraments i caminades suaus. Sal des del primer dia.</li>
-      <li>Omega-3: les dues càpsules no han de sumar més d'1 g d'EPA i DHA.</li>
-      <li>Analítica al gener amb cistatina C, avisant que prens creatina.</li>
+      <li>Readiness cada día a la misma hora, entre media hora y una hora antes de entrenar: cómo de preparado te sientes para rendir hoy. Los días de descanso también.</li>
+      <li>Sensaciones justo después de entrenar: cómo te has sentido en la sesión. No es el esfuerzo: un paseo puede ser esfuerzo 1 y sensaciones malas.</li>
+      <li>Basal: media de los últimos 90 días, tu estado normal. Aguda: media de los últimos 7 días. Tendencia: aguda de hoy menos la de hace una semana.</li>
+      <li>Aguda por debajo de la basal y bajando: descarga con una sola serie pesada hasta que vuelva a subir. Por debajo pero subiendo: mantén la carga, no la aumentes.</li>
+      <li>Sensaciones claramente por debajo del readiness varios días seguidos: señal temprana de fatiga.</li>
+    </ul>
+    <h3>FMD y salud</h3>
+    <ul>
+      <li>FMD del 1 al 5 de enero: descanso total, solo estiramientos y paseos suaves. Sal desde el primer día.</li>
+      <li>El 6 de enero no cuenta para las tendencias: el peso y el CMJ salen bajos por la FMD.</li>
+      <li>Omega-3: las dos cápsulas no deben sumar más de 1 g de EPA y DHA.</li>
+      <li>Analítica en enero con cistatina C, avisando de que tomas creatina.</li>
     </ul>
   </section>
 
   <div class="peu">
     <span class="estat" id="estat"></span>
-    <button class="reinicia" id="reinicia">Desmarca aquesta setmana</button>
+    <button class="reinicia" id="reinicia">Desmarca esta semana</button>
   </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const INICI = new Date(2026, 9, 5);
-const MESOS = ["gen", "feb", "mar", "abr", "mai", "jun", "jul", "ago", "set", "oct", "nov", "des"];
+const ULTIMA = 39;
+const CAMPEONATO = new Date(2027, 6, 2);
+const MESOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const GRUPS = [
-  { nom: "Oct", sub: "Recuperació", setmanes: [1, 2, 3, 4] },
-  { nom: "Nov", sub: "Força i pista", setmanes: [5, 6, 7, 8] },
-  { nom: "Des", sub: "Pic de força", setmanes: [9, 10, 11, 12, 13] },
-  { nom: "Gen", sub: "FMD i potència", setmanes: [14, 15, 16, 17] }
+  { nom: "Oct", sub: "Recuperación", setmanes: [1, 2, 3, 4] },
+  { nom: "Nov", sub: "Fuerza y pista", setmanes: [5, 6, 7, 8] },
+  { nom: "Dic", sub: "Pico de fuerza", setmanes: [9, 10, 11, 12, 13] },
+  { nom: "Ene", sub: "FMD y potencia", setmanes: [14, 15, 16, 17] },
+  { nom: "Feb", sub: "Velocidad máx.", setmanes: [18, 19, 20, 21] },
+  { nom: "Mar", sub: "Velocidad esp.", setmanes: [22, 23, 24, 25, 26] },
+  { nom: "Abr", sub: "100 m", setmanes: [27, 28, 29, 30] },
+  { nom: "May", sub: "Carreras", setmanes: [31, 32, 33, 34, 35] },
+  { nom: "Jun", sub: "Campeonatos", setmanes: [36, 37, 38, 39] }
 ];
-const MANT = [4, 8, 11, 12, 13, 14];
+const MANT = [4, 8, 11, 12, 13, 14, 18, 22, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
 const F = "fmd", T = "trans";
 function altSetmana(n) {
   if (n <= 4) return [1, 1, 0, 1, 1, 0, 0];
@@ -197,311 +219,473 @@ function etiqueta(n) {
     : a.getDate() + " " + MESOS[a.getMonth()] + "–" + b.getDate() + " " + MESOS[b.getMonth()];
 }
 
-const BAAR = ["Isomètrics del protocol Baar", "Com cada dia"];
-const BAAR_FI = ["Isomètrics del protocol Baar", "Al final de la sessió, no entre sèries de cama"];
-const BAAR_T = x => ["Isomètrics del protocol Baar", "Als descansos " + x + ": 30 s per cama i 2 min de descans, 4 vegades"];
+const BAAR = ["Isométricos del protocolo Baar", "Como cada día"];
+const BAAR_FI = ["Isométricos del protocolo Baar", "Al final de la sesión, no entre series de pierna"];
+const BAAR_T = x => ["Isométricos del protocolo Baar", "En los descansos " + x + ": 30 s por pierna y 2 min de descanso, 4 veces"];
 const B = e => [e[0], e[1], true];
 
 const FLEX = {
-  2: "2×8 per cama. Avui busca la càrrega: 8 repeticions amb 2-3 en reserva, i apunta-la", 3: "2×8 per cama amb la càrrega de la setmana 2",
-  4: "2×10 per cama amb la mateixa càrrega", 5: "1×8 per cama amb la mateixa càrrega", 6: "2×8 per cama amb una placa més",
-  7: "2×10 per cama amb la càrrega de la setmana 6", 8: "2×8 per cama amb una placa més", 9: "2×10 per cama amb la càrrega de la setmana 8",
-  10: "2×8 per cama amb una placa més", 11: "2×10 per cama amb la càrrega de la setmana 10", 12: "2×8 per cama amb una placa més",
-  13: "2×8 per cama amb la càrrega de la setmana 12", 15: "2×6 per cama amb la càrrega de la setmana 10, a màxima velocitat"
+  2: "2×8 por pierna. Hoy busca la carga: 8 repeticiones con 2-3 en reserva, y apúntala", 3: "2×8 por pierna con la carga de la semana 2",
+  4: "2×10 por pierna con la misma carga", 5: "1×8 por pierna con la misma carga", 6: "2×8 por pierna con una placa más",
+  7: "2×10 por pierna con la carga de la semana 6", 8: "2×8 por pierna con una placa más", 9: "2×10 por pierna con la carga de la semana 8",
+  10: "2×8 por pierna con una placa más", 11: "2×10 por pierna con la carga de la semana 10", 12: "2×8 por pierna con una placa más",
+  13: "2×8 por pierna con la carga de la semana 12", 15: "2×6 por pierna con la carga de la semana 10, a máxima velocidad"
 };
 FLEX[16] = FLEX[17] = FLEX[15];
-const flexio = n => ["Flexió de maluc a politja", "De peu, corretja al turmell, politja baixa. " + FLEX[n] + ". Puja el genoll explosiu i torna en 2 s"];
+const flexio = n => ["Flexión de cadera en polea", "De pie, correa en el tobillo, polea baja. " + (FLEX[n] || "2×6 por pierna con la carga de la semana 17, a máxima velocidad") + ". Sube la rodilla explosivo y vuelve en 2 s"];
 const EXT = {
-  2: "2×8, pes corporal", 3: "2×10, pes corporal", 4: "2×8 amb 5 kg", 5: "1×8 amb 5 kg", 6: "2×10 amb 5 kg", 7: "2×8 amb 10 kg",
-  8: "2×10 amb 10 kg", 9: "2×8 amb 15 kg", 10: "2×10 amb 15 kg", 11: "2×8 amb 20 kg", 15: "1×8 amb 20 kg"
+  2: "2×8, peso corporal", 3: "2×10, peso corporal", 4: "2×8 con 5 kg", 5: "1×8 con 5 kg", 6: "2×10 con 5 kg", 7: "2×8 con 10 kg",
+  8: "2×10 con 10 kg", 9: "2×8 con 15 kg", 10: "2×10 con 15 kg", 11: "2×8 con 20 kg", 15: "1×8 con 20 kg"
 };
 EXT[12] = EXT[13] = EXT[11]; EXT[16] = EXT[17] = EXT[15];
-const extensio = n => ["Extensió de maluc al banc de 45°", EXT[n] + ". Esquena recta, baixa en 3 s" + (EXT[n].includes("kg") ? "; el disc, contra el pit" : "")];
-const CMJ = ["Test de salt CMJ", "Després de l'escalfament, 3 salts amb les mans als malucs. Mesura'ls amb una app de salt i apunta el millor a «Fet real»"];
-const TEST_BESSO = ["Test de bessó", "Elevacions a una cama fins a la fallada, pes corporal, amb les dues cames. Apunta les repeticions de cada una a «Fet real»", true];
-const SETM_TEST = [2, 4, 6, 8, 10, 12, 16];
-const CRONO = ". Cronometra'ls i apunta el millor temps a «Fet real»";
+const extensio = n => ["Extensión de cadera en banco de 45°", (EXT[n] || "1×8 con 20 kg") + ". Espalda recta, baja en 3 s" + ((EXT[n] || "kg").includes("kg") ? "; el disco, contra el pecho" : "")];
+const CMJ = ["Test de salto CMJ", "Después del calentamiento, 3 saltos con las manos en la cadera. Mídelos con una app de salto y apunta el mejor en «Hecho real»"];
+const TEST_BESSO = ["Test de gemelo", "Elevaciones a una pierna hasta el fallo, peso corporal, con las dos piernas. Apunta las repeticiones de cada una en «Hecho real» (por ejemplo, «izq. 24 / der. 22»)", true];
+const SETM_TEST = [2, 4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 33, 37];
+const CRONO = ". Cronométralos y apunta el mejor tiempo en «Hecho real»";
 
-/* ---------- Octubre (setmanes 1-4) ---------- */
+/* ---------- Octubre (semanas 1-4) ---------- */
 const OCT = [
-  { resum: ["Elevacions a una cama a l'esglaó: 3×12, pes corporal", "Baixa fins a notar estirament sense dolor, pausa d'1 s a baix, sense rebot", "Soli assegut: 3×12 a 25 kg", "Cap impacte"],
-    besso: [["Elevacions a una cama a l'esglaó", "3×12, pes corporal, tempo 3-0-3"], ["Soli assegut a màquina", "3×12 a 25 kg"]],
-    dx: [], ds: [["Rem en zona 2", "40 min, ritme còmode"], ["Mobilitat", "15 min"]] },
-  { resum: ["Elevacions a una cama: 3×8 amb 10 kg, rang complet", "Soli assegut: 3×8 a 35 kg", "Dissabte: caminada en pujada i rem 4×4"],
-    besso: [["Elevacions a una cama a l'esglaó", "3×8 amb 10 kg, rang complet, pausa d'1 s a baix"], ["Soli assegut a màquina", "3×8 a 35 kg"]],
-    dx: [], ds: [["Caminada ràpida en pujada", "20 min", true], ["Rem 4×4", "4 min forts i 3 min suaus, 4 vegades"], ["Mobilitat", "15 min"]] },
-  { resum: ["Elevacions a una cama: 3×8 amb 15 kg", "Soli assegut: 3×8 a 40 kg", "Dimecres: pogos a dues cames i corda", "Dissabte: trot a la gespa 5×1 min"],
-    besso: [["Elevacions a una cama a l'esglaó", "3×8 amb 15 kg"], ["Soli assegut a màquina", "3×8 a 40 kg"]],
-    dx: [["Pogos a dues cames, suaus", "3×10"], ["Corda", "3×30 s, suau"]],
-    ds: [["Trot a la gespa", "5×1 min, caminant 1 min entremig", true], ["Rem en zona 2", "30 min"], ["Mobilitat", "15 min"]] },
-  { resum: ["Elevacions a una cama: 3×6 amb 20 kg", "Soli assegut: 3×8 a 45 kg", "Dimecres: pogos baixos a una cama", "Dissabte: skipping A, trot continu i progressius al 60-70 %"],
-    besso: [["Elevacions a una cama a l'esglaó", "3×6 amb 20 kg"], ["Soli assegut a màquina", "3×8 a 45 kg"]],
-    dx: [["Pogos baixos a una cama", "3×8 per cama"]],
-    ds: [["Skipping A suau", "4×15 m", true], ["Dribbles de turmell", "2×20 m, molt suaus", true], ["Trot continu", "10-15 min", true], ["Progressius de 40 m", "4-6 repeticions al 60-70 %, només si tot va sense dolor", true]] }
+  { resum: ["Elevaciones a una pierna en el escalón: 3×12, peso corporal", "Baja hasta notar estiramiento sin dolor, pausa de 1 s abajo, sin rebote", "Sóleo sentado: 3×12 a 25 kg", "Ningún impacto"],
+    besso: [["Elevaciones a una pierna en el escalón", "3×12, peso corporal, tempo 3-0-3"], ["Sóleo sentado en máquina", "3×12 a 25 kg"]],
+    dx: [], ds: [["Remo en zona 2", "40 min, ritmo cómodo"], ["Movilidad", "15 min"]] },
+  { resum: ["Elevaciones a una pierna: 3×8 con 10 kg, rango completo", "Sóleo sentado: 3×8 a 35 kg", "Sábado: caminata en subida y remo 4×4"],
+    besso: [["Elevaciones a una pierna en el escalón", "3×8 con 10 kg, rango completo, pausa de 1 s abajo"], ["Sóleo sentado en máquina", "3×8 a 35 kg"]],
+    dx: [], ds: [["Caminata rápida en subida", "20 min", true], ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces"], ["Movilidad", "15 min"]] },
+  { resum: ["Elevaciones a una pierna: 3×8 con 15 kg", "Sóleo sentado: 3×8 a 40 kg", "Miércoles: pogos a dos piernas y comba", "Sábado: trote en césped 5×1 min"],
+    besso: [["Elevaciones a una pierna en el escalón", "3×8 con 15 kg"], ["Sóleo sentado en máquina", "3×8 a 40 kg"]],
+    dx: [["Pogos a dos piernas, suaves", "3×10"], ["Comba", "3×30 s, suave"]],
+    ds: [["Trote en césped", "5×1 min, caminando 1 min entre medias", true], ["Remo en zona 2", "30 min"], ["Movilidad", "15 min"]] },
+  { resum: ["Elevaciones a una pierna: 3×6 con 20 kg", "Sóleo sentado: 3×8 a 45 kg", "Miércoles: pogos bajos a una pierna", "Sábado: skipping A, trote continuo y progresivos al 60-70 %"],
+    besso: [["Elevaciones a una pierna en el escalón", "3×6 con 20 kg"], ["Sóleo sentado en máquina", "3×8 a 45 kg"]],
+    dx: [["Pogos bajos a una pierna", "3×8 por pierna"]],
+    ds: [["Skipping A suave", "4×15 m", true], ["Dribbles de tobillo", "2×20 m, muy suaves", true], ["Trote continuo", "10-15 min", true], ["Progresivos de 40 m", "4-6 repeticiones al 60-70 %, solo si todo va sin dolor", true]] }
 ];
 const PO = {
   squat: ["2×5 a 80 kg", "2×6 a 80 kg", "2×5 a 82,5 kg", "2×6 a 82,5 kg"],
-  hip: ["2×6 amb 25 kg per costat", "2×6 amb 27,5 kg per costat", "2×6 amb 30 kg per costat", "2×6 amb 32,5 kg per costat"],
-  premsa: ["2×8 per cama amb 15 kg per costat", "2×8 per cama amb 20 kg per costat", "2×8 per cama amb 25 kg per costat", "2×8 per cama amb 30 kg per costat"],
-  add: ["2×12. Avui busca la càrrega: 12 repeticions amb 3-4 en reserva, i apunta-la", "2×12 amb la càrrega de la setmana 1", "2×12 amb una placa més", "2×12 amb la càrrega de la setmana 3"],
-  domin: ["2×5 amb 15 kg", "2×6 amb 15 kg", "2×5 amb 17,5 kg", "2×6 amb 17,5 kg"],
+  hip: ["2×6 con 25 kg por lado", "2×6 con 27,5 kg por lado", "2×6 con 30 kg por lado", "2×6 con 32,5 kg por lado"],
+  premsa: ["2×8 por pierna con 15 kg por lado", "2×8 por pierna con 20 kg por lado", "2×8 por pierna con 25 kg por lado", "2×8 por pierna con 30 kg por lado"],
+  add: ["2×12. Hoy busca la carga: 12 repeticiones con 3-4 en reserva, y apúntala", "2×12 con la carga de la semana 1", "2×12 con una placa más", "2×12 con la carga de la semana 3"],
+  domin: ["2×5 con 15 kg", "2×6 con 15 kg", "2×5 con 17,5 kg", "2×6 con 17,5 kg"],
   banca: ["2×5 a 70 kg", "2×6 a 70 kg", "2×5 a 72,5 kg", "2×6 a 72,5 kg"],
   rem2: ["2×5 a 70 kg", "2×6 a 70 kg", "2×5 a 75 kg", "2×6 a 75 kg"],
-  bulgara: ["2×8 per cama amb 15 kg", "2×10 per cama amb 15 kg", "2×8 per cama amb 17,5 kg", "2×10 per cama amb 17,5 kg"],
-  curl: ["2×8 a 35 kg, punta del peu estirada", "2×8 a 35 kg, punta del peu estirada", "2×6 a 40 kg, tècnica normal", "2×8 a 40 kg, tècnica normal"],
-  fons: ["2×6 amb 10 kg", "2×5 amb 15 kg", "2×6 amb 15 kg", "2×5 amb 17,5 kg"],
-  rem1: ["2×8 per braç a 25 kg", "2×10 per braç a 25 kg", "2×8 per braç a 30 kg", "2×10 per braç a 30 kg"],
-  espatlla: ["2×8 amb 12,5 kg", "2×10 amb 12,5 kg", "2×8 amb 15 kg", "2×10 amb 15 kg"]
+  bulgara: ["2×8 por pierna con 15 kg", "2×10 por pierna con 15 kg", "2×8 por pierna con 17,5 kg", "2×10 por pierna con 17,5 kg"],
+  curl: ["2×8 a 35 kg, punta del pie estirada", "2×8 a 35 kg, punta del pie estirada", "2×6 a 40 kg, técnica normal", "2×8 a 40 kg, técnica normal"],
+  fons: ["2×6 con 10 kg", "2×5 con 15 kg", "2×6 con 15 kg", "2×5 con 17,5 kg"],
+  rem1: ["2×8 por brazo a 25 kg", "2×10 por brazo a 25 kg", "2×8 por brazo a 30 kg", "2×10 por brazo a 30 kg"],
+  espatlla: ["2×8 con 12,5 kg", "2×10 con 12,5 kg", "2×8 con 15 kg", "2×10 con 15 kg"]
 };
 function diesOct(w) {
   const s = OCT[w], b = s.besso.map(B), dx = s.dx.map(B), n = w + 1;
   return [
-    { nom: "Dilluns", tema: "Cama força i bessó", ex: [
-      ["Box squat balístic", "2×5 a 50 kg"], ["Box squat pesat", PO.squat[w]],
-      ["Hip thrust balístic", "2×5 amb 15 kg per costat"], ["Hip thrust pesat", PO.hip[w]],
-      ["Nòrdics", (n === 1 ? "3×5" : "2×5") + ", pes corporal"], ...(n === 1 ? [] : [extensio(n)]), ["Premsa a una cama", PO.premsa[w] + ". Peu alt, empeny amb el taló"],
-      ["Adductors a màquina", PO.add[w]], ...b, BAAR_FI ] },
-    { nom: "Dimarts", tema: "Tors A", ex: [
-      ["Dominades explosives", "2×5, pes corporal"], ["Dominades amb llast", PO.domin[w]],
-      ["Press banca explosiu", "2×5 a 40 kg"], ["Press banca pesat", PO.banca[w]],
-      ["Rem assegut a dues mans, explosiu", "2×5 a 35 kg"], ["Rem assegut a dues mans, pesat", PO.rem2[w]],
-      ["Core", "3 sèries"], BAAR_T("de la banca i el rem") ] },
-    { nom: "Dimecres", tema: "Bessó, core i rem", ex: [
-      ...b, ...dx, ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirotació", "3 sèries per costat"], ["Rem en zona 2", "35-40 min, ritme còmode, empenyent amb tot el peu"], BAAR ] },
-    { nom: "Dijous", tema: "Cama potència", nota: "Avui sense bessó pesat.", ex: [
-      ["Box squat explosiu", "4×3 a 50 kg"], ["Hip thrust explosiu", "3×5 amb 15 kg per costat"],
-      ["Búlgara", PO.bulgara[w]], ["Curl d'isquiotibials estirat", PO.curl[w]],
-      n === 1 ? ["Flexors de maluc amb goma", "3×8 per cama"] : flexio(n), BAAR_FI ] },
-    { nom: "Divendres", tema: "Tors B i bessó", nota: "Bíceps i tríceps: opcionals, 1-2 sèries al final.", ex: [
-      ["Fons explosius", "2×5, pes corporal"], ["Fons amb llast", PO.fons[w]],
-      ["Rem assegut a una mà", PO.rem1[w]], ["Press d'espatlla amb manuelles", PO.espatlla[w] + ", controlat"],
-      ["Core", "3 sèries"], ...b, BAAR_T("del rem i el press d'espatlla") ] },
-    { nom: "Dissabte", tema: "Cardio, tècnica i mobilitat", ex: [ ...s.ds, BAAR ] },
-    { nom: "Diumenge", tema: "Descans real", nota: "Res de càrrega. Com a molt, una passejada.", ex: [ BAAR ] }
+    { nom: "Lunes", tema: "Pierna fuerza y gemelo", ex: [
+      ["Box squat balístico", "2×5 a 50 kg"], ["Box squat pesado", PO.squat[w]],
+      ["Hip thrust balístico", "2×5 con 15 kg por lado"], ["Hip thrust pesado", PO.hip[w]],
+      ["Nórdicos", (n === 1 ? "3×5" : "2×5") + ", peso corporal"], ...(n === 1 ? [] : [extensio(n)]), ["Prensa a una pierna", PO.premsa[w] + ". Pie alto, empuja con el talón"],
+      ["Aductores en máquina", PO.add[w]], ...b, BAAR_FI ] },
+    { nom: "Martes", tema: "Torso A", ex: [
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", PO.domin[w]],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", PO.banca[w]],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", PO.rem2[w]],
+      ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
+    { nom: "Miércoles", tema: "Gemelo, core y remo", ex: [
+      ...b, ...dx, ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], ["Remo en zona 2", "35-40 min, ritmo cómodo, empujando con todo el pie"], BAAR ] },
+    { nom: "Jueves", tema: "Pierna potencia", nota: "Hoy sin gemelo pesado.", ex: [
+      ["Box squat explosivo", "4×3 a 50 kg"], ["Hip thrust explosivo", "3×5 con 15 kg por lado"],
+      ["Búlgara", PO.bulgara[w]], ["Curl de isquios estirado", PO.curl[w]],
+      n === 1 ? ["Flexores de cadera con goma", "3×8 por pierna"] : flexio(n), BAAR_FI ] },
+    { nom: "Viernes", tema: "Torso B y gemelo", nota: "Bíceps y tríceps: opcionales, 1-2 series al final.", ex: [
+      ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PO.fons[w]],
+      ["Remo sentado a una mano", PO.rem1[w]], ["Press de hombro con mancuernas", PO.espatlla[w] + ", controlado"],
+      ["Core", "3 series"], ...b, BAAR_T("del remo y el press de hombro") ] },
+    { nom: "Sábado", tema: "Cardio, técnica y movilidad", ex: [ ...s.ds, BAAR ] },
+    { nom: "Domingo", tema: "Descanso real", nota: "Nada de carga. Como mucho, un paseo.", ex: [ BAAR ] }
   ];
 }
 
-/* ---------- Novembre i desembre (setmanes 5-13) ---------- */
+/* ---------- Noviembre y diciembre (semanas 5-13) ---------- */
 const PN = {
   squat: ["1×5 a 82,5 kg", "2×5 a 85 kg", "2×6 a 85 kg", "2×5 a 87,5 kg", "2×6 a 87,5 kg", "2×5 a 90 kg", "2×6 a 90 kg", "2×5 a 92,5 kg", "2×6 a 92,5 kg"],
-  hip: ["1×6 amb 32,5", "2×6 amb 35", "2×6 amb 37,5", "2×6 amb 40", "2×6 amb 40", "2×6 amb 42,5", "2×6 amb 42,5", "2×6 amb 45", "2×6 amb 45"],
+  hip: ["1×6 con 32,5", "2×6 con 35", "2×6 con 37,5", "2×6 con 40", "2×6 con 40", "2×6 con 42,5", "2×6 con 42,5", "2×6 con 45", "2×6 con 45"],
   premsa: [30, 32.5, 35, 37.5, 40, 40, 42.5, 42.5, 45],
   curl: ["1×8 a 40 kg", "2×6 a 45 kg", "2×8 a 45 kg", "2×8 a 45 kg", "2×6 a 50 kg", "2×6 a 50 kg", "2×8 a 50 kg", "2×8 a 50 kg", "2×8 a 50 kg"],
   soli: [45, 50, 55, 60, 60, 65, 65, 70, 70],
-  elev: ["3×6 amb 20 kg", "3×8 amb 20 kg", "3×6 amb 25 kg", "3×8 amb 25 kg", "3×6 amb 30 kg", "3×8 amb 30 kg", "3×8 amb 30 kg", "3×6 amb 35 kg", "3×6 amb 35 kg"],
-  domin: ["1×5 amb 17,5 kg", "2×5 amb 20 kg", "2×5 amb 20 kg", "2×6 amb 20 kg", "2×6 amb 20 kg", "2×5 amb 22,5 kg", "2×5 amb 22,5 kg", "2×6 amb 22,5 kg", "2×6 amb 22,5 kg"],
+  elev: ["3×6 con 20 kg", "3×8 con 20 kg", "3×6 con 25 kg", "3×8 con 25 kg", "3×6 con 30 kg", "3×8 con 30 kg", "3×8 con 30 kg", "3×6 con 35 kg", "3×6 con 35 kg"],
+  domin: ["1×5 con 17,5 kg", "2×5 con 20 kg", "2×5 con 20 kg", "2×6 con 20 kg", "2×6 con 20 kg", "2×5 con 22,5 kg", "2×5 con 22,5 kg", "2×6 con 22,5 kg", "2×6 con 22,5 kg"],
   banca: ["1×5 a 72,5 kg", "2×6 a 72,5 kg", "2×5 a 75 kg", "2×5 a 75 kg", "2×6 a 75 kg", "2×6 a 75 kg", "2×5 a 77,5 kg", "2×5 a 77,5 kg", "2×5 a 77,5 kg"],
   rem2: ["1×6 a 75 kg", "2×6 a 75 kg", "2×5 a 80 kg", "2×5 a 80 kg", "2×6 a 80 kg", "2×6 a 80 kg", "2×5 a 85 kg", "2×5 a 85 kg", "2×5 a 85 kg"],
-  fons: ["1×5 amb 17,5 kg", "2×6 amb 17,5 kg", "2×5 amb 20 kg", "2×5 amb 20 kg", "2×6 amb 20 kg", "2×6 amb 20 kg", "2×5 amb 22,5 kg", "2×5 amb 22,5 kg", "2×5 amb 22,5 kg"],
-  rem1: ["2×10 per braç a 30 kg", "2×8 per braç a 35 kg", "2×8 per braç a 35 kg", "2×10 per braç a 35 kg", "2×10 per braç a 35 kg", "2×8 per braç a 40 kg", "2×8 per braç a 40 kg", "2×10 per braç a 40 kg", "2×10 per braç a 40 kg"],
-  espatlla: ["2×10 amb 15 kg", "2×10 amb 15 kg", "2×8 amb 17,5 kg", "2×8 amb 17,5 kg", "2×10 amb 17,5 kg", "2×10 amb 17,5 kg", "2×10 amb 17,5 kg", "2×8 amb 20 kg", "2×8 amb 20 kg"],
+  fons: ["1×5 con 17,5 kg", "2×6 con 17,5 kg", "2×5 con 20 kg", "2×5 con 20 kg", "2×6 con 20 kg", "2×6 con 20 kg", "2×5 con 22,5 kg", "2×5 con 22,5 kg", "2×5 con 22,5 kg"],
+  rem1: ["2×10 por brazo a 30 kg", "2×8 por brazo a 35 kg", "2×8 por brazo a 35 kg", "2×10 por brazo a 35 kg", "2×10 por brazo a 35 kg", "2×8 por brazo a 40 kg", "2×8 por brazo a 40 kg", "2×10 por brazo a 40 kg", "2×10 por brazo a 40 kg"],
+  espatlla: ["2×10 con 15 kg", "2×10 con 15 kg", "2×8 con 17,5 kg", "2×8 con 17,5 kg", "2×10 con 17,5 kg", "2×10 con 17,5 kg", "2×10 con 17,5 kg", "2×8 con 20 kg", "2×8 con 20 kg"],
   dijous: ["r44", "z2", "c44", "z2", "c44", "z2", "c44", "z2", "z2"]
 };
 const kg = x => String(x).replace(".", ",");
-const ESCALF = ["Escalfament", "Trot 8 min, mobilitat dinàmica 5 min, pont de gluti 2×10 i elevacions de taló 2×10"];
-const CALMA = ["Tornada a la calma", "5 min de trot suau"];
-const tecnica = n => ["Tècnica", "2×20 m de cada: marxa A, skipping A, dribbles de turmell" + (n >= 6 ? ", dribbles de bessó" : "") + (n >= 8 ? ", dribbles de genoll" : "") + (n >= 7 ? ", skipping B" : "")];
-const PROG = ["Progressius", "2×40 m, pujant fins al 85 %"];
+const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10 y elevaciones de talón 2×10"];
+const CALMA = ["Vuelta a la calma", "5 min de trote suave"];
+const tecnica = n => ["Técnica", "2×20 m de cada: marcha A, skipping A, dribbles de tobillo" + (n >= 6 ? ", dribbles de gemelo" : "") + (n >= 8 ? ", dribbles de rodilla" : "") + (n >= 7 ? ", skipping B" : "")];
+const PROG = ["Progresivos", "2×40 m, subiendo hasta el 85 %"];
 const PISTA = {
-  5: [["Pogos a dues cames", "3×10"], ["Progressius", "6×40 m al 70-80 %, 2 min de descans"]],
-  6: [["Pogos a dues cames", "3×12"], ["Progressius", "4×30 m al 85 %, 2 min"], ["Acceleracions des de parat", "4×20 m al 85 %, 3 min"]],
-  7: [["Pogos a una cama", "2×8 per cama"], PROG, ["Acceleracions des de parat", "6×20 m al 90 %, 3 min"]],
-  8: [["Pogos a una cama", "2×10 per cama"], ["Skips en alçada", "2×20 m"], ["Skips de distància", "2×20 m, llargs i baixos"], PROG, ["Acceleracions llargues", "3×30 m al 90-95 %, 4 min"], ["Curses de 40 m", "2×40 m al 90 %, 5 min"]],
-  9: [["Pogos a una cama", "2×10 per cama"], ["Salts horitzontals a dues cames", "3×3, suaus"], ["Gambades de cama recta", "2×20 m, suaus"], PROG, ["Acceleracions llargues", "3×30 m al 95 %, 4 min"], ["Curses de 40 m", "2×40 m al 95 %, 5 min"]],
-  10: [["Pogos a una cama", "2×10 per cama"], ["Salts horitzontals a dues cames", "3×4"], ["Gambades de cama recta", "3×20 m"], PROG, ["Llançats de 20 m", "3 repeticions amb 20 m d'impuls, al 90-95 %, 5 min" + CRONO], ["Curses de 40 m", "2×40 m al 95 %, 5 min"]],
-  11: [["Gambades", "2×20 m, amplitud mitjana"], PROG, ["Llançats de 20 m", "4 repeticions amb 20 m d'impuls, al 95-100 %, 5 min" + CRONO], ["Cursa de 50 m", "1×50 m al 95 %"]],
-  12: [["Gambades", "3×20 m"], PROG, ["Llançats de 20 m", "4 repeticions amb 25 m d'impuls, al 100 %, 5-6 min" + CRONO], ["Curses de 50 m", "2×50 m al 95 %, 6 min"]],
-  14: [["Pogos a dues cames", "3×10"], ["Progressius", "6×40 m al 80-90 %. Cap esforç màxim"]],
-  15: [["Gambades", "3×20 m"], ["Salts horitzontals a dues cames", "3×4"], PROG, ["Llançats de 20 m", "4 repeticions amb 20 m d'impuls, al 95 %, 5 min" + CRONO]],
-  16: [["Gambades", "3×20 m"], ["Salts horitzontals a dues cames", "3×4"], PROG, ["Llançats de 20 m", "4 repeticions amb 25 m d'impuls, al 100 %, 5-6 min" + CRONO], ["Cursa de 60 m", "1×60 m al 90 %"]],
-  17: [["Gambades", "3×20 m"], ["Salts horitzontals a dues cames", "3×4"], PROG, ["Llançats de 30 m", "3 repeticions amb 25 m d'impuls, al 100 %, 6 min" + CRONO], ["Curses de 60 m", "2×60 m al 95 %, 8 min"]]
+  5: [["Pogos a dos piernas", "3×10"], ["Progresivos", "6×40 m al 70-80 %, 2 min de descanso"]],
+  6: [["Pogos a dos piernas", "3×12"], ["Progresivos", "4×30 m al 85 %, 2 min"], ["Aceleraciones desde parado", "4×20 m al 85 %, 3 min"]],
+  7: [["Pogos a una pierna", "2×8 por pierna"], PROG, ["Aceleraciones desde parado", "6×20 m al 90 %, 3 min"]],
+  8: [["Pogos a una pierna", "2×10 por pierna"], ["Skips en altura", "2×20 m"], ["Skips de distancia", "2×20 m, largos y bajos"], PROG, ["Aceleraciones largas", "3×30 m al 90-95 %, 4 min"], ["Carreras de 40 m", "2×40 m al 90 %, 5 min"]],
+  9: [["Pogos a una pierna", "2×10 por pierna"], ["Saltos horizontales a dos piernas", "3×3, suaves"], ["Zancadas de pierna recta", "2×20 m, suaves"], PROG, ["Aceleraciones largas", "3×30 m al 95 %, 4 min"], ["Carreras de 40 m", "2×40 m al 95 %, 5 min"]],
+  10: [["Pogos a una pierna", "2×10 por pierna"], ["Saltos horizontales a dos piernas", "3×4"], ["Zancadas de pierna recta", "3×20 m"], PROG, ["Lanzados de 20 m", "3 repeticiones con 20 m de impulso, al 90-95 %, 5 min" + CRONO], ["Carreras de 40 m", "2×40 m al 95 %, 5 min"]],
+  11: [["Zancadas", "2×20 m, amplitud media"], PROG, ["Lanzados de 20 m", "4 repeticiones con 20 m de impulso, al 95-100 %, 5 min" + CRONO], ["Carrera de 50 m", "1×50 m al 95 %"]],
+  12: [["Zancadas", "3×20 m"], PROG, ["Lanzados de 20 m", "4 repeticiones con 25 m de impulso, al 100 %, 5-6 min" + CRONO], ["Carreras de 50 m", "2×50 m al 95 %, 6 min"]],
+  14: [["Pogos a dos piernas", "3×10"], ["Progresivos", "6×40 m al 80-90 %. Ningún esfuerzo máximo"]],
+  15: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], PROG, ["Lanzados de 20 m", "4 repeticiones con 20 m de impulso, al 95 %, 5 min" + CRONO]],
+  16: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], PROG, ["Lanzados de 20 m", "4 repeticiones con 25 m de impulso, al 100 %, 5-6 min" + CRONO], ["Carrera de 60 m", "1×60 m al 90 %"]],
+  17: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], PROG, ["Lanzados de 30 m", "3 repeticiones con 25 m de impulso, al 100 %, 6 min" + CRONO], ["Carreras de 60 m", "2×60 m al 95 %, 8 min"]]
 };
 const PDIV = {
-  8: [["Acceleracions des de parat", "4×20 m al 90 %, 3 min"], ["Acceleracions llargues", "2×30 m al 90 %, 4 min"]],
-  9: [["Sortides de tres suports", "4×10 m, 2 min"], ["Acceleracions", "4×20 m al 95 %, 3 min"]],
-  10: [["Sortides de tacs", "4×10 m, 2 min"], ["Sortides de tacs", "3×20 m, 3 min"]],
-  11: [["Sortides de tacs", "4×10 m, 2 min"], ["Sortides de tacs", "4×20 m, 3 min"], ["Sortides de tacs", "2×30 m, 4 min"]],
-  12: [["Sortides de tacs", "3×10 m, 2 min"], ["Sortides de tacs", "3×20 m, 3 min"], ["Sortides de tacs", "2×30 m, 4 min"], ["Trineu lleuger", "3×15 m amb 5 kg, només si el test de bessó dona almenys el 90 % de l'altra cama"]]
+  8: [["Aceleraciones desde parado", "4×20 m al 90 %, 3 min"], ["Aceleraciones largas", "2×30 m al 90 %, 4 min"]],
+  9: [["Salidas de tres apoyos", "4×10 m, 2 min"], ["Aceleraciones", "4×20 m al 95 %, 3 min"]],
+  10: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"]],
+  11: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+  12: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Trineo ligero", "3×15 m con 5 kg, solo si el test de gemelo da al menos el 90 % de la otra pierna"]]
 };
-const PISTA_TARDA = ["Pista: escalfament i tècnica", "Trot 8 min, mobilitat, i 2×20 m de marxa A, skipping A i B, i dribbles de turmell, de bessó i de genoll"];
+const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla"];
 function diaPista(n, tema) {
-  return { nom: "Diumenge", tema: tema || "Pista", nota: "A última hora del matí. " + (n <= 6 ? "Sabatilles, sense claus." : "Claus només a les acceleracions.") + " Recolza sota el cos: ataca el terra cap avall i enrere, sense allargar la gambada.",
+  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + " Apoya bajo el cuerpo: ataca el suelo hacia abajo y atrás, sin alargar la zancada.",
     ex: [ESCALF, tecnica(n), ...(PISTA[n] || []), CALMA, BAAR] };
 }
 function cardioDijous(t) {
-  if (t === "r44") return ["Rem 4×4", "4 min forts i 3 min suaus, 4 vegades"];
-  if (t === "c44") return ["Rem 4×4", "4 min forts i 3 min suaus, 4 vegades. Abans del bloc de bessó"];
-  return ["Rem en zona 2", "30 min, suau"];
+  if (t === "r44") return ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces"];
+  if (t === "c44") return ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"];
+  return ["Remo en zona 2", "30 min, suave"];
 }
 function blocBesso(k, lleuger) {
-  const rot = k >= 4 ? "2×10 per posició amb 10 kg" : "2×10 per posició, pes corporal";
-  const b = [B(["Elevacions a una cama a l'esglaó", (lleuger ? "2×8 amb el pes de dimarts: " : "") + PN.elev[k]]),
-    B(["Soli assegut a màquina", "3×8 a " + PN.soli[k] + " kg"])];
-  if (!lleuger) b.push(B(["Elevacions amb el peu girat", rot + ": punta cap endins i cap enfora"]));
+  const rot = k >= 4 ? "2×10 por posición con 10 kg" : "2×10 por posición, peso corporal";
+  const b = [B(["Elevaciones a una pierna en el escalón", (lleuger ? "2×8 con el peso del martes: " : "") + PN.elev[k]]),
+    B(["Sóleo sentado en máquina", "3×8 a " + PN.soli[k] + " kg"])];
+  if (!lleuger) b.push(B(["Elevaciones con el pie girado", rot + ": punta hacia dentro y hacia fuera"]));
   return b;
 }
 function diesNov(n) {
   const k = n - 5, bal = n <= 8 ? "52,5" : "55", hb = n <= 8 ? "17,5" : "20", desc = n === 5, duo = n >= 8;
-  const cardioDt = duo && (n === 9 || n === 11) ? ["Rem 4×4", "4 min forts i 3 min suaus, 4 vegades. Abans del bloc de bessó"] : ["Rem en zona 2", "40 min, ritme còmode"];
+  const cardioDt = duo && (n === 9 || n === 11) ? ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"] : ["Remo en zona 2", "40 min, ritmo cómodo"];
   const cama = [
-    ["Box squat balístic", "2×5 a " + bal + " kg"], ["Box squat pesat", PN.squat[k]],
-    ["Hip thrust balístic", "2×5 amb " + hb + " kg per costat"], ["Hip thrust pesat", PN.hip[k] + " kg per costat"],
-    ["Nòrdics", (n <= 8 ? "2×5" : "2×6") + ", pes corporal"], extensio(n), ["Premsa a una cama", "2×8 per cama amb " + kg(PN.premsa[k]) + " kg per costat"],
-    ["Curl d'isquiotibials estirat", PN.curl[k]],
-    ["Adductors a màquina", "2×12" + (k % 4 >= 2 ? " amb una placa més que fa dues setmanes" : " amb la càrrega de la setmana passada")]];
+    ["Box squat balístico", "2×5 a " + bal + " kg"], ["Box squat pesado", PN.squat[k]],
+    ["Hip thrust balístico", "2×5 con " + hb + " kg por lado"], ["Hip thrust pesado", PN.hip[k] + " kg por lado"],
+    ["Nórdicos", (n <= 8 ? "2×5" : "2×6") + ", peso corporal"], extensio(n), ["Prensa a una pierna", "2×8 por pierna con " + kg(PN.premsa[k]) + " kg por lado"],
+    ["Curl de isquios estirado", PN.curl[k]],
+    ["Aductores en máquina", "2×12" + (k % 4 >= 2 ? " con una placa más que hace dos semanas" : " con la carga de la semana pasada")]];
   if (duo) cama.push(flexio(n));
   const llanc = [
-    ["Llançament de baló enrere per sobre del cap", "4 llançaments amb 5 kg, 45-60 s entre cadascun" + (n <= 6 ? ". Sense enlairar-te de terra" : "")],
-    ["Llançament de baló endavant des de baix", "4 llançaments amb 5 kg"],
-    ["Llançament de pit amb caiguda endavant", "4 llançaments amb 5 kg"]];
-  const torsCurt = [["Fons explosius", "2×5, pes corporal"], ["Fons amb llast", PN.fons[k]],
-    ["Rem assegut a una mà", PN.rem1[k]], ["Press d'espatlla amb manuelles", PN.espatlla[k] + ", controlat"]];
+    ["Lanzamiento de balón hacia atrás por encima de la cabeza", "4 lanzamientos con 5 kg, 45-60 s entre cada uno" + (n <= 6 ? ". Sin despegar del suelo" : "")],
+    ["Lanzamiento de balón hacia delante desde abajo", "4 lanzamientos con 5 kg"],
+    ["Lanzamiento de pecho con caída hacia delante", "4 lanzamientos con 5 kg"]];
+  const torsCurt = [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PN.fons[k]],
+    ["Remo sentado a una mano", PN.rem1[k]], ["Press de hombro con mancuernas", PN.espatlla[k] + ", controlado"]];
   const divendres = duo
-    ? { nom: "Divendres", tema: "Tors curt al matí, pista a la tarda", nota: "Pista d'acceleració a la tarda. Claus només a les curses.", ex: [
+    ? { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos solo en las carreras.", ex: [
         ...llanc, ...torsCurt, PISTA_TARDA, ...(PDIV[n] || []), CALMA, BAAR ] }
-    : { nom: "Divendres", tema: "Cama potència i tors curt", nota: "Poc volum i res pesat de cama: diumenge hi ha pista.", ex: [
-        ...llanc, ["Box squat explosiu", "4×3 a " + bal + " kg"], ["Hip thrust explosiu", "3×5 amb " + hb + " kg per costat"],
+    : { nom: "Viernes", tema: "Pierna potencia y torso corto", nota: "Poco volumen y nada pesado de pierna: el domingo hay pista.", ex: [
+        ...llanc, ["Box squat explosivo", "4×3 a " + bal + " kg"], ["Hip thrust explosivo", "3×5 con " + hb + " kg por lado"],
         flexio(n), ...torsCurt, BAAR_FI ] };
   const dijous = duo
-    ? { nom: "Dijous", tema: "Baix", nota: "Demà hi ha pista: res de bessó pesat.", ex: [ ["Rem en zona 2", "30 min, suau"], ["Core i mobilitat", "15 min"], BAAR ] }
-    : { nom: "Dijous", tema: "Cardio, bessó i core", ex: [ cardioDijous(PN.dijous[k]), ...blocBesso(k, true), ["Core i mobilitat", "15 min"], BAAR ] };
+    ? { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [ ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] }
+    : { nom: "Jueves", tema: "Cardio, gemelo y core", ex: [ cardioDijous(PN.dijous[k]), ...blocBesso(k, true), ["Core y movilidad", "15 min"], BAAR ] };
   const dies = [
-    { nom: "Dilluns", tema: "Tors complet", ex: [
-      ["Dominades explosives", "2×5, pes corporal"], ["Dominades amb llast", PN.domin[k]],
-      ["Press banca explosiu", "2×5 a 40 kg"], ["Press banca pesat", PN.banca[k]],
-      ["Rem assegut a dues mans, explosiu", "2×5 a 35 kg"], ["Rem assegut a dues mans, pesat", PN.rem2[k]],
-      ["Core", "3 sèries"], BAAR_T("de la banca i el rem") ] },
-    { nom: "Dimarts", tema: "Bessó, core i cardio", ex: [
-      cardioDt, ...blocBesso(k, false), ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirotació", "3 sèries per costat"], BAAR ] },
-    { nom: "Dimecres", tema: "Cama força", ex: [ CMJ, ...cama, BAAR_FI ] },
+    { nom: "Lunes", tema: "Torso completo", ex: [
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", PN.domin[k]],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", PN.banca[k]],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", PN.rem2[k]],
+      ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
+    { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
+      cardioDt, ...blocBesso(k, false), ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
+    { nom: "Miércoles", tema: "Pierna fuerza", ex: [ CMJ, ...cama, BAAR_FI ] },
     dijous, divendres,
-    { nom: "Dissabte", tema: "Descans", nota: duo ? "Entre dos dies de pista: descans real. Com a molt, mobilitat i una passejada." : "Descans per arribar fresc a la pista. Com a molt, mobilitat i una passejada.", ex: [ ["Mobilitat", "15 min"], BAAR ] },
-    diaPista(n, duo ? "Pista, velocitat" : "Pista")
+    { nom: "Sábado", tema: "Descanso", nota: duo ? "Entre dos días de pista: descanso real. Como mucho, movilidad y un paseo." : "Descanso para llegar fresco a la pista. Como mucho, movilidad y un paseo.", ex: [ ["Movilidad", "15 min"], BAAR ] },
+    diaPista(n, duo ? "Pista, velocidad" : "Pista")
   ];
-  if (desc) dies.forEach(d => { if (!d.nota) d.nota = "Setmana de descàrrega: una sola sèrie pesada."; });
+  if (desc) dies.forEach(d => { if (!d.nota) d.nota = "Semana de descarga: una sola serie pesada."; });
   return dies;
 }
 
-/* ---------- FMD i gener ---------- */
-const diaFmd = (nom, num) => ({ nom, tema: "FMD, dia " + num, fmd: num, nota: "Descans total. Res d'entrenament, ni isomètrics.", ex: [
-  ["Caminada suau", "20-30 min"], ["Estiraments", "10-15 min, suaus"], ["Sal", "Afegeix sal a l'aigua o al brou des del matí"] ] });
+/* ---------- FMD y enero (semanas 13-17) ---------- */
+const diaFmd = (nom, num) => ({ nom, tema: "FMD, día " + num, fmd: num, nota: "Descanso total. Nada de entrenamiento, ni isométricos.", ex: [
+  ["Paseo suave", "20-30 min"], ["Estiramientos", "10-15 min, suaves"], ["Sal", "Añade sal al agua o al caldo desde la mañana"] ] });
 function dies13() {
   const d = diesNov(13);
-  return [d[0], d[1], d[2], d[3], diaFmd("Divendres", 1), diaFmd("Dissabte", 2), diaFmd("Diumenge", 3)];
+  return [d[0], d[1], d[2], d[3], diaFmd("Viernes", 1), diaFmd("Sábado", 2), diaFmd("Domingo", 3)];
 }
 function dies14() {
   return [
-    diaFmd("Dilluns", 4), diaFmd("Dimarts", 5),
-    { nom: "Dimecres", tema: "Transició", trans: true, nota: "Encara sense entrenar.", ex: [ ["Caminada suau", "30 min"], ["Estiraments", "10-15 min"] ] },
-    { nom: "Dijous", tema: "Tors, tornada", nota: "Pesos al 85-90 % dels de desembre.", ex: [
-      ["Dominades explosives", "2×5, pes corporal"], ["Dominades amb llast", "1×5 amb 20 kg"],
-      ["Press banca explosiu", "2×5 a 40 kg"], ["Press banca pesat", "1×5 a 70 kg"],
-      ["Rem assegut a dues mans, explosiu", "2×5 a 35 kg"], ["Rem assegut a dues mans, pesat", "1×5 a 75 kg"],
-      ["Core", "3 sèries"], BAAR_T("de la banca i el rem") ] },
-    { nom: "Divendres", tema: "Cama, tornada", nota: "Una sola sèrie pesada, al 85-90 %.", ex: [
-      ["Box squat balístic", "2×5 a 50 kg"], ["Box squat pesat", "1×5 a 80 kg"],
-      ["Hip thrust balístic", "2×5 amb 17,5 kg per costat"], ["Hip thrust pesat", "1×6 amb 40 kg per costat"],
-      ["Nòrdics", "2×5, pes corporal"], ["Curl d'isquiotibials estirat", "1×8 a 45 kg"], BAAR_FI ] },
-    { nom: "Dissabte", tema: "Rem i bessó", ex: [
-      ["Rem en zona 2", "30 min, suau"], B(["Elevacions a una cama a l'esglaó", "2×8 amb 25 kg"]), B(["Soli assegut a màquina", "2×8 a 60 kg"]), BAAR ] },
-    diaPista(14, "Pista suau")
+    diaFmd("Lunes", 4), diaFmd("Martes", 5),
+    { nom: "Miércoles", tema: "Transición", trans: true, nota: "Todavía sin entrenar. El peso de hoy no cuenta para la tendencia.", ex: [ ["Paseo suave", "30 min"], ["Estiramientos", "10-15 min"] ] },
+    { nom: "Jueves", tema: "Torso, vuelta", nota: "Pesos al 85-90 % de los de diciembre.", ex: [
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "1×5 con 20 kg"],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "1×5 a 70 kg"],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "1×5 a 75 kg"],
+      ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
+    { nom: "Viernes", tema: "Pierna, vuelta", nota: "Una sola serie pesada, al 85-90 %.", ex: [
+      ["Box squat balístico", "2×5 a 50 kg"], ["Box squat pesado", "1×5 a 80 kg"],
+      ["Hip thrust balístico", "2×5 con 17,5 kg por lado"], ["Hip thrust pesado", "1×6 con 40 kg por lado"],
+      ["Nórdicos", "2×5, peso corporal"], ["Curl de isquios estirado", "1×8 a 45 kg"], BAAR_FI ] },
+    { nom: "Sábado", tema: "Remo y gemelo", ex: [
+      ["Remo en zona 2", "30 min, suave"], B(["Elevaciones a una pierna en el escalón", "2×8 con 25 kg"]), B(["Sóleo sentado en máquina", "2×8 a 60 kg"]), BAAR ] },
+    diaPista(14, "Pista suave")
   ];
 }
 const PG = {
   squat: ["1×5 a 90 kg", "1×5 a 92,5 kg", "1×5 a 92,5 kg"], bal: ["57,5", "60", "60"],
-  hip: ["1×6 amb 45", "1×6 amb 47,5", "1×6 amb 47,5"],
+  hip: ["1×6 con 45", "1×6 con 47,5", "1×6 con 47,5"],
   tacs: [
-    [["Sortides de tacs", "4×10 m, 2 min"], ["Sortides de tacs", "4×20 m, 3 min"], ["Sortides de tacs", "2×30 m, 4 min"]],
-    [["Sortides de tacs", "3×10 m, 2 min"], ["Sortides de tacs", "4×20 m, 3 min"], ["Sortides de tacs", "3×30 m, 4 min"]],
-    [["Sortides de tacs", "2×10 m, 2 min"], ["Sortides de tacs", "3×20 m, 3 min"], ["Sortides de tacs", "3×30 m, 4 min"], ["Sortida de tacs llarga", "1×40 m, 5 min"]]
+    [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+    [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "3×30 m, 4 min"]],
+    [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos larga", "1×40 m, 5 min"]]
   ]
 };
 function diesGen(n) {
   const k = n - 15;
   return [
-    { nom: "Dilluns", tema: "Tors complet", ex: [
-      ["Dominades explosives", "2×5, pes corporal"], ["Dominades amb llast", "2×5 amb 22,5 kg"],
-      ["Press banca explosiu", "2×5 a 40 kg"], ["Press banca pesat", "2×5 a 77,5 kg"],
-      ["Rem assegut a dues mans, explosiu", "2×5 a 35 kg"], ["Rem assegut a dues mans, pesat", "2×5 a 85 kg"],
-      ["Core", "3 sèries"], BAAR_T("de la banca i el rem") ] },
-    { nom: "Dimarts", tema: "Bessó, core i cardio", ex: [
-      k === 1 ? ["Rem en zona 2", "40 min, ritme còmode"] : ["4×4 noruec a la cinta", "4 min forts i 3 min suaus, 4 vegades. Abans del bloc de bessó"],
-      B(["Elevacions a una cama a l'esglaó", "3×6 amb 35 kg"]),
-      B(["Elevacions amb el peu girat", "2×10 per posició amb 10 kg: punta cap endins i cap enfora"]),
-      ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirotació", "3 sèries per costat"], BAAR ] },
-    { nom: "Dimecres", tema: "Cama, conversió a potència", nota: "Una sola sèrie pesada i més feina balística.", ex: [
-      CMJ, ["Box squat balístic", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesat", PG.squat[k]],
-      ["Hip thrust balístic", "3×5 amb 22,5 kg per costat"], ["Hip thrust pesat", PG.hip[k] + " kg per costat"],
-      ["Premsa a una cama, explosiva", "2×6 per cama amb 40 kg per costat"], flexio(n),
-      ["Nòrdics", "2×6, pes corporal"], extensio(n), ["Curl d'isquiotibials estirat", "2×6 a 50 kg"],
-      B(["Soli assegut a màquina", "3×8 a 70 kg"]), BAAR_FI ] },
-    { nom: "Dijous", tema: "Baix", nota: "Demà hi ha pista: res de bessó pesat.", ex: [
-      ["Rem en zona 2", "30 min, suau"], ["Core i mobilitat", "15 min"], BAAR ] },
-    { nom: "Divendres", tema: "Tors curt al matí, pista a la tarda", ex: [
-      ["Llançaments de baló", "3 de cada tipus amb 5 kg: enrere, endavant i de pit"],
-      ["Fons explosius", "2×5, pes corporal"], ["Fons amb llast", "1×5 amb 22,5 kg"],
-      ["Rem assegut a una mà", "1×8 per braç a 40 kg"], ["Press d'espatlla amb manuelles", "1×8 amb 20 kg"],
+    { nom: "Lunes", tema: "Torso completo", ex: [
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "2×5 con 22,5 kg"],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "2×5 a 77,5 kg"],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "2×5 a 85 kg"],
+      ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
+    { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
+      k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["4×4 noruego en cinta", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"],
+      B(["Elevaciones a una pierna en el escalón", "3×6 con 35 kg"]),
+      B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]),
+      ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
+    { nom: "Miércoles", tema: "Pierna, conversión a potencia", nota: "Una sola serie pesada y más trabajo balístico.", ex: [
+      CMJ, ["Box squat balístico", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesado", PG.squat[k]],
+      ["Hip thrust balístico", "3×5 con 22,5 kg por lado"], ["Hip thrust pesado", PG.hip[k] + " kg por lado"],
+      ["Prensa a una pierna, explosiva", "2×6 por pierna con 40 kg por lado"], flexio(n),
+      ["Nórdicos", "2×6, peso corporal"], extensio(n), ["Curl de isquios estirado", "2×6 a 50 kg"],
+      B(["Sóleo sentado en máquina", "3×8 a 70 kg"]), BAAR_FI ] },
+    { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [
+      ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] },
+    { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", ex: [
+      ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"],
+      ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con 22,5 kg"],
+      ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 20 kg"],
       PISTA_TARDA,
       ...PG.tacs[k], CALMA, BAAR ] },
-    { nom: "Dissabte", tema: "Descans", nota: "Entre dos dies de pista: descans real. El trail només substitueix la pista de divendres si se suspèn.", ex: [ ["Mobilitat", "15 min"], BAAR ] },
-    diaPista(n, "Pista, velocitat llançada")
+    { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real. El trail solo sustituye la pista del viernes si se suspende.", ex: [ ["Movilidad", "15 min"], BAAR ] },
+    diaPista(n, "Pista, velocidad lanzada")
   ];
 }
+
+/* ---------- Febrero a julio (semanas 18-39) ---------- */
+// D descarga y tests, A velocidad máxima, B velocidad específica, C específico 100 m, T puesta a punto, K competición
+const FASE = { 18: "D", 19: "A", 20: "A", 21: "A", 22: "D", 23: "B", 24: "B", 25: "B", 26: "D", 27: "C", 28: "C", 29: "C", 30: "D",
+  31: "C", 32: "T", 33: "K", 34: "K", 35: "K", 36: "T", 37: "K", 38: "K", 39: "T" };
+const CARRERA = {
+  32: { d: 6, txt: "Control FCA, 100 m (16 de mayo)" },
+  34: { d: 5, txt: "Control FCA, 100 m (29 de mayo)" },
+  35: { d: 5, txt: "Control FCA, 100 m (5 de junio, opcional)", opc: true },
+  36: { d: 6, txt: "Campionat de Catalunya Màster, 100 m (13 de junio)" },
+  39: { d: 4, txt: "Campeonato de España Máster (2-4 de julio)", cto: true }
+};
+const TEST30 = [18, 20, 22, 24, 26, 28, 30, 37];
+const REF = "tu referencia del re-test de la semana 18";
+const TEST30_EX = ["Test de 30 m", "2 intentos desde tacos, 5 min entre ellos, siempre con el mismo cronometraje" + CRONO];
+const ACEL = {
+  18: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
+  19: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+  20: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+  21: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×20 m, 3 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos larga", "1×40 m, 5 min"]],
+  22: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
+  23: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salidas de tacos", "2×40 m, 5 min"]],
+  24: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salidas de tacos", "2×40 m, 5 min"]],
+  25: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salidas de tacos", "2×50 m al 95 %, 6 min"]],
+  26: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
+  27: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salidas de tacos", "2×50 m a ritmo de carrera, 6 min"]],
+  28: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salida de tacos", "1×60 m al 100 %"]],
+  29: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos", "1×50 m al 95 %"]],
+  30: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
+  31: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos", "1×60 m al 100 %"]],
+  33: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+  37: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
+  38: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salida de tacos", "1×60 m al 100 %, la última sesión dura antes del Campeonato"]]
+};
+const LANZ = (r, d, i) => ["Lanzados de " + d + " m", r + " repeticiones con 25 m de impulso, al " + i + ", 6 min" + CRONO];
+const VEL = {
+  18: [["Zancadas", "2×20 m"], LANZ(3, 20, "100 %"), ["Carrera de 60 m", "1×60 m al 90 %"]],
+  19: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], LANZ(4, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 95 %, 8 min"]],
+  20: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], LANZ(3, 30, "100 %"), ["Carreras de 60 m", "2×60 m al 95 %, 8 min"]],
+  21: [["Zancadas", "3×20 m"], LANZ(3, 20, "100 %"), ["Carrera de 80 m", "1×80 m al 90 %"], ["Carrera de 60 m", "1×60 m al 95 %, 8 min después"]],
+  22: [["Progresivos", "4×60 m al 80-90 %"], LANZ(2, 20, "95-100 %")],
+  23: [["Zancadas", "2×20 m"], LANZ(3, 20, "100 %"), ["Carreras de 80 m", "2×80 m al 90-95 %, 10 min"]],
+  24: [["Zancadas", "2×20 m"], LANZ(2, 30, "100 %"), ["Carrera de 100 m", "1×100 m al 90 %"], ["Carrera de 80 m", "1×80 m al 95 %, 12 min después"]],
+  25: [["Zancadas", "2×20 m"], LANZ(3, 20, "100 %"), ["Carreras de 100 m", "2×100 m al 90-95 %, 15 min"]],
+  26: [["Progresivos", "4×60 m al 80-90 %"], LANZ(2, 20, "95-100 %")],
+  27: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 100 m", "1×100 m al 90 %, 12 min después"]],
+  28: [LANZ(2, 20, "100 %"), ["Carrera de 80 m", "1×80 m al 100 %"], ["Carrera de 100 m", "1×100 m al 95 %, 15 min después"]],
+  29: [["Aceleraciones", "2×30 m al 95 %, 4 min"], ["Test de 100 m", "1 intento desde tacos al 100 %, cronometrado (mejor con células). Apunta tiempo y viento en «Hecho real»"]],
+  30: [["Progresivos", "4×60 m al 80-90 %"], ["Carreras de 60 m", "2×60 m al 90 %, 8 min"]],
+  31: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
+  33: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
+  37: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 100 m", "1×100 m al 90 %"]],
+  38: [LANZ(2, 20, "95 %"), ["Carreras de 40 m", "2×40 m al 95 %, 5 min. Nada más: quedan 5 días"]]
+};
+const NOTA_GEMELO = " Si el último test de gemelo no llega al 90 % o hay dolor de más de 2/10, hoy solo progresivos al 80 %.";
+const ACTIVACIO = n => [ESCALF, tecnica(n), ["Salidas de tacos", "3×20 m al 95 %, 3 min"], ["Carrera de 30 m", "1×30 m al 95 %"], CALMA, BAAR];
+const ESCALF_COMP = ["Calentamiento de competición", "Empieza 50-60 min antes: trote 10 min, movilidad, técnica 2×20 m, 3 progresivos de 60 m y 2 salidas de tacos de 20-30 m. La última, 10-15 min antes de la cámara de llamadas. Ropa de abrigo hasta la salida"];
+const DIA_CARRERA = (nom, c) => ({ nom, tema: "CARRERA: " + c.txt, carrera: true, nota: "Corre solo si el último test de gemelo da al menos el 90 % y las dos últimas sesiones al 95 % fueron sin molestias.",
+  ex: [ESCALF_COMP, ["100 m", "Apunta tiempo y viento en «Hecho real»"], CALMA, BAAR] });
+
+function torsoPrim(n) {
+  const f = FASE[n], post = n === 33 || n === 37, una = f !== "A";
+  if (post) return { nom: "Lunes", tema: "Torso ligero", nota: "Ayer hubo carrera: solo explosivos y movilidad.", ex: [
+    ["Dominadas explosivas", "2×5, peso corporal"], ["Press banca explosivo", "2×5 a 40 kg"], ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Movilidad", "15 min"], BAAR ] };
+  return { nom: "Lunes", tema: "Torso completo", nota: una ? "Torso en mantenimiento: una sola serie pesada." : "Cargas: las que hiciste de verdad en la semana 17 (mira «Hecho real»), no la proyección.", ex: [
+    ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", (una ? "1×4" : "2×4") + " con la carga real de la semana 17"],
+    ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
+    ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
+    ["Core", "3 series"], BAAR_T("de la banca y el remo") ] };
+}
+function bessoPrim(n) {
+  const f = FASE[n], c = CARRERA[n], ll = !!c || f === "D" || f === "T";
+  const cardio = f === "A" ? ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"] : ["Remo en zona 2", (f === "B" ? "30" : "20") + " min, suave"];
+  const ex = [cardio,
+    B(["Elevaciones a una pierna en el escalón", ll ? "2×6 con el 80 % de la carga habitual" : (f === "A" || f === "B" ? "3×6 con la carga de enero; +2,5 kg cada dos semanas si va sin dolor" : "2×6 con la carga de marzo")]),
+    B(["Sóleo sentado en máquina", ll ? "2×8 con el 80 % de la carga habitual" : (f === "A" || f === "B" ? "3×8 con la carga de enero" : "2×8 con la carga de marzo")])];
+  if (!ll && (f === "A" || f === "B")) ex.push(B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]));
+  if (SETM_TEST.includes(n)) ex.push(TEST_BESSO);
+  ex.push(["Core antirrotación", "3 series por lado"], BAAR);
+  return { nom: "Martes", tema: "Gemelo, core y cardio", nota: c ? "Semana de carrera: gemelo ligero, que llegue fresco." : "", ex };
+}
+function camaPrim(n) {
+  const f = FASE[n], c = CARRERA[n];
+  if (n === 18) return { nom: "Miércoles", tema: "Pierna: re-test de fuerza", nota: "Semana de descarga y tests. El re-test fija las cargas de febrero a julio: hazlo fresco y con buena técnica.", ex: [
+    CMJ, ["Box squat balístico", "2×4 a 55 kg"],
+    ["Box squat: re-test", "Sube en series de 3 hasta la carga que muevas 3 veces con 1 en reserva. Apúntala en «Hecho real»: será " + REF],
+    ["Hip thrust balístico", "2×5 con 20 kg por lado"], ["Hip thrust: re-test", "Igual: la carga de 5 repeticiones con 1 en reserva, y apúntala"],
+    ["Nórdicos", "1×5, peso corporal"], ["Curl de isquios estirado", "1×8 con la carga real de la semana 17"],
+    B(["Sóleo sentado en máquina", "2×8 con la carga real de la semana 17"]), BAAR_FI ] };
+  if (c || f === "T") return { nom: "Miércoles", tema: "Pierna corta, semana de carrera", nota: "Solo balístico y rápido: nada pesado esta semana.", ex: [
+    CMJ, ["Box squat balístico", "2×3 al peso habitual, máxima velocidad"], ["Hip thrust balístico", "2×3 con 20 kg por lado"], flexio(39), BAAR_FI ] };
+  const P = {
+    A: { bal: "3×4 a 55-60 kg", sq: "1×4 al 90 % de " + REF, hb: "3×5 con 22,5 kg por lado", hip: "1×5 con la carga del re-test", nor: "2×5", curl: "2×6 con la carga de enero", sol: "3×8 con la carga de enero" },
+    B: { bal: "3×3 a 60 kg", sq: "1×3 con la carga de febrero, +2,5 kg si las 4 de febrero salieron rápidas", hb: "3×4 con 22,5 kg por lado", hip: "1×5 con la carga de febrero", nor: "2×4", curl: "2×6 con la carga de febrero", sol: "2×8 con la carga de febrero" },
+    C: { bal: "3×3 a 60 kg", sq: "1×3 con la carga de marzo", hb: "3×4 con 22,5 kg por lado", hip: "1×4 con la carga de marzo", nor: "1×5", curl: "1×6 con la carga de marzo", sol: "2×8 con la carga de marzo" },
+    K: { bal: "2×3 a 60 kg", sq: "1×3 al 90 % de la carga de abril", hb: "2×4 con 22,5 kg por lado", hip: "1×4 al 90 % de la carga de abril", nor: "1×4", curl: "1×6 con la carga de abril", sol: "2×6 con la carga de abril" },
+    D: { bal: "2×3 a 55 kg", sq: "1×3 al 85 % de la carga de la semana anterior", hb: "2×4 con 20 kg por lado", hip: "1×4 al 85 %", nor: "1×5", curl: "1×6", sol: "2×8 con el 80 %" }
+  }[f];
+  return { nom: "Miércoles", tema: f === "D" ? "Pierna, descarga" : "Pierna fuerza y potencia", nota: "Una sola serie pesada: la fuerza ya está, ahora se convierte en velocidad.", ex: [
+    CMJ, ["Box squat balístico", P.bal], ["Box squat pesado", P.sq],
+    ["Hip thrust balístico", P.hb], ["Hip thrust pesado", P.hip], flexio(n),
+    ["Nórdicos", P.nor + ", peso corporal"], ["Curl de isquios estirado", P.curl],
+    B(["Sóleo sentado en máquina", P.sol]), BAAR_FI ] };
+}
+function diesPrim(n) {
+  const f = FASE[n], c = CARRERA[n], llanc = ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"];
+  if (n === 39) return [
+    { nom: "Lunes", tema: "Torso ligero", ex: [["Dominadas explosivas", "2×5, peso corporal"], ["Press banca explosivo", "2×5 a 40 kg"], ["Movilidad", "15 min"], BAAR] },
+    { nom: "Martes", tema: "Gemelo suave", nota: "Solo isométricos y movilidad: el gemelo tiene que llegar fresco.", ex: [["Remo en zona 2", "15 min, muy suave"], ["Movilidad", "15 min"], BAAR] },
+    { nom: "Miércoles", tema: "Activación", nota: "Si tu 100 m no es el viernes, mueve esta activación a dos días antes de tu serie.", ex: [CMJ, ...ACTIVACIO(n)] },
+    { nom: "Jueves", tema: "Descanso", nota: "Viaje y descanso. Come normal, con hidratos.", ex: [["Movilidad", "10 min"], BAAR] },
+    DIA_CARRERA("Viernes", c),
+    { nom: "Sábado", tema: "Campeonato", carrera: true, nota: "Si tu serie es hoy, sigue el viernes. Si ya corriste, descanso activo.", ex: [ESCALF_COMP, ["100 m (si es hoy)", "Apunta tiempo y viento en «Hecho real»"], BAAR] },
+    { nom: "Domingo", tema: "Campeonato", carrera: true, nota: "Si tu serie es hoy, sigue el viernes. Si no, descanso: fin de temporada.", ex: [ESCALF_COMP, ["100 m (si es hoy)", "Apunta tiempo y viento en «Hecho real»"], BAAR] }
+  ];
+  const dies = [torsoPrim(n), bessoPrim(n), camaPrim(n)];
+  if (c && c.d === 5) {
+    dies.push({ nom: "Jueves", tema: "Activación", nota: "Dos días antes de la carrera: corta y rápida." + NOTA_GEMELO, ex: ACTIVACIO(n) },
+      { nom: "Viernes", tema: "Descanso", nota: "Mañana carrera. Paseo y movilidad.", ex: [["Movilidad", "15 min"], BAAR] },
+      DIA_CARRERA("Sábado", c),
+      { nom: "Domingo", tema: "Descanso", nota: "Paseo suave. Apunta el readiness.", ex: [BAAR] });
+  } else if (c && c.d === 6) {
+    dies.push({ nom: "Jueves", tema: "Suave", ex: [["Remo en zona 2", "20 min, suave"], ["Core y movilidad", "15 min"], BAAR] },
+      { nom: "Viernes", tema: "Activación", nota: "Dos días antes de la carrera: corta y rápida." + NOTA_GEMELO, ex: ACTIVACIO(n) },
+      { nom: "Sábado", tema: "Descanso", nota: "Mañana carrera. Paseo y movilidad.", ex: [["Movilidad", "15 min"], BAAR] },
+      DIA_CARRERA("Domingo", c));
+  } else {
+    const torsCurt = f === "A" ? [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con la carga real de la semana 17"], ["Remo sentado a una mano", "1×8 por brazo"]] : [];
+    dies.push({ nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR] },
+      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + NOTA_GEMELO, ex: [
+        ...(f === "D" ? [] : [llanc]), ...torsCurt, PISTA_TARDA, ...(ACEL[n] || []), ...(TEST30.includes(n) ? [TEST30_EX] : []), CALMA, BAAR] },
+      { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real.", ex: [["Movilidad", "15 min"], BAAR] },
+      { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A última hora de la mañana. Clavos. Apoya bajo el cuerpo, sin alargar la zancada." + NOTA_GEMELO,
+        ex: [ESCALF, tecnica(n), ...(VEL[n] || []), CALMA, BAAR] });
+  }
+  return dies;
+}
 function diesDe(n) {
-  const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : diesGen(n);
+  const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
   return ambMenjar(d, n);
 }
 
-/* ---------- Menjar i suplements ---------- */
-const BOL = "Iogurt de soja, 30 g de proteïna vegetal, fruits vermells o magrana, nous, canyella i cacau, amb ";
-const BASE_DIN = "Pot de llegum amb amanida, hummus i alvocat, més 100 g de tempeh o una llauna de peix. ";
-const BASE_SOP = "Llauna de melva, verat o sardines amb verdura, més iogurt de soja amb 15 g de proteïna vegetal, o 100 g de tempeh o tofu";
-const OUS = "3 ous a la planxa, 1 torrada i iogurt de soja amb 15 g de proteïna vegetal";
+/* ---------- Comida y suplementos ---------- */
+const BOL = "Yogur de soja, 30 g de proteína vegetal, frutos rojos o granada, nueces, canela y cacao, con ";
+const BASE_DIN = "Bote de legumbre con ensalada, hummus y aguacate, más 100 g de tempeh o una lata de pescado. ";
+const BASE_SOP = "Lata de melva, caballa o sardinas con verdura, más yogur de soja con 15 g de proteína vegetal, o 100 g de tempeh o tofu";
+const OUS = "3 huevos a la plancha, 1 tostada y yogur de soja con 15 g de proteína vegetal";
+const BERENAR = ["Merienda", "Yogur de soja con 25 g de proteína vegetal (unos 30 g de proteína). Para compensar, quita un puñado de frutos secos de otra comida"];
 function ambMenjar(dies, n) {
-  const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, 17)), mant = MANT.includes(n), oct = n <= 4;
+  const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, ULTIMA)), mant = MANT.includes(n), oct = n <= 4, c = CARRERA[n];
   dies.forEach((d, i) => {
     const a = alts[i], dema = i < 6 ? alts[i + 1] : seg[0], cap = i >= 5;
     const data = dataDia(n, i), multi = Math.floor(data.getTime() / 86400000) % 2 === 0;
     if (a === F) {
-      d.titolMenjar = "Menjar, FMD dia " + d.fmd;
-      d.menjar = [["Tot el dia", "Segueix el teu protocol FMD, amb sal des del primer dia"], ["Suplements", "Pausa de creatina, omega-3, proteïna i col·lagen fins dijous 7. Només el que inclogui el protocol"]];
+      d.titolMenjar = "Comida, FMD día " + d.fmd;
+      d.menjar = [["Todo el día", "Sigue tu protocolo FMD, con sal desde el primer día"], ["Suplementos", "Pausa de creatina, omega-3, proteína y colágeno hasta el jueves 7. Solo lo que incluya el protocolo"]];
       return;
     }
     if (a === T) {
-      d.titolMenjar = "Menjar, dia de transició";
-      d.menjar = [["Tot el dia", "Realimentació suau: sopes i cremes de verdura, llegum, arròs, fruita i una mica de peix al sopar. Quantitats petites"], ["Suplements", "Torna a la creatina i la vitamina D"]];
+      d.titolMenjar = "Comida, día de transición";
+      d.menjar = [["Todo el día", "Realimentación suave: sopas y cremas de verdura, legumbre, arroz, fruta y un poco de pescado en la cena. Cantidades pequeñas"], ["Suplementos", "Vuelve a la creatina y la vitamina D"]];
       return;
     }
     const alt = mant ? 1 : a, demaAlt = mant ? 1 : (dema === 1 ? 1 : 0);
-    d.titolMenjar = mant ? "Menjar, setmana de manteniment" : "Menjar, dia " + (alt ? "alt" : "baix") + " en carbohidrats";
+    d.titolMenjar = mant ? "Comida, semana de mantenimiento" : "Comida, día " + (alt ? "alto" : "bajo") + " en hidratos";
     const ousAvui = cap && (oct || i === 5);
-    const esm = ousAvui ? OUS : BOL + (alt ? "60 g de civada i un plàtan" : "30 g de civada");
-    let din = BASE_DIN + (mant ? "Afegeix pa o arròs, i una fruita de postres" : alt ? "De postres, una fruita" : "Sense postres ni pa");
-    if (cap) din = (!oct && i === 6) ? "Després de la pista: lliure i sa, uns 700 kcal, amb 35-40 g de proteïna i arròs, pasta o patata"
-      : "Lliure i sa, uns 600 kcal, amb 35-40 g de proteïna: peix, tempeh o llegum";
-    let sop = BASE_SOP + (demaAlt ? ", amb 2 torrades amb hummus" : ", sense torrades");
-    if (i === 5) sop = oct ? "Lliure i sa, uns 500 kcal, amb 35-40 g de proteïna" : "Mitja pizza casolana amb tonyina o anxoves i amanida: demà hi ha pista";
-    if (oct && i === 6) sop = "Mitja pizza casolana amb tonyina o anxoves i amanida, o el sopar habitual amb 2 torrades";
-    if (dema === F) sop = "Últim sopar abans de la FMD: normal, sense excessos";
-    d.menjar = [["Esmorzar", esm], ["Dinar", din], ["Sopar", sop],
-      ["Suplements", "Creatina i vitamina D a l'esmorzar, 1 omega-3 al dinar i 1 al sopar" + (multi ? ". Avui toca multivitamínic" : "")]];
+    const esm = ousAvui ? OUS : BOL + (alt ? "60 g de avena y un plátano" : "30 g de avena");
+    let din = BASE_DIN + (mant ? "Añade pan o arroz, y una fruta de postre" : alt ? "De postre, una fruta" : "Sin postre ni pan");
+    if (cap) din = (!oct && i === 6) ? "Después de " + (c && c.d === 6 ? "la carrera" : "la pista") + ": libre y sano, unos 700 kcal, con 35-40 g de proteína y arroz, pasta o patata"
+      : "Libre y sano, unos 600 kcal, con 35-40 g de proteína: pescado, tempeh o legumbre";
+    let sop = BASE_SOP + (demaAlt ? ", con 2 tostadas con hummus" : ", sin tostadas");
+    if (i === 5) sop = oct ? "Libre y sano, unos 500 kcal, con 35-40 g de proteína"
+      : c && c.d === 5 ? "Después de la carrera: libre y sano, unos 700 kcal, con 35-40 g de proteína"
+      : "Media pizza casera con atún o anchoas y ensalada: mañana hay " + (c && c.d === 6 ? "carrera" : "pista");
+    if (oct && i === 6) sop = "Media pizza casera con atún o anchoas y ensalada, o la cena habitual con 2 tostadas";
+    if (c && i === c.d - 1) sop = "La noche antes de la carrera: cena conocida, con arroz o pasta, sin probar nada nuevo";
+    if (dema === F) sop = "Última cena antes de la FMD: normal, sin excesos";
+    d.menjar = [["Desayuno", esm], ["Comida", din], BERENAR, ["Cena", sop],
+      ["Suplementos", "Creatina y vitamina D en el desayuno, 1 omega-3 en la comida y 1 en la cena" + (multi ? ". Hoy toca multivitamínico" : "")]];
   });
   return dies;
 }
 
-/* ---------- Resum de la setmana ---------- */
+/* ---------- Resumen de la semana ---------- */
+function faltan() {
+  const d = Math.ceil((CAMPEONATO - new Date()) / 86400000);
+  return d > 0 ? "Faltan " + d + " días para el Campeonato de España" : "";
+}
 function resum(n) {
-  const kcal = MANT.includes(n) ? "Manteniment: uns 2.000 kcal cada dia" : "Dèficit: uns 1.900 kcal els dies alts i 1.500-1.600 els baixos";
-  if (n <= 4) return { titol: "Setmana " + n + ", recuperació del bessó", linies: [...OCT[n - 1].resum, kcal] };
-  if (n === 5) return { titol: "Setmana 5, descàrrega i tornada a la pista", linies: ["Mateixos pesos que la setmana 4, amb una sola sèrie pesada", "Diumenge, primera pista: 6×40 m al 70-80 %", "Nova setmana: pista diumenge, cama dimecres i divendres", kcal] };
-  if (n <= 8) return { titol: "Setmana " + n + ", força màxima", linies: ["Box squat pesat: " + PN.squat[n - 5], n === 8 ? "Comencen els dos dies de pista: divendres a la tarda i diumenge al matí, si el bessó ha respost bé" : "Pista de diumenge: acceleracions de 20-30 m, pujant d'intensitat", "Bessó: s'hi afegeixen les elevacions amb el peu girat", kcal] };
-  if (n <= 12) return { titol: "Setmana " + n + ", pic de força", linies: ["Box squat pesat: " + PN.squat[n - 5], "Divendres a la tarda: acceleració" + (n >= 10 ? " amb tacs" : "") + (n === 12 ? " i trineu lleuger" : ""), "Diumenge al matí: velocitat" + (n >= 10 ? ", amb curses llançades" : ""), n === 12 ? "Setmana de Nadal. " + kcal + "; els àpats de festa substitueixen el dinar o el sopar" : kcal] };
-  if (n === 13) return { titol: "Setmana 13, final d'any i inici de la FMD", linies: ["De dilluns a dijous, entrenament normal: últim dia pesat dimecres", "Divendres 1 de gener comença la FMD: descans total", kcal + " fins dijous"] };
-  if (n === 14) return { titol: "Setmana 14, FMD i tornada", linies: ["Dilluns i dimarts: dies 4 i 5 de la FMD", "Dimecres: transició, realimentació suau", "Dijous a diumenge: pesos al 85-90 %, cap sprint màxim", "Proteïna a 110 g des de dijous. El pes que compta és la mitjana de la setmana 15"] };
-  return { titol: "Setmana " + n + ", conversió a potència", linies: ["Una sola sèrie pesada i més feina balística", "Dos dies de pista: tacs divendres a la tarda i velocitat llançada diumenge", "Torso en manteniment", kcal] };
+  const kcal = MANT.includes(n) ? "Mantenimiento: unos 2.000 kcal cada día" : "Déficit: unos 1.900 kcal los días altos y 1.500-1.600 los bajos";
+  const c = CARRERA[n], prot = "Proteína: 125-145 g en cuatro tomas";
+  let r;
+  if (n <= 4) r = { titol: "Semana " + n + ", recuperación del gemelo", linies: [...OCT[n - 1].resum, kcal] };
+  else if (n === 5) r = { titol: "Semana 5, descarga y vuelta a la pista", linies: ["Mismos pesos que la semana 4, con una sola serie pesada", "Domingo, primera pista: 6×40 m al 70-80 %", "Nueva semana: pista el domingo, pierna miércoles y viernes", kcal] };
+  else if (n <= 8) r = { titol: "Semana " + n + ", fuerza máxima", linies: ["Box squat pesado: " + PN.squat[n - 5], n === 8 ? "Empiezan los dos días de pista: viernes por la tarde y domingo por la mañana, si el gemelo ha respondido bien" : "Pista del domingo: aceleraciones de 20-30 m, subiendo la intensidad", "Gemelo: se añaden las elevaciones con el pie girado", kcal] };
+  else if (n <= 12) r = { titol: "Semana " + n + ", pico de fuerza", linies: ["Box squat pesado: " + PN.squat[n - 5], "Viernes por la tarde: aceleración" + (n >= 10 ? " con tacos" : "") + (n === 12 ? " y trineo ligero" : ""), "Domingo por la mañana: velocidad" + (n >= 10 ? ", con carreras lanzadas" : ""), n === 12 ? "Semana de Navidad. " + kcal + "; las comidas de fiesta sustituyen la comida o la cena" : kcal] };
+  else if (n === 13) r = { titol: "Semana 13, final de año e inicio de la FMD", linies: ["De lunes a jueves, entrenamiento normal: último día pesado el miércoles", "El viernes 1 de enero empieza la FMD: descanso total", kcal + " hasta el jueves"] };
+  else if (n === 14) r = { titol: "Semana 14, FMD y vuelta", linies: ["Lunes y martes: días 4 y 5 de la FMD", "Miércoles: transición, realimentación suave", "Jueves a domingo: pesos al 85-90 %, ningún sprint máximo", "Proteína a 125-145 g desde el jueves. El peso que cuenta es la media de la semana 15"] };
+  else if (n <= 17) r = { titol: "Semana " + n + ", conversión a potencia", linies: ["Una sola serie pesada y más trabajo balístico", "Dos días de pista: tacos el viernes por la tarde y velocidad lanzada el domingo", "Torso en mantenimiento", kcal] };
+  else if (n === 18) r = { titol: "Semana 18, descarga y re-test", linies: ["Re-test de fuerza el miércoles: fija las cargas hasta julio", "Test de 30 m el viernes y lanzados el domingo: tu punto de partida", "Test de gemelo el martes", kcal] };
+  else if (n === 39) r = { titol: "Semana 39, Campeonato de España", linies: ["Lunes a miércoles: muy poco volumen; activación dos días antes de tu serie", "Viernes a domingo: Campeonato. Confirma el día y la hora de tu 100 m", "Come normal, con hidratos, y sin probar nada nuevo"] };
+  else if (c) r = { titol: "Semana " + n + ", carrera" + (c.opc ? " opcional" : ""), linies: [c.txt, "Pierna corta el miércoles, sin nada pesado", "Activación dos días antes; el día anterior, descanso", c.opc ? "Si ya tienes la mínima o la repesca, salta la carrera y haz la semana normal" : "Para correr: test de gemelo ≥ 90 % y sesiones al 95 % sin molestias", kcal] };
+  else {
+    const F_TXT = { A: "velocidad máxima", B: "velocidad específica", C: "específico de 100 m", D: "descarga y tests", K: "entre carreras" };
+    const L = { A: ["Pista: tacos hasta 30-40 m el viernes y lanzados con carreras de 60 m el domingo", "Pierna: una serie pesada al 90 % del re-test y trabajo balístico", "Gemelo pesado tres ejercicios el martes"],
+      B: ["Pista: tacos hasta 40-50 m y carreras de 80-100 m al 90-95 %", "Pierna: una serie pesada de 3 repeticiones", "Último ciclo de déficit"],
+      C: [n === 29 ? "Domingo: test de 100 m cronometrado" : "Pista: 60 m al 100 % y 100 m al 90-95 %", "Pierna: una serie pesada de 3 repeticiones", "Sin déficit hasta el Campeonato"],
+      D: ["Una sola serie pesada y la mitad de volumen en pista", "Tests: 30 m el viernes" + (SETM_TEST.includes(n) ? " y gemelo el martes" : ""), "Llega fresco a la siguiente semana"],
+      K: [n === 38 ? "Última semana dura: el viernes, 60 m al 100 %; el domingo, muy poco" : "Semana sin carrera: una sesión de calidad en cada pista", "Pierna: una serie pesada al 90 %", n === 37 ? "El 20 de junio se cierra el plazo de marcas" : "Recuperar y afinar"] }[FASE[n]];
+    r = { titol: "Semana " + n + ", " + F_TXT[FASE[n]], linies: [...L, kcal] };
+  }
+  if (n >= 14) r.linies.push(prot);
+  const fl = faltan(); if (fl) r.linies.push(fl);
+  return r;
 }
 
-/* ---------- Estat, compte i pintat ---------- */
+/* ---------- Estado, cuenta y pintado ---------- */
 const CLAU = "entreno-v1";
 const SB = window.supabase.createClient("https://mwpyxlderrpxqvloclre.supabase.co", "sb_publishable_WrjF9wv1DyRju4cQp6BJqw_KA6pr9n6");
 let fets = {}, reals = {}, pesos = [], recs = [], recDia = 0, setmana = 1, usuari = null, avis = "";
@@ -510,7 +694,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 function setmanaActual() {
   const dif = Math.floor((new Date() - INICI) / (7 * 86400000)) + 1;
-  return Math.max(1, Math.min(17, dif));
+  return Math.max(1, Math.min(ULTIMA, dif));
 }
 function diaAvui() {
   const d = Math.floor((new Date() - dataDia(setmana, 0)) / 86400000);
@@ -519,7 +703,7 @@ function diaAvui() {
 function carregaLocal() { try { const v = localStorage.getItem(CLAU); if (v) fets = JSON.parse(v) || {}; } catch (e) {} }
 function desaLocal() { try { localStorage.setItem(CLAU, JSON.stringify(fets)); } catch (e) {} }
 function pintaEstat() {
-  $("estat").textContent = usuari ? "Les marques es guarden al teu compte." : "Sense sessió: les marques només es guarden en aquest dispositiu.";
+  $("estat").textContent = usuari ? "Las marcas se guardan en tu cuenta." : "Sin sesión: las marcas solo se guardan en este dispositivo.";
 }
 async function carregaRemot() {
   const [p, c, w, rc] = await Promise.all([
@@ -528,7 +712,7 @@ async function carregaRemot() {
     SB.from("pes_corporal").select("dia,kg").order("dia", { ascending: false }).limit(21),
     SB.from("recuperacio").select("dia,readiness,sensacions").gte("dia", diaMenys(140))
   ]);
-  if (p.error || c.error || w.error || rc.error) { avis = "No s'han pogut carregar les dades. Torna-ho a provar."; pintaCompte(); return; }
+  if (p.error || c.error || w.error || rc.error) { avis = "No se han podido cargar los datos. Vuelve a probar."; pintaCompte(); return; }
   if (p.data.length === 0 && Object.keys(fets).length) {
     await SB.from("progres").upsert(Object.keys(fets).map(clau => ({ clau })));
   } else {
@@ -543,13 +727,13 @@ async function marca(id, fet) {
   desaLocal();
   if (!usuari) return;
   const r = fet ? await SB.from("progres").upsert({ clau: id }) : await SB.from("progres").delete().eq("clau", id);
-  if (r.error) { avis = "No s'ha pogut guardar l'última marca."; pintaCompte(); }
+  if (r.error) { avis = "No se ha podido guardar la última marca."; pintaCompte(); }
 }
 async function desaReal(id, exercici, valor) {
   valor = valor.trim();
   if (valor) reals[id] = valor; else delete reals[id];
   const r = valor ? await SB.from("carregues").upsert({ clau: id, exercici, valor }) : await SB.from("carregues").delete().eq("clau", id);
-  if (r.error) { avis = "No s'ha pogut guardar el pes real."; pintaCompte(); }
+  if (r.error) { avis = "No se ha podido guardar el valor real."; pintaCompte(); }
 }
 function mitjana(des, fins) {
   const v = pesos.filter(r => r.dia >= des && r.dia <= fins).map(r => Number(r.kg));
@@ -563,27 +747,27 @@ function pintaPes() {
   const a = mitjana(d(6), d(0)), b = mitjana(d(13), d(7));
   const f = x => x.toFixed(1).replace(".", ",");
   const avuiReg = pesos.find(r => r.dia === d(0));
-  let txt = a ? "Mitjana dels últims 7 dies: " + f(a.m) + " kg (" + a.n + " dies)." : "Encara no hi ha pesades aquesta setmana.";
-  if (a && b) txt += " Setmana anterior: " + f(b.m) + " kg. Diferència: " + (a.m - b.m > 0 ? "+" : "") + f(a.m - b.m) + " kg.";
-  s.innerHTML = '<h2 class="titol-font">Pes en dejú</h2><div class="camps"><input id="kg" type="number" inputmode="decimal" step="0.1" min="40" max="150" aria-label="Pes d\'avui en quilos" placeholder="Pes d\'avui, en kg" value="' + (avuiReg ? Number(avuiReg.kg) : "") + '"><button class="boto" id="desaPes">Desa</button></div><p class="avis">' + txt + "</p>";
+  let txt = a ? "Media de los últimos 7 días: " + f(a.m) + " kg (" + a.n + " días)." : "Todavía no hay pesadas esta semana.";
+  if (a && b) txt += " Semana anterior: " + f(b.m) + " kg. Diferencia: " + (a.m - b.m > 0 ? "+" : "") + f(a.m - b.m) + " kg.";
+  s.innerHTML = '<h2 class="titol-font">Peso en ayunas</h2><div class="camps"><input id="kg" type="number" inputmode="decimal" step="0.1" min="40" max="150" aria-label="Peso de hoy en kilos" placeholder="Peso de hoy, en kg" value="' + (avuiReg ? Number(avuiReg.kg) : "") + '"><button class="boto" id="desaPes">Guardar</button></div><p class="avis">' + txt + "</p>";
   $("desaPes").onclick = async () => {
     const kg = parseFloat(String($("kg").value).replace(",", "."));
     if (!(kg > 40 && kg < 150)) return;
     const r = await SB.from("pes_corporal").upsert({ dia: d(0), kg });
-    if (r.error) { avis = "No s'ha pogut guardar el pes."; pintaCompte(); return; }
+    if (r.error) { avis = "No se ha podido guardar el peso."; pintaCompte(); return; }
     pesos = pesos.filter(x => x.dia !== d(0)); pesos.unshift({ dia: d(0), kg });
     pintaPes();
   };
 }
-/* ---------- Recuperació: readiness i sensacions ---------- */
-const NIV_R = ["No preparat", "Suau", "Normal", "Dur", "Al límit"];
-const NIV_S = ["Molt malament", "Malament", "Normal", "Bé", "Molt bé"];
+/* ---------- Recuperación: readiness y sensaciones ---------- */
+const NIV_R = ["No preparado", "Suave", "Normal", "Duro", "Al límite"];
+const NIV_S = ["Muy mal", "Mal", "Normal", "Bien", "Muy bien"];
 const CONSELL = [
-  "Avui no entrenis. Com a molt, els isomètrics del bessó, mobilitat i una passejada.",
-  "Sessió lleugera: només les sèries explosives i la tècnica, sense les pesades, i la meitat de volum. Si toca pista, fes només l'escalfament i la tècnica.",
-  "Fes la sessió tal com està escrita.",
-  "Bon dia per a les sèries pesades o la pista: fes la sessió sencera.",
-  "Sessió sencera amb confiança, però sense passar dels pesos ni de les intensitats del pla."
+  "Hoy no entrenes. Como mucho, los isométricos del gemelo, movilidad y un paseo.",
+  "Sesión ligera: solo las series explosivas y la técnica, sin las pesadas, y la mitad de volumen. Si toca pista, haz solo el calentamiento y la técnica.",
+  "Haz la sesión tal como está escrita.",
+  "Buen día para las series pesadas o la pista: haz la sesión entera.",
+  "Sesión entera con confianza, pero sin pasar de los pesos ni de las intensidades del plan."
 ];
 function diaMenys(n) { const x = new Date(); x.setDate(x.getDate() - n); return iso(x); }
 function recDe(o) { const k = diaMenys(o); return recs.find(r => r.dia === k) || { dia: k, readiness: null, sensacions: null }; }
@@ -599,7 +783,7 @@ async function desaRec(camp, valor) {
   const res = nou.readiness == null && nou.sensacions == null
     ? await SB.from("recuperacio").delete().eq("dia", r.dia)
     : await SB.from("recuperacio").upsert(nou);
-  if (res.error) { avis = "No s'ha pogut guardar la recuperació."; pintaCompte(); return; }
+  if (res.error) { avis = "No se ha podido guardar la recuperación."; pintaCompte(); return; }
   recs = recs.filter(x => x.dia !== r.dia);
   if (nou.readiness != null || nou.sensacions != null) recs.push(nou);
   pintaRec();
@@ -607,13 +791,13 @@ async function desaRec(camp, valor) {
 function diagnostic() {
   const b = basalDe(0), a = agudaDe(0), a7 = agudaDe(7);
   const xif = { b, a, delta: a && a7 ? a.m - a7.m : null };
-  if (!a) return { xif, cls: "", titol: "Sense dades aquesta setmana", txt: "Apunta el readiness cada dia per veure com evoluciones." };
-  if (!b || b.n < 14) return { xif, cls: "", titol: "Construint la línia basal", txt: "Portes " + (b ? b.n : 0) + " dies registrats. A partir de 14 dies es comença a veure el teu estat normal; amb 90, és fiable." };
+  if (!a) return { xif, cls: "", titol: "Sin datos esta semana", txt: "Apunta el readiness cada día para ver cómo evolucionas." };
+  if (!b || b.n < 14) return { xif, cls: "", titol: "Construyendo la línea basal", txt: "Llevas " + (b ? b.n : 0) + " días registrados. A partir de 14 días se empieza a ver tu estado normal; con 90, es fiable." };
   const dif = a.m - b.m, dl = xif.delta == null ? 0 : xif.delta;
-  if (dif >= -0.25 && dl >= -0.1) return { xif, cls: "ok", titol: "Recuperat", txt: dif > 0.25 ? "Estàs més preparat que de costum i no baixes: assimiles bé la càrrega. Segueix el pla." : "A la teva línia i estable: la càrrega és la que pots assimilar. Segueix el pla." };
-  if (dif >= -0.25) return { xif, cls: "alerta", titol: "Recuperat, però acumulant fatiga", txt: "Encara estàs a la teva línia o per sobre, però baixant respecte a la setmana passada. No afegeixis res fora del pla i vigila els propers dies." };
-  if (dl >= 0.1) return { xif, cls: "alerta", titol: "Fatigat, però recuperant-te", txt: "Per sota de la teva línia, però pujant. Mantén la càrrega actual sense augmentar-la fins que tornis a la basal." };
-  return { xif, cls: "mal", titol: "Acumulant fatiga", txt: "Per sota de la teva línia i " + (dl <= -0.1 ? "baixant" : "sense millorar") + ". Fes descàrrega: una sola sèrie pesada per exercici, com la setmana 5, i repeteix pesos fins que l'aguda torni a pujar. Revisa també son, menjar i estrès." };
+  if (dif >= -0.25 && dl >= -0.1) return { xif, cls: "ok", titol: "Recuperado", txt: dif > 0.25 ? "Estás más preparado que de costumbre y no bajas: asimilas bien la carga. Sigue el plan." : "En tu línea y estable: la carga es la que puedes asimilar. Sigue el plan." };
+  if (dif >= -0.25) return { xif, cls: "alerta", titol: "Recuperado, pero acumulando fatiga", txt: "Todavía estás en tu línea o por encima, pero bajando respecto a la semana pasada. No añadas nada fuera del plan y vigila los próximos días." };
+  if (dl >= 0.1) return { xif, cls: "alerta", titol: "Fatigado, pero recuperándote", txt: "Por debajo de tu línea, pero subiendo. Mantén la carga actual sin aumentarla hasta que vuelvas a la basal." };
+  return { xif, cls: "mal", titol: "Acumulando fatiga", txt: "Por debajo de tu línea y " + (dl <= -0.1 ? "bajando" : "sin mejorar") + ". Haz descarga: una sola serie pesada por ejercicio, como la semana 5, y repite pesos hasta que la aguda vuelva a subir. Revisa también sueño, comida y estrés." };
 }
 function desquadre() {
   let s = 0, n = 0;
@@ -634,8 +818,8 @@ function grafRec() {
   g += linia(agudaDe, 'stroke="var(--graf)" stroke-width="3" stroke-linejoin="round"');
   for (let i = 0; i < N; i++) { const r = recDe(N - 1 - i); if (r.readiness != null) g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.readiness) + '" r="3.5" fill="var(--suau)" opacity="0.7"/>'; }
   [N - 1, Math.floor((N - 1) / 2), 0].forEach(i => { const p = diaMenys(N - 1 - i).split("-"); g += '<text x="' + x(i) + '" y="' + (H - 4) + '" font-size="12" text-anchor="' + (i === 0 ? "start" : i === N - 1 ? "end" : "middle") + '" fill="var(--suau)">' + Number(p[2]) + " " + MESOS[Number(p[1]) - 1] + "</text>"; });
-  return '<svg class="graf" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Readiness de les últimes 6 setmanes, amb la mitjana aguda i la basal">' + g + "</svg>" +
-    '<div class="llegenda"><span><i class="punt"></i>Readiness diari</span><span><i></i>Aguda, 7 dies</span><span><i class="basal"></i>Basal, 90 dies</span></div>';
+  return '<svg class="graf" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Readiness de las últimas 6 semanas, con la media aguda y la basal">' + g + "</svg>" +
+    '<div class="llegenda"><span><i class="punt"></i>Readiness diario</span><span><i></i>Aguda, 7 días</span><span><i class="basal"></i>Basal, 90 días</span></div>';
 }
 function pintaRec() {
   const s = $("rec");
@@ -645,14 +829,14 @@ function pintaRec() {
   const escala = (camp, noms) => '<div class="escala" role="group">' + noms.map((t, i) =>
     '<button data-camp="' + camp + '" data-v="' + (i + 1) + '" aria-pressed="' + (r[camp] === i + 1) + '"><b>' + (i + 1) + "</b><span>" + t + "</span></button>").join("") + "</div>";
   const dl = dg.xif.delta;
-  s.innerHTML = '<h2 class="titol-font">Recuperació</h2>' +
-    '<div class="dies-rec"><button class="boto' + (recDia ? " sec" : "") + '" data-dia="0">Avui</button><button class="boto' + (recDia ? "" : " sec") + '" data-dia="1">Ahir</button></div>' +
-    "<h3>Abans d'entrenar: com de preparat et sents per rendir?</h3>" + escala("readiness", NIV_R) +
+  s.innerHTML = '<h2 class="titol-font">Recuperación</h2>' +
+    '<div class="dies-rec"><button class="boto' + (recDia ? " sec" : "") + '" data-dia="0">Hoy</button><button class="boto' + (recDia ? "" : " sec") + '" data-dia="1">Ayer</button></div>' +
+    "<h3>Antes de entrenar: ¿cómo de preparado te sientes para rendir?</h3>" + escala("readiness", NIV_R) +
     (r.readiness ? '<p class="consell"><b>' + r.readiness + ":</b> " + CONSELL[r.readiness - 1] + "</p>" : "") +
-    "<h3>Després d'entrenar: com t'has sentit?</h3>" + escala("sensacions", NIV_S) +
-    '<div class="xifres"><div><b>' + (dg.xif.b ? f(dg.xif.b.m) : "–") + "</b><span>Basal</span></div><div><b>" + (dg.xif.a ? f(dg.xif.a.m) : "–") + "</b><span>Aguda</span></div><div><b>" + (dl == null ? "–" : (dl > 0 ? "+" : "") + f(dl)) + "</b><span>Tendència</span></div></div>" +
+    "<h3>Después de entrenar: ¿cómo te has sentido?</h3>" + escala("sensacions", NIV_S) +
+    '<div class="xifres"><div><b>' + (dg.xif.b ? f(dg.xif.b.m) : "–") + "</b><span>Basal</span></div><div><b>" + (dg.xif.a ? f(dg.xif.a.m) : "–") + "</b><span>Aguda</span></div><div><b>" + (dl == null ? "–" : (dl > 0 ? "+" : "") + f(dl)) + "</b><span>Tendencia</span></div></div>" +
     '<div class="diag ' + dg.cls + '"><b>' + dg.titol + "</b>" + dg.txt + "</div>" +
-    (desquadre() ? '<div class="diag alerta"><b>Sensacions per sota del readiness</b>Aquesta setmana entrenant et sents pitjor del que esperaves abans de començar. És un senyal primerenc de fatiga.</div>' : "") +
+    (desquadre() ? '<div class="diag alerta"><b>Sensaciones por debajo del readiness</b>Esta semana, entrenando, te sientes peor de lo que esperabas antes de empezar. Es una señal temprana de fatiga.</div>' : "") +
     grafRec();
   s.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => { recDia = Number(b.dataset.dia); pintaRec(); }; });
   s.querySelectorAll(".escala button").forEach(b => { b.onclick = () => {
@@ -663,20 +847,20 @@ function pintaRec() {
 function pintaCompte() {
   const s = $("compte");
   if (usuari) {
-    s.innerHTML = '<div class="camps"><span style="flex:1">Sessió: ' + esc(usuari.email) + '</span><button class="boto sec" id="surt">Surt</button></div>' + (avis ? '<p class="avis">' + esc(avis) + "</p>" : "");
+    s.innerHTML = '<div class="camps"><span style="flex:1">Sesión: ' + esc(usuari.email) + '</span><button class="boto sec" id="surt">Salir</button></div>' + (avis ? '<p class="avis">' + esc(avis) + "</p>" : "");
     $("surt").onclick = () => SB.auth.signOut();
   } else {
-    s.innerHTML = '<h2 class="titol-font">Entra per guardar els avenços</h2><div class="camps"><input id="correu" type="email" autocomplete="email" aria-label="Correu" placeholder="Correu"><input id="clau" type="password" autocomplete="current-password" aria-label="Contrasenya" placeholder="Contrasenya"></div><div class="camps" style="margin-top:8px"><button class="boto" id="entra">Entra</button><button class="boto sec" id="crea">Crea el compte</button></div><p class="avis">' + esc(avis || "Sense sessió, el pla funciona igual però les marques queden només en aquest dispositiu.") + "</p>";
+    s.innerHTML = '<h2 class="titol-font">Entra para guardar tus avances</h2><div class="camps"><input id="correu" type="email" autocomplete="email" aria-label="Correo" placeholder="Correo"><input id="clau" type="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Contraseña"></div><div class="camps" style="margin-top:8px"><button class="boto" id="entra">Entrar</button><button class="boto sec" id="crea">Crear la cuenta</button></div><p class="avis">' + esc(avis || "Sin sesión, el plan funciona igual pero las marcas quedan solo en este dispositivo.") + "</p>";
     const cred = () => ({ email: $("correu").value.trim(), password: $("clau").value });
     $("entra").onclick = async () => {
       const r = await SB.auth.signInWithPassword(cred());
-      if (r.error) { avis = "No s'ha pogut entrar: revisa el correu i la contrasenya, i que hagis confirmat el compte."; pintaCompte(); }
+      if (r.error) { avis = "No se ha podido entrar: revisa el correo y la contraseña, y que hayas confirmado la cuenta."; pintaCompte(); }
     };
     $("crea").onclick = async () => {
       const c = cred();
-      if (c.password.length < 8) { avis = "La contrasenya ha de tenir almenys 8 caràcters."; pintaCompte(); return; }
+      if (c.password.length < 8) { avis = "La contraseña debe tener al menos 8 caracteres."; pintaCompte(); return; }
       const r = await SB.auth.signUp({ email: c.email, password: c.password, options: { emailRedirectTo: location.origin } });
-      avis = r.error ? "No s'ha pogut crear el compte: " + r.error.message : "Compte creat. Obre el correu de confirmació i després entra aquí.";
+      avis = r.error ? "No se ha podido crear la cuenta: " + r.error.message : "Cuenta creada. Abre el correo de confirmación y después entra aquí.";
       pintaCompte();
     };
   }
@@ -691,13 +875,14 @@ function pintaNav() {
     b.innerHTML = '<span class="num">' + g.nom + '</span><span class="dates">' + g.sub + "</span>";
     b.onclick = () => { setmana = g.setmanes[0]; pinta(); };
     c.appendChild(b);
+    if (g === grup) setTimeout(() => b.scrollIntoView({ block: "nearest", inline: "center" }), 0);
   });
   const s = $("setmanes"); s.innerHTML = "";
   grup.setmanes.forEach(n => {
     const b = document.createElement("button");
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", n === setmana ? "true" : "false");
     b.textContent = etiqueta(n);
-    b.setAttribute("aria-label", "Setmana " + n + ", " + etiqueta(n));
+    b.setAttribute("aria-label", "Semana " + n + ", " + etiqueta(n));
     b.onclick = () => { setmana = n; pinta(); };
     s.appendChild(b);
   });
@@ -710,7 +895,7 @@ function pinta() {
   const avui = diaAvui();
   diesDe(setmana).forEach((d, di) => {
     const det = document.createElement("details");
-    det.className = "dia" + (di === avui ? " avui" : "");
+    det.className = "dia" + (di === avui ? " avui" : "") + (d.carrera ? " carrera" : "");
     if (di === avui) det.open = true;
     const sum = document.createElement("summary");
     sum.innerHTML = '<span class="nom titol-font">' + d.nom + '</span><span class="tema">' + d.tema + '</span><span class="compte"></span>';
@@ -738,7 +923,7 @@ function pinta() {
       lab.appendChild(inp); lab.appendChild(t); fila.appendChild(lab);
       if (usuari) {
         const real = document.createElement("input"); real.className = "real"; real.type = "text";
-        real.placeholder = "Fet real, si és diferent"; real.setAttribute("aria-label", "Fet real a " + e[0]);
+        real.placeholder = "Hecho real, si es distinto"; real.setAttribute("aria-label", "Hecho real en " + e[0]);
         real.value = reals[id] || "";
         real.onchange = () => desaReal(id, e[0], real.value);
         fila.appendChild(real);
