@@ -124,11 +124,12 @@
     <ul>
       <li>Haz el peso que marca cada día. Si no completas las repeticiones, repite el mismo peso la semana siguiente y toda la progresión se retrasa una semana.</li>
       <li>Hasta enero los pesos eran una proyección. La semana 18 (1-7 de febrero) es de re-test: desde entonces, las cargas se fijan con lo que apuntes en «Hecho real» y con el re-test, no con la proyección.</li>
+      <li>Si una carga del plan no sale con 1-2 repeticiones en reserva (por ejemplo, las dominadas lastradas de diciembre y enero están por encima de tus +15 kg × 3-4 actuales), baja hasta la que sí salga y apúntala en «Hecho real». Las cargas proyectadas son un objetivo, no una obligación.</li>
       <li>Series pesadas: acaba con 1-2 repeticiones en reserva. Series explosivas: no se sube el peso, se sube la velocidad.</li>
       <li>Autorregulación: si las explosivas van lentas, haz solo una serie pesada o ninguna. Calentamiento largo, con 2-3 series de aproximación rápidas.</li>
       <li>Flexión de cadera en polea: la semana 2 se busca la carga; después sube una placa cada dos semanas si completas las repeticiones.</li>
       <li>Descansos: 3 min entre series pesadas, 2 min entre explosivas, 1-2 min en accesorios y gemelo.</li>
-      <li>Desde febrero hay una semana de descarga cada cuatro (semanas 18, 22, 26 y 30): una sola serie pesada, menos volumen en pista y tests.</li>
+      <li>Desde febrero hay una semana de descarga cada cuatro (semanas 18, 22, 26 y 30): una sola serie pesada, menos volumen en pista y tests. En la descarga baja el volumen, no la intensidad: siempre hay algún sprint al 95 %.</li>
     </ul>
     <h3>Gemelo y pista</h3>
     <ul>
@@ -241,7 +242,7 @@ EXT[12] = EXT[13] = EXT[11]; EXT[16] = EXT[17] = EXT[15];
 const extensio = n => ["Extensión de cadera en banco de 45°", (EXT[n] || "1×8 con 20 kg") + ". Espalda recta, baja en 3 s" + ((EXT[n] || "kg").includes("kg") ? "; el disco, contra el pecho" : "")];
 const CMJ = ["Test de salto CMJ", "Después del calentamiento, 3 saltos con las manos en la cadera. Mídelos con una app de salto y apunta el mejor en «Hecho real»"];
 const TEST_BESSO = ["Test de gemelo", "Elevaciones a una pierna hasta el fallo, peso corporal, con las dos piernas. Apunta las repeticiones de cada una en «Hecho real» (por ejemplo, «izq. 24 / der. 22»)", true];
-const SETM_TEST = [2, 4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 33, 37];
+const SETM_TEST = [2, 4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 31, 33, 37];
 const CRONO = ". Cronométralos y apunta el mejor tiempo en «Hecho real»";
 
 /* ---------- Octubre (semanas 1-4) ---------- */
@@ -490,11 +491,11 @@ const ACEL = {
   20: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
   21: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×20 m, 3 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos larga", "1×40 m, 5 min"]],
   22: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
-  23: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salidas de tacos", "2×40 m, 5 min"]],
+  23: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salidas de tacos", "2×40 m, 5 min"]],
   24: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salidas de tacos", "2×40 m, 5 min"]],
   25: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salidas de tacos", "2×50 m al 95 %, 6 min"]],
   26: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
-  27: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salidas de tacos", "2×50 m a ritmo de carrera, 6 min"]],
+  27: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salida de tacos", "1×50 m a ritmo de carrera"]],
   28: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Salida de tacos", "1×60 m al 100 %"]],
   29: [["Salidas de tacos", "2×10 m, 2 min"], ["Salidas de tacos", "3×30 m, 4 min"], ["Salida de tacos", "1×50 m al 95 %"]],
   30: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "2×20 m al 95 %, 3 min"]],
@@ -509,15 +510,15 @@ const VEL = {
   19: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], LANZ(4, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 95 %, 8 min"]],
   20: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], LANZ(3, 30, "100 %"), ["Carreras de 60 m", "2×60 m al 95 %, 8 min"]],
   21: [["Zancadas", "3×20 m"], LANZ(3, 20, "100 %"), ["Carrera de 80 m", "1×80 m al 90 %"], ["Carrera de 60 m", "1×60 m al 95 %, 8 min después"]],
-  22: [["Progresivos", "4×60 m al 80-90 %"], LANZ(2, 20, "95-100 %")],
+  22: [["Progresivos", "3×60 m al 80-90 %"], LANZ(2, 20, "95-100 %"), ["Carrera de 60 m", "1×60 m al 95 %: en la descarga baja el volumen, no la intensidad"]],
   23: [["Zancadas", "2×20 m"], LANZ(3, 20, "100 %"), ["Carreras de 80 m", "2×80 m al 90-95 %, 10 min"]],
   24: [["Zancadas", "2×20 m"], LANZ(2, 30, "100 %"), ["Carrera de 100 m", "1×100 m al 90 %"], ["Carrera de 80 m", "1×80 m al 95 %, 12 min después"]],
   25: [["Zancadas", "2×20 m"], LANZ(3, 20, "100 %"), ["Carreras de 100 m", "2×100 m al 90-95 %, 15 min"]],
-  26: [["Progresivos", "4×60 m al 80-90 %"], LANZ(2, 20, "95-100 %")],
+  26: [["Progresivos", "3×60 m al 80-90 %"], LANZ(2, 20, "95-100 %"), ["Carrera de 60 m", "1×60 m al 95 %: en la descarga baja el volumen, no la intensidad"]],
   27: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 100 m", "1×100 m al 90 %, 12 min después"]],
   28: [LANZ(2, 20, "100 %"), ["Carrera de 80 m", "1×80 m al 100 %"], ["Carrera de 100 m", "1×100 m al 95 %, 15 min después"]],
   29: [["Aceleraciones", "2×30 m al 95 %, 4 min"], ["Test de 100 m", "1 intento desde tacos al 100 %, cronometrado (mejor con células). Apunta tiempo y viento en «Hecho real»"]],
-  30: [["Progresivos", "4×60 m al 80-90 %"], ["Carreras de 60 m", "2×60 m al 90 %, 8 min"]],
+  30: [["Progresivos", "3×60 m al 80-90 %"], LANZ(2, 20, "95 %"), ["Carrera de 60 m", "1×60 m al 95 %"]],
   31: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
   33: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
   37: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 100 m", "1×100 m al 90 %"]],
@@ -537,7 +538,7 @@ function torsoPrim(n) {
     ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", (una ? "1×4" : "2×4") + " con la carga real de la semana 17"],
     ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
     ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
-    ["Core", "3 series"], BAAR_T("de la banca y el remo") ] };
+    ["Core", "3 series"], ...(CARRERA[n] && n !== 39 ? [["Nórdicos de mantenimiento", "1×4, peso corporal. Con tres semanas seguidas de carreras, una dosis mínima mantiene la fuerza excéntrica"]] : []), BAAR_T("de la banca y el remo") ] };
 }
 function bessoPrim(n) {
   const f = FASE[n], c = CARRERA[n], ll = !!c || f === "D" || f === "T";
