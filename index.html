@@ -159,8 +159,14 @@
     <ul>
       <li>Proteína: 125-145 g al día (1,7-2,0 g/kg con 73 kg), en cuatro tomas de 30-40 g: desayuno, comida, merienda y cena. El colágeno no cuenta.</li>
       <li>Déficit en ciclos: 3 semanas de déficit y 1 de mantenimiento, alineado con las descargas. Déficit: unos 1.900 kcal los días altos y 1.500-1.600 los bajos. Mantenimiento: unos 2.000 cada día.</li>
+      <li>Ojo con el mantenimiento: por fórmula, con 73 kg, 164 cm, 53 años y 6 días de actividad, lo esperable son unas 2.300-2.600 kcal. Mantenimiento de verdad es lo que deja estable tu peso medio de 7 días: si con 2.000 bajas, súbelo hasta que se estabilice.</li>
+      <li>En déficit, como mucho 0,5 % del peso por semana (unos 350 g). Si el readiness baja o el CMJ cae dos semanas seguidas, sube 200-300 kcal antes de tocar el entrenamiento: comer poco de forma mantenida frena la fuerza, el hueso y la recuperación.</li>
+      <li>Antes de entrenar, una comida con hidratos 2-3 h antes o un plátano 45-60 min antes. Nunca pista en ayunas.</li>
       <li>Último déficit: semanas 23-25 (marzo). Desde el 29 de marzo, mantenimiento hasta el Campeonato: se llega a las carreras sin restricción.</li>
       <li>Huevos: solo en los desayunos de fin de semana, máximo 6 por semana.</li>
+      <li>Calcio: unos 1.000 mg al día para el hueso. Yogur y bebida de soja enriquecidos con calcio, sardinas con espina, tofu cuajado con sales de calcio, legumbre y verdura de hoja.</li>
+      <li>Fibra y color: verdura en comida y cena, fruta cada día y legumbre a diario. Ya está en el menú: no lo recortes en el déficit.</li>
+      <li>Alcohol: cuanto menos, mejor para el rendimiento y la salud. Nada en las 48 h antes de una carrera.</li>
       <li>La pizza casera, la noche antes de un día alto: domingo en octubre, sábado desde noviembre. Media pizza con ensalada.</li>
       <li>La semana 11 es de mantenimiento: coincide con el pico de fuerza y los primeros sprints al 100 %.</li>
       <li>Control: peso medio de 7 días en ayunas, pliegues mensuales y cintura. Si baja menos de 150 g por semana, quita frutos secos; si baja más de 400 g, añade hidratos los días altos.</li>
@@ -177,8 +183,11 @@
     <ul>
       <li>FMD del 1 al 5 de enero: descanso total, solo estiramientos y paseos suaves. Sal desde el primer día.</li>
       <li>El 6 de enero no cuenta para las tendencias: el peso y el CMJ salen bajos por la FMD.</li>
-      <li>Omega-3: las dos cápsulas no deben sumar más de 1 g de EPA y DHA.</li>
-      <li>Analítica en enero con cistatina C, avisando de que tomas creatina.</li>
+      <li>Creatina: 3-5 g al día, todos los días, también los de descanso.</li>
+      <li>Colágeno antes de los isométricos: 10-15 g con unos 50 mg de vitamina C (medio kiwi o media naranja).</li>
+      <li>Cafeína en carreras (opcional): unos 200 mg (3 mg/kg) 60 min antes. Pruébala antes en dos entrenamientos de pista; si te altera el sueño o el estómago, nada.</li>
+      <li>Omega-3: las dos cápsulas no deben sumar más de 1 g de EPA y DHA. Con más dosis aumenta el riesgo de fibrilación auricular en mayores.</li>
+      <li>Analítica en enero con cistatina C, avisando de que tomas creatina, y además perfil lipídico, glucosa y HbA1c, ferritina, vitamina D (25-OH) y B12.</li>
     </ul>
   </section>
 
@@ -649,7 +658,7 @@ const BOL = "Yogur de soja, 30 g de proteína vegetal, frutos rojos o granada, n
 const BASE_DIN = "Bote de legumbre con ensalada, hummus y aguacate, más 100 g de tempeh o una lata de pescado. ";
 const BASE_SOP = "Lata de melva, caballa o sardinas con verdura, más yogur de soja con 15 g de proteína vegetal, o 100 g de tempeh o tofu";
 const OUS = "3 huevos a la plancha, 1 tostada y yogur de soja con 15 g de proteína vegetal";
-const BERENAR = ["Merienda", "Yogur de soja con 25 g de proteína vegetal (unos 30 g de proteína). Para compensar, quita un puñado de frutos secos de otra comida"];
+const BERENAR = ["Merienda o antes de dormir", "Yogur de soja enriquecido con calcio y 25 g de proteína vegetal (unos 30 g de proteína). Antes de dormir también sirve: ayuda a la recuperación nocturna. Para compensar, quita un puñado de frutos secos de otra comida"];
 function ambMenjar(dies, n) {
   const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, ULTIMA)), mant = MANT.includes(n), oct = n <= 4, c = CARRERA[n];
   dies.forEach((d, i) => {
@@ -680,7 +689,14 @@ function ambMenjar(dies, n) {
     if (c && i === c.d - 1) sop = "La noche antes de la carrera: cena conocida, con arroz o pasta, sin probar nada nuevo";
     if (dema === F) sop = "Última cena antes de la FMD: normal, sin excesos";
     d.menjar = [["Desayuno", esm], ["Comida", din], BERENAR, ["Cena", sop],
-      ["Suplementos", "Creatina y vitamina D en el desayuno, 1 omega-3 en la comida y 1 en la cena" + (multi ? ". Hoy toca multivitamínico" : "")]];
+      ["Suplementos", "Creatina (3-5 g) y vitamina D en el desayuno, 1 omega-3 en la comida y 1 en la cena" + (multi ? ". Hoy toca multivitamínico" : "")]];
+    if (c && (i === c.d || (c.cto && i > c.d))) {
+      d.titolMenjar = "Comida, día de carrera";
+      d.menjar = [["Antes de correr", "Comida conocida 3-4 h antes: arroz, pasta o pan con algo de proteína, poca fibra y poca grasa. Un plátano 60 min antes. Agua con algo de sal"],
+        ["Cafeína (opcional)", "Unos 200 mg 60 min antes, solo si ya la probaste en entrenamientos"],
+        ["Después", "En la hora siguiente, 30-40 g de proteína con hidratos. Cena libre y sana"],
+        ["Suplementos", "Creatina (3-5 g) y vitamina D en el desayuno, omega-3 como siempre"]];
+    }
   });
   return dies;
 }
