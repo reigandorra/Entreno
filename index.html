@@ -977,8 +977,9 @@ function pintaRec() {
 function pintaCompte() {
   const s = $("compte");
   if (usuari) {
-    s.innerHTML = '<div class="camps"><span style="flex:1">Sesión: ' + esc(usuari.email) + '</span><button class="boto sec" id="surt">Salir</button></div>' + (avis ? '<p class="avis">' + esc(avis) + "</p>" : "");
+    s.innerHTML = '<div class="camps"><span style="flex:1">Sesión: ' + esc(usuari.email) + '</span><button class="boto sec" id="baixa">Descargar mis datos</button><button class="boto sec" id="surt">Salir</button></div>' + (avis ? '<p class="avis">' + esc(avis) + "</p>" : "");
     $("surt").onclick = () => SB.auth.signOut();
+    $("baixa").onclick = exporta;
   } else {
     s.innerHTML = '<h2 class="titol-font">Entra para guardar tus avances</h2><div class="camps"><input id="correu" type="email" autocomplete="email" aria-label="Correo" placeholder="Correo"><input id="clau" type="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Contraseña"></div><div class="camps" style="margin-top:8px"><button class="boto" id="entra">Entrar</button><button class="boto sec" id="crea">Crear la cuenta</button></div><p class="avis">' + esc(avis || "Sin sesión, el plan funciona igual pero las marcas quedan solo en este dispositivo.") + "</p>";
     const cred = () => ({ email: $("correu").value.trim(), password: $("clau").value });
@@ -995,6 +996,36 @@ function pintaCompte() {
     };
   }
   pintaPes(); pintaRec(); pintaEstat();
+}
+/* ---------- Descarga de datos (CSV) ---------- */
+async function exporta() {
+  const [c, w, rc] = await Promise.all([
+    SB.from("carregues").select("clau,exercici,valor").range(0, 9999),
+    SB.from("pes_corporal").select("dia,kg").order("dia").range(0, 9999),
+    SB.from("recuperacio").select("dia,readiness,sensacions").order("dia").range(0, 9999)
+  ]);
+  if (c.error || w.error || rc.error) { avis = "No se han podido descargar los datos. Vuelve a probar."; pintaCompte(); return; }
+  const info = clau => {
+    const m = /^s(\d+)d(\d)(?:e(\d+)|c)$/.exec(clau); if (!m) return null;
+    const n = +m[1], di = +m[2], d = diesDe(n)[di], e = m[3] != null && d ? d.ex[+m[3]] : null;
+    return { fecha: iso(dataDia(n, di)), n, dia: d ? d.nom : "", plan: m[3] == null ? "Calentamiento general" : e ? e[0] : "", pauta: e ? e[1].split(" · ")[0] : "" };
+  };
+  const files = [];
+  c.data.forEach(r => { const i = info(r.clau) || {}, mateix = !r.exercici || r.exercici === i.plan; files.push(["real", i.fecha || "", i.n || "", i.dia || "", r.exercici || i.plan || "", mateix ? i.pauta || "" : "", r.valor]); });
+  w.data.forEach(r => files.push(["peso", r.dia, "", "", "Peso en ayunas (kg)", "", r.kg]));
+  rc.data.forEach(r => {
+    if (r.readiness != null) files.push(["recuperacion", r.dia, "", "", "Readiness (1-5)", "", r.readiness]);
+    if (r.sensacions != null) files.push(["recuperacion", r.dia, "", "", "Sensaciones (1-5)", "", r.sensacions]);
+  });
+  Object.keys(fets).forEach(k => { const i = info(k); if (i) files.push(["hecho", i.fecha, i.n, i.dia, i.plan, i.pauta, 1]); });
+  files.sort((x, y) => String(x[1]).localeCompare(String(y[1])));
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const csv = "\ufeff" + [["tabla", "fecha", "semana", "dia", "ejercicio", "pauta del plan", "valor"], ...files].map(f => f.map(q).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "entreno-datos-" + iso(new Date()) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 function pintaNav() {
   const c = $("carrers"); c.innerHTML = "";
