@@ -157,14 +157,16 @@
     </ul>
     <h3>Comida</h3>
     <ul>
-      <li>Proteína: 125-145 g al día (1,7-2,0 g/kg con 73 kg), en cuatro tomas de 30-40 g: desayuno, comida, merienda y cena. El colágeno no cuenta.</li>
+      <li>Proteína: 115-120 g al día (1,6 g/kg con 73 kg), casi toda vegetal, repartida en desayuno, comida, merienda y cena. El colágeno no cuenta. Es más de lo que propone Longo (0,7-0,8 g/kg) a propósito: hasta el Campeonato manda ganar fuerza y no perder músculo. Después de julio se puede bajar.</li>
+      <li>Ventana de 12 horas: todas las comidas entre, por ejemplo, las 8:00 y las 20:00, y nada en las 3 horas antes de dormir.</li>
+      <li>Pescado y marisco: 3-4 veces por semana, de bajo mercurio (sardina, caballa, melva, salmón, merluza, bacalao, marisco). El menú ya lo limita.</li>
       <li>Déficit en ciclos: 3 semanas de déficit y 1 de mantenimiento, alineado con las descargas. Déficit: unos 1.900 kcal los días altos y 1.500-1.600 los bajos. Mantenimiento: unos 2.000 cada día.</li>
       <li>Ojo con el mantenimiento: por fórmula, con 73 kg, 164 cm, 53 años y 6 días de actividad, lo esperable son unas 2.300-2.600 kcal. Mantenimiento de verdad es lo que deja estable tu peso medio de 7 días: si con 2.000 bajas, súbelo hasta que se estabilice.</li>
       <li>En déficit, como mucho 0,5 % del peso por semana (unos 350 g). Si el readiness baja o el CMJ cae dos semanas seguidas, sube 200-300 kcal antes de tocar el entrenamiento: comer poco de forma mantenida frena la fuerza, el hueso y la recuperación.</li>
       <li>Antes de entrenar, una comida con hidratos 2-3 h antes o un plátano 45-60 min antes. Nunca pista en ayunas.</li>
       <li>Último déficit: semanas 23-25 (marzo). Desde el 29 de marzo, mantenimiento hasta el Campeonato: se llega a las carreras sin restricción.</li>
-      <li>El menú rota cada día: 6 desayunos, 4 de huevos para el fin de semana, 11 comidas, 11 cenas y 5 meriendas. Si un plato no te apetece, cámbialo por otro de la misma toma: todos llevan una proteína parecida.</li>
-      <li>Huevos: solo en los desayunos de fin de semana, máximo 6 por semana.</li>
+      <li>El menú rota cada día: 6 desayunos, 4 de huevos para el sábado, 11 comidas, 11 cenas y 5 meriendas. Si un plato no te apetece, cámbialo por otro de la misma toma: todos llevan una proteína parecida.</li>
+      <li>Huevos: solo el desayuno del sábado, como mucho 3 por semana.</li>
       <li>Calcio: unos 1.000 mg al día para el hueso. Yogur y bebida de soja enriquecidos con calcio, sardinas con espina, tofu cuajado con sales de calcio, legumbre y verdura de hoja.</li>
       <li>Fibra y color: verdura en comida y cena, fruta cada día y legumbre a diario. Ya está en el menú: no lo recortes en el déficit.</li>
       <li>Alcohol: cuanto menos, mejor para el rendimiento y la salud. Nada en las 48 h antes de una carrera.</li>
@@ -668,7 +670,7 @@ const OUSV = [
   "3 huevos a la plancha, 1 tostada y yogur de soja con 15 g de proteína vegetal",
   "Tortilla francesa de 3 huevos con espinacas y champiñones, y 1 tostada con tomate",
   "Shakshuka: 3 huevos en salsa de tomate y pimiento, con 1 tostada",
-  "3 huevos revueltos con gambas y ajos tiernos, y 1 tostada"
+  "3 huevos revueltos con espárragos trigueros y ajos tiernos, y 1 tostada"
 ];
 const DINS = [ // [plato, hidrato que lo acompaña]
   ["Lentejas estofadas con verduras y una lata de mejillones o 100 g de tofu", "pan integral"],
@@ -703,9 +705,18 @@ const BERENARS = [
   "Una lata grande de atún al natural (unos 110 g escurrido) con 2 tortitas de maíz",
   "Bebida de soja enriquecida con 20 g de proteína vegetal y 10 almendras"
 ];
-const berenar = k => ["Merienda o antes de dormir", BERENARS[k % BERENARS.length] + " (unos 25-30 g de proteína). Antes de dormir también sirve. Para compensar, quita un puñado de frutos secos de otra comida"];
+const berenar = j => ["Merienda", BERENARS[j] + " (unos 25-30 g de proteína). Dentro de tu ventana de 12 horas, no antes de dormir. Para compensar, quita un puñado de frutos secos de otra comida"];
+// Opciones con pescado o marisco, para no pasar de 4 a la semana
+const PEIX = { E: [3], D: [0, 1, 2, 3, 4, 6, 8], S: [0, 1, 3, 4, 6, 8, 10], B: [3] };
+function tria(llista, clau, inici, st) {
+  for (let t = 0; t < llista.length; t++) {
+    const j = (inici + t) % llista.length, peix = PEIX[clau].includes(j);
+    if (!peix || st.peix < 4) { if (peix) st.peix++; return j; }
+  }
+  return inici % llista.length;
+}
 function ambMenjar(dies, n) {
-  const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, ULTIMA)), mant = MANT.includes(n), oct = n <= 4, c = CARRERA[n];
+  const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, ULTIMA)), mant = MANT.includes(n), oct = n <= 4, c = CARRERA[n], st = { peix: 0 };
   dies.forEach((d, i) => {
     const a = alts[i], dema = i < 6 ? alts[i + 1] : seg[0], cap = i >= 5;
     const data = dataDia(n, i), multi = Math.floor(data.getTime() / 86400000) % 2 === 0;
@@ -721,20 +732,20 @@ function ambMenjar(dies, n) {
     }
     const alt = mant ? 1 : a, demaAlt = mant ? 1 : (dema === 1 ? 1 : 0);
     d.titolMenjar = mant ? "Comida, semana de mantenimiento" : "Comida, día " + (alt ? "alto" : "bajo") + " en hidratos";
-    const ousAvui = cap && (oct || i === 5), k = Math.round((data - INICI) / 86400000);
-    const E = ESMS[k % ESMS.length], Dn = DINS[(k * 4 + 1) % DINS.length];
+    const ousAvui = i === 5, k = Math.round((data - INICI) / 86400000);
+    const E = ESMS[tria(ESMS, "E", k, st)], Dn = DINS[tria(DINS, "D", k * 4 + 1, st)], jB = tria(BERENARS, "B", k, st);
     const esm = ousAvui ? OUSV[n % OUSV.length] : E[0] + ", con " + (alt ? E[1] : E[2]);
     let din = Dn[0] + ". " + (mant ? "Con " + Dn[1] + " y una fruta de postre" : alt ? "Con una ración normal de " + Dn[1] + " y fruta de postre" : "Con media ración de " + Dn[1] + ", más verdura y sin postre");
     if (cap) din = (!oct && i === 6) ? "Después de " + (c && c.d === 6 ? "la carrera" : "la pista") + ": libre y sano, unos 700 kcal, con 35-40 g de proteína y arroz, pasta o patata"
       : "Libre y sano, unos 600 kcal, con 35-40 g de proteína: pescado, tempeh o legumbre";
-    let sop = SOPS[(k * 7 + 3) % SOPS.length] + (demaAlt ? ", con 2 tostadas con hummus o una patata" : ", sin tostadas");
+    let sop = SOPS[tria(SOPS, "S", k * 7 + 3, st)] + (demaAlt ? ", con 2 tostadas con hummus o una patata" : ", sin tostadas");
     if (i === 5) sop = oct ? "Libre y sano, unos 500 kcal, con 35-40 g de proteína"
       : c && c.d === 5 ? "Después de la carrera: libre y sano, unos 700 kcal, con 35-40 g de proteína"
-      : "Media pizza casera con atún o anchoas y ensalada: mañana hay " + (c && c.d === 6 ? "carrera" : "pista");
-    if (oct && i === 6) sop = "Media pizza casera con atún o anchoas y ensalada, o la cena habitual con 2 tostadas";
+      : "Media pizza casera de verduras y tofu ahumado, con ensalada: mañana hay " + (c && c.d === 6 ? "carrera" : "pista");
+    if (oct && i === 6) sop = "Media pizza casera de verduras y tofu ahumado, con ensalada, o la cena habitual con 2 tostadas";
     if (c && i === c.d - 1) sop = "La noche antes de la carrera: cena conocida, con arroz o pasta, sin probar nada nuevo";
     if (dema === F) sop = "Última cena antes de la FMD: normal, sin excesos";
-    d.menjar = [["Desayuno", esm], ["Comida", din], berenar(k), ["Cena", sop],
+    d.menjar = [["Desayuno", esm], ["Comida", din], berenar(jB), ["Cena", sop],
       ["Suplementos", "Creatina (3-5 g) y vitamina D en el desayuno, 1 omega-3 en la comida y 1 en la cena" + (multi ? ". Hoy toca multivitamínico" : "")]];
     if (c && (i === c.d || (c.cto && i > c.d))) {
       d.titolMenjar = "Comida, día de carrera";
@@ -754,14 +765,14 @@ function faltan() {
 }
 function resum(n) {
   const kcal = MANT.includes(n) ? "Mantenimiento: unos 2.000 kcal cada día" : "Déficit: unos 1.900 kcal los días altos y 1.500-1.600 los bajos";
-  const c = CARRERA[n], prot = "Proteína: 125-145 g en cuatro tomas";
+  const c = CARRERA[n], prot = "Proteína: 115-120 g, casi toda vegetal, en una ventana de 12 horas";
   let r;
   if (n <= 4) r = { titol: "Semana " + n + ", recuperación del gemelo", linies: [...OCT[n - 1].resum, kcal] };
   else if (n === 5) r = { titol: "Semana 5, descarga y vuelta a la pista", linies: ["Mismos pesos que la semana 4, con una sola serie pesada", "Domingo, primera pista: 6×40 m al 70-80 %", "Nueva semana: pista el domingo, pierna miércoles y viernes", kcal] };
   else if (n <= 8) r = { titol: "Semana " + n + ", fuerza máxima", linies: ["Box squat pesado: " + PN.squat[n - 5], n === 8 ? "Empiezan los dos días de pista: viernes por la tarde y domingo por la mañana, si el gemelo ha respondido bien" : "Pista del domingo: aceleraciones de 20-30 m, subiendo la intensidad", "Gemelo: se añaden las elevaciones con el pie girado", kcal] };
   else if (n <= 12) r = { titol: "Semana " + n + ", pico de fuerza", linies: ["Box squat pesado: " + PN.squat[n - 5], "Viernes por la tarde: aceleración" + (n >= 10 ? " con tacos" : "") + (n === 12 ? " y trineo ligero" : ""), "Domingo por la mañana: velocidad" + (n >= 10 ? ", con carreras lanzadas" : ""), n === 12 ? "Semana de Navidad. " + kcal + "; las comidas de fiesta sustituyen la comida o la cena" : kcal] };
   else if (n === 13) r = { titol: "Semana 13, final de año e inicio de la FMD", linies: ["De lunes a jueves, entrenamiento normal: último día pesado el miércoles", "El viernes 1 de enero empieza la FMD: descanso total", kcal + " hasta el jueves"] };
-  else if (n === 14) r = { titol: "Semana 14, FMD y vuelta", linies: ["Lunes y martes: días 4 y 5 de la FMD", "Miércoles: transición, realimentación suave", "Jueves a domingo: pesos al 85-90 %, ningún sprint máximo", "Proteína a 125-145 g desde el jueves. El peso que cuenta es la media de la semana 15"] };
+  else if (n === 14) r = { titol: "Semana 14, FMD y vuelta", linies: ["Lunes y martes: días 4 y 5 de la FMD", "Miércoles: transición, realimentación suave", "Jueves a domingo: pesos al 85-90 %, ningún sprint máximo", "Proteína a 115-120 g desde el jueves. El peso que cuenta es la media de la semana 15"] };
   else if (n <= 17) r = { titol: "Semana " + n + ", conversión a potencia", linies: ["Una sola serie pesada y más trabajo balístico", "Dos días de pista: tacos el viernes por la tarde y velocidad lanzada el domingo", "Torso en mantenimiento", kcal] };
   else if (n === 18) r = { titol: "Semana 18, descarga y re-test", linies: ["Re-test de fuerza el miércoles: fija las cargas hasta julio", "Test de 30 m el viernes y lanzados el domingo: tu punto de partida", "Test de gemelo el martes", kcal] };
   else if (n === 39) r = { titol: "Semana 39, Campeonato de España", linies: ["Lunes a miércoles: muy poco volumen; activación dos días antes de tu serie", "Viernes a domingo: Campeonato. Confirma el día y la hora de tu 100 m", "Come normal, con hidratos, y sin probar nada nuevo"] };
