@@ -163,6 +163,7 @@
       <li>En déficit, como mucho 0,5 % del peso por semana (unos 350 g). Si el readiness baja o el CMJ cae dos semanas seguidas, sube 200-300 kcal antes de tocar el entrenamiento: comer poco de forma mantenida frena la fuerza, el hueso y la recuperación.</li>
       <li>Antes de entrenar, una comida con hidratos 2-3 h antes o un plátano 45-60 min antes. Nunca pista en ayunas.</li>
       <li>Último déficit: semanas 23-25 (marzo). Desde el 29 de marzo, mantenimiento hasta el Campeonato: se llega a las carreras sin restricción.</li>
+      <li>El menú rota cada día: 6 desayunos, 4 de huevos para el fin de semana, 11 comidas, 11 cenas y 5 meriendas. Si un plato no te apetece, cámbialo por otro de la misma toma: todos llevan una proteína parecida.</li>
       <li>Huevos: solo en los desayunos de fin de semana, máximo 6 por semana.</li>
       <li>Calcio: unos 1.000 mg al día para el hueso. Yogur y bebida de soja enriquecidos con calcio, sardinas con espina, tofu cuajado con sales de calcio, legumbre y verdura de hoja.</li>
       <li>Fibra y color: verdura en comida y cena, fruta cada día y legumbre a diario. Ya está en el menú: no lo recortes en el déficit.</li>
@@ -654,11 +655,55 @@ function ambEscalf(dies) {
 }
 
 /* ---------- Comida y suplementos ---------- */
-const BOL = "Yogur de soja, 30 g de proteína vegetal, frutos rojos o granada, nueces, canela y cacao, con ";
-const BASE_DIN = "Bote de legumbre con ensalada, hummus y aguacate, más 100 g de tempeh o una lata de pescado. ";
-const BASE_SOP = "Lata de melva, caballa o sardinas con verdura, más yogur de soja con 15 g de proteína vegetal, o 100 g de tempeh o tofu";
-const OUS = "3 huevos a la plancha, 1 tostada y yogur de soja con 15 g de proteína vegetal";
-const BERENAR = ["Merienda o antes de dormir", "Yogur de soja enriquecido con calcio y 25 g de proteína vegetal (unos 30 g de proteína). Antes de dormir también sirve: ayuda a la recuperación nocturna. Para compensar, quita un puñado de frutos secos de otra comida"];
+// Menú rotativo: cada toma lleva unos 30-40 g de proteína (la merienda, 25-30 g)
+const ESMS = [ // [plato, hidratos del día alto, hidratos del día bajo]
+  ["Bol de yogur de soja con 30 g de proteína vegetal, frutos rojos, nueces, canela y cacao", "60 g de avena y un plátano", "30 g de avena"],
+  ["Tofu revuelto (150 g de tofu firme con cúrcuma, espinacas y tomate) con hummus", "2 tostadas de pan integral y una naranja", "1 tostada de pan integral"],
+  ["Porridge con bebida de soja enriquecida, 30 g de proteína vegetal, manzana rallada y canela", "60 g de avena y un puñado de pasas", "30 g de avena"],
+  ["Tostada con 60 g de salmón ahumado, aguacate y tomate, más yogur de soja con 15 g de proteína vegetal", "una segunda tostada y un kiwi", "solo una tostada"],
+  ["Batido de bebida de soja con 30 g de proteína vegetal, 1 cucharada de crema de cacahuete y canela", "un plátano y 40 g de avena", "frutos rojos"],
+  ["Yogur de soja con 30 g de proteína vegetal, kiwi, semillas de calabaza y avellanas", "50 g de muesli sin azúcar y una pera", "25 g de muesli sin azúcar"]
+];
+const OUSV = [
+  "3 huevos a la plancha, 1 tostada y yogur de soja con 15 g de proteína vegetal",
+  "Tortilla francesa de 3 huevos con espinacas y champiñones, y 1 tostada con tomate",
+  "Shakshuka: 3 huevos en salsa de tomate y pimiento, con 1 tostada",
+  "3 huevos revueltos con gambas y ajos tiernos, y 1 tostada"
+];
+const DINS = [ // [plato, hidrato que lo acompaña]
+  ["Lentejas estofadas con verduras y una lata de mejillones o 100 g de tofu", "pan integral"],
+  ["Garbanzos con espinacas y 150 g de bacalao", "pan integral"],
+  ["Ensalada grande de legumbre con hummus, aguacate y una lata de atún o caballa", "pan integral"],
+  ["Poke de 150 g de salmón o tofu marinado, con edamame, pepino, zanahoria y alga", "arroz integral"],
+  ["Alubias blancas con almejas o 150 g de calamar", "pan integral"],
+  ["Wok de 200 g de tofu firme con brócoli, pimiento, setas y anacardos", "fideos de arroz"],
+  ["Pasta de lenteja roja (80 g en seco) con tomate, atún, aceitunas y albahaca", "pan integral"],
+  ["Curry de garbanzos y espinacas con 100 g de tempeh y yogur de soja", "arroz basmati"],
+  ["180 g de merluza o lubina al horno con verduras asadas", "patata asada"],
+  ["2 hamburguesas de lentejas o de tofu con ensalada grande y salsa de yogur de soja", "pan integral"],
+  ["120 g de seitán salteado con pimientos, cebolla y champiñones", "quinoa"]
+];
+const SOPS = [
+  "Lata de melva, caballa o sardinas con verdura, más yogur de soja con 15 g de proteína vegetal",
+  "150 g de salmón a la plancha con espárragos o brócoli",
+  "200 g de tofu a la plancha con salsa de soja, jengibre y verduras salteadas",
+  "Crema de calabacín o de calabaza y 2 latas pequeñas de sardinas con espina",
+  "200 g de sepia o calamares a la plancha con ensalada de tomate",
+  "Ensalada templada de lentejas con 100 g de tempeh, rúcula y nueces",
+  "200 g de langostinos salteados con ajo y espárragos trigueros, más yogur de soja con 15 g de proteína vegetal",
+  "Sopa miso con 150 g de tofu, setas y edamame",
+  "200 g de merluza en papillote con calabacín, cebolla y limón",
+  "Berenjena rellena de soja texturizada (50 g en seco) con tomate y orégano",
+  "150 g de pulpo a la gallega con pimentón y ensalada grande"
+];
+const BERENARS = [
+  "Yogur de soja enriquecido con calcio y 25 g de proteína vegetal",
+  "Batido de bebida de soja enriquecida con 25 g de proteína vegetal y canela",
+  "200 g de edamame con sal y un yogur de soja",
+  "Una lata grande de atún al natural (unos 110 g escurrido) con 2 tortitas de maíz",
+  "Bebida de soja enriquecida con 20 g de proteína vegetal y 10 almendras"
+];
+const berenar = k => ["Merienda o antes de dormir", BERENARS[k % BERENARS.length] + " (unos 25-30 g de proteína). Antes de dormir también sirve. Para compensar, quita un puñado de frutos secos de otra comida"];
 function ambMenjar(dies, n) {
   const alts = altSetmana(n), seg = altSetmana(Math.min(n + 1, ULTIMA)), mant = MANT.includes(n), oct = n <= 4, c = CARRERA[n];
   dies.forEach((d, i) => {
@@ -676,19 +721,20 @@ function ambMenjar(dies, n) {
     }
     const alt = mant ? 1 : a, demaAlt = mant ? 1 : (dema === 1 ? 1 : 0);
     d.titolMenjar = mant ? "Comida, semana de mantenimiento" : "Comida, día " + (alt ? "alto" : "bajo") + " en hidratos";
-    const ousAvui = cap && (oct || i === 5);
-    const esm = ousAvui ? OUS : BOL + (alt ? "60 g de avena y un plátano" : "30 g de avena");
-    let din = BASE_DIN + (mant ? "Añade pan o arroz, y una fruta de postre" : alt ? "De postre, una fruta" : "Sin postre ni pan");
+    const ousAvui = cap && (oct || i === 5), k = Math.round((data - INICI) / 86400000);
+    const E = ESMS[k % ESMS.length], Dn = DINS[(k * 4 + 1) % DINS.length];
+    const esm = ousAvui ? OUSV[n % OUSV.length] : E[0] + ", con " + (alt ? E[1] : E[2]);
+    let din = Dn[0] + ". " + (mant ? "Con " + Dn[1] + " y una fruta de postre" : alt ? "Con una ración normal de " + Dn[1] + " y fruta de postre" : "Con media ración de " + Dn[1] + ", más verdura y sin postre");
     if (cap) din = (!oct && i === 6) ? "Después de " + (c && c.d === 6 ? "la carrera" : "la pista") + ": libre y sano, unos 700 kcal, con 35-40 g de proteína y arroz, pasta o patata"
       : "Libre y sano, unos 600 kcal, con 35-40 g de proteína: pescado, tempeh o legumbre";
-    let sop = BASE_SOP + (demaAlt ? ", con 2 tostadas con hummus" : ", sin tostadas");
+    let sop = SOPS[(k * 7 + 3) % SOPS.length] + (demaAlt ? ", con 2 tostadas con hummus o una patata" : ", sin tostadas");
     if (i === 5) sop = oct ? "Libre y sano, unos 500 kcal, con 35-40 g de proteína"
       : c && c.d === 5 ? "Después de la carrera: libre y sano, unos 700 kcal, con 35-40 g de proteína"
       : "Media pizza casera con atún o anchoas y ensalada: mañana hay " + (c && c.d === 6 ? "carrera" : "pista");
     if (oct && i === 6) sop = "Media pizza casera con atún o anchoas y ensalada, o la cena habitual con 2 tostadas";
     if (c && i === c.d - 1) sop = "La noche antes de la carrera: cena conocida, con arroz o pasta, sin probar nada nuevo";
     if (dema === F) sop = "Última cena antes de la FMD: normal, sin excesos";
-    d.menjar = [["Desayuno", esm], ["Comida", din], BERENAR, ["Cena", sop],
+    d.menjar = [["Desayuno", esm], ["Comida", din], berenar(k), ["Cena", sop],
       ["Suplementos", "Creatina (3-5 g) y vitamina D en el desayuno, 1 omega-3 en la comida y 1 en la cena" + (multi ? ". Hoy toca multivitamínico" : "")]];
     if (c && (i === c.d || (c.cto && i > c.d))) {
       d.titolMenjar = "Comida, día de carrera";
