@@ -146,7 +146,7 @@
       <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
       <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
       <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
-      <li>Segunda tanda de isométricos por la tarde o por la noche, al menos 6 horas después, con el colágeno 60 min antes.</li>
+      <li>Isométricos: los de pierna, en los descansos de los días de torso; los de tren superior, en los descansos de los días de pierna; en los días de pista y de descanso, ninguno. La víspera de una carrera, 2 series suaves.</li>
     </ul>
     <h3>Vuelta tras el parón de noviembre</h3>
     <ul>
@@ -201,7 +201,7 @@
       <li>FMD del 1 al 5 de enero: descanso total, solo estiramientos y paseos suaves. Sal desde el primer día.</li>
       <li>El 6 de enero no cuenta para las tendencias: el peso y el CMJ salen bajos por la FMD.</li>
       <li>Creatina: 3-5 g al día, todos los días, también los de descanso.</li>
-      <li>Colágeno antes de los isométricos: 10-15 g con unos 50 mg de vitamina C (medio kiwi o media naranja).</li>
+      <li>Colágeno: 10-15 g con unos 50 mg de vitamina C (medio kiwi o media naranja), 30-60 min antes de entrenar. Si entrenas a las 6:00, a las 5:00; si entrenas a las 17:30, hacia las 16:30-17:00. Con sello de análisis independiente (Informed Sport o similar), igual que la creatina.</li>
       <li>Cafeína en carreras (opcional): unos 200 mg (3 mg/kg) 60 min antes. Pruébala antes en dos entrenamientos de pista; si te altera el sueño o el estómago, nada.</li>
       <li>Omega-3: las dos cápsulas no deben sumar más de 1 g de EPA y DHA. Con más dosis aumenta el riesgo de fibrilación auricular en mayores.</li>
       <li>Analítica en enero con cistatina C, avisando de que tomas creatina, y además perfil lipídico, glucosa y HbA1c, ferritina, vitamina D (25-OH) y B12.</li>
@@ -246,9 +246,13 @@ function etiqueta(n) {
     : a.getDate() + " " + MESOS[a.getMonth()] + "–" + b.getDate() + " " + MESOS[b.getMonth()];
 }
 
-const BAAR = ["Isométricos del protocolo Baar", "Como cada día. Apunta en «Hecho real» el dolor de gemelo de hoy, de 0 a 10"];
-const BAAR_FI = ["Isométricos del protocolo Baar", "Al final de la sesión, no entre series de pierna"];
-const BAAR_T = x => ["Isométricos del protocolo Baar", "En los descansos " + x + ": 30 s por pierna y 2 min de descanso, 4 veces"];
+// Isométricos: los de pierna en los descansos de los días de torso; los de tren superior en los descansos de los días de pierna; ninguno en pista ni en descanso
+const DOLOR = "Apunta en «Hecho real» el dolor de gemelo de hoy, de 0 a 10";
+const ISO_CAMA = ["Isométricos de pierna", "En los descansos de las series, 4×30 s de cada uno, exigentes (cerca del 70-80 % de tu esfuerzo máximo; si se hace fácil, más ángulo o más peso): sentadilla a una pierna contra la pared, puente con la pierna estirada y el talón en una silla, apoyo a una pierna sobre el talón (tibial) y gemelo. " + DOLOR];
+const ISO_TORS = ["Isométricos de tren superior", "En el primer minuto y medio de los descansos de las series de pierna, 4×30 s de cada uno: colgarte de la barra, codo contra la pared, aguantar arriba de la dominada (2-3 series si mañana hay torso pesado), pesa con el brazo estirado y giros de muñeca con la pesa. Hombro izquierdo: si molesta más de 2/10, menos tiempo o menos palanca. " + DOLOR];
+const BAAR = ["Dolor de gemelo", "Hoy sin isométricos. " + DOLOR];
+const BAAR_FI = ISO_TORS;
+const BAAR_T = x => ISO_CAMA;
 const B = e => [e[0], e[1], true];
 
 const FLEX = {
@@ -625,7 +629,7 @@ function diesPrim(n) {
   const f = FASE[n], c = CARRERA[n], llanc = ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"];
   if (n === 39) return [
     { nom: "Lunes", tema: "Torso ligero", ex: [["Dominadas explosivas", "2×5, peso corporal"], ["Press banca explosivo", "2×5 a 40 kg"], ["Movilidad", "15 min"], BAAR] },
-    { nom: "Martes", tema: "Gemelo suave", nota: "Solo isométricos y movilidad: el gemelo tiene que llegar fresco.", ex: [["Remo en zona 2", "15 min, muy suave"], ["Movilidad", "15 min"], BAAR] },
+    { nom: "Martes", tema: "Gemelo suave", nota: "Solo movilidad: el gemelo tiene que llegar fresco.", ex: [["Remo en zona 2", "15 min, muy suave"], ["Movilidad", "15 min"], BAAR] },
     { nom: "Miércoles", tema: "Activación", nota: "Si tu 100 m no es el viernes, mueve esta activación a dos días antes de tu serie.", ex: [CMJ, ...ACTIVACIO(n)] },
     { nom: "Jueves", tema: "Descanso", nota: "Viaje y descanso. Come normal, con hidratos.", ex: [["Movilidad", "10 min"], BAAR] },
     DIA_CARRERA("Viernes", c),
