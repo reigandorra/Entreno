@@ -148,6 +148,12 @@
       <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
       <li>Segunda tanda de isométricos por la tarde o por la noche, al menos 6 horas después, con el colágeno 60 min antes.</li>
     </ul>
+    <h3>Vuelta tras el parón de noviembre</h3>
+    <ul>
+      <li>Semana del 21 de diciembre: una sola serie pesada por ejercicio, cargas al 85-90 % y pista al 75-80 %, sin trineo. Haz el test de gemelo del martes: dice si el gemelo ha perdido fuerza.</li>
+      <li>Semana del 28 de diciembre: cargas completas si la anterior fue bien. Después de la FMD, pista al 95 %; el primer 100 %, no antes de mediados de enero y solo con la regla del primer sprint.</li>
+      <li>Hombro izquierdo: si un ejercicio molesta más de 2 sobre 10, hazlo sin lastre o quítalo ese día. Los más delicados son los fondos lastrados y el press banca pesado. Si la molestia vuelve dos semanas seguidas, consulta al fisio.</li>
+    </ul>
     <h3>Competir</h3>
     <ul>
       <li>Para correr una carrera: último test de gemelo con al menos el 90 % de la otra pierna, y al menos dos sesiones al 95 % sin molestias al día siguiente. Si no se cumple, esa carrera se cambia por pista suave.</li>
@@ -249,8 +255,8 @@ const FLEX = {
   2: "2×8 por pierna. Hoy busca la carga: 8 repeticiones con 2-3 en reserva, y apúntala", 3: "2×8 por pierna con la carga de la semana 2",
   4: "2×10 por pierna con la misma carga", 5: "1×8 por pierna con la misma carga", 6: "2×8 por pierna con una placa más",
   7: "2×10 por pierna con la carga de la semana 6", 8: "2×8 por pierna con una placa más", 9: "2×10 por pierna con la carga de la semana 8",
-  10: "2×8 por pierna con una placa más", 11: "2×10 por pierna con 10 kg", 12: "2×8 por pierna con 12,5 kg",
-  13: "2×8 por pierna con 12,5 kg", 15: "2×6 por pierna con 10 kg, a máxima velocidad"
+  10: "2×8 por pierna con una placa más", 11: "2×10 por pierna con 10 kg", 12: "2×10 por pierna con 10 kg",
+  13: "2×10 por pierna con 10 kg", 15: "2×6 por pierna con 10 kg, a máxima velocidad"
 };
 FLEX[16] = FLEX[17] = FLEX[15];
 const flexio = n => ["Flexión de cadera en polea", "De pie, correa en el tobillo, polea baja. " + (FLEX[n] || "2×6 por pierna con la carga de la semana 17, a máxima velocidad") + ". Sube la rodilla explosivo y vuelve en 2 s"];
@@ -344,19 +350,20 @@ const kg = x => String(x).replace(".", ",");
 // Cargas reales a 20 de diciembre de 2026: box squat 80 kg × 6 (RIR 1), hip thrust 35 kg/lado × 6 (RIR 2-3),
 // dominadas +7,5 kg × 5, fondos +10 kg × 5, banca 90 kg × 5, remo 70 kg × 5, elevaciones 20 kg, sóleo 40 kg.
 // Semanas 11-13 re-basadas sobre esas cargas, con progresiones de 2,5 kg.
-Object.assign(PN.squat, { 6: "2×6 a 80 kg", 7: "2×5 a 82,5 kg", 8: "2×6 a 82,5 kg" });
-Object.assign(PN.hip, { 6: "2×6 con 37,5", 7: "2×6 con 40", 8: "2×6 con 40" });
-Object.assign(PN.domin, { 6: "2×5 con 7,5 kg", 7: "2×6 con 7,5 kg", 8: "2×6 con 7,5 kg" });
-Object.assign(PN.banca, { 6: "2×5 a 90 kg", 7: "2×5 a 90 kg", 8: "2×5 a 90 kg" });
-Object.assign(PN.rem2, { 6: "2×5 a 70 kg", 7: "2×5 a 72,5 kg", 8: "2×5 a 72,5 kg" });
-Object.assign(PN.fons, { 6: "2×5 con 10 kg", 7: "2×5 con 12,5 kg", 8: "2×5 con 12,5 kg" });
-Object.assign(PN.elev, { 6: "3×8 con 20 kg", 7: "3×6 con 22,5 kg", 8: "3×6 con 25 kg" });
-Object.assign(PN.soli, { 6: 40, 7: 45, 8: 45 });
+Object.assign(PN.squat, { 6: "2×6 a 80 kg", 7: "1×5 a 72,5 kg", 8: "2×6 a 80 kg" });
+Object.assign(PN.hip, { 6: "2×6 con 37,5", 7: "1×6 con 32,5", 8: "2×6 con 37,5" });
+Object.assign(PN.domin, { 6: "2×5 con 7,5 kg", 7: "1×5 con 5 kg", 8: "2×5 con 7,5 kg" });
+Object.assign(PN.banca, { 6: "2×5 a 90 kg", 7: "1×5 a 80 kg", 8: "2×5 a 90 kg" });
+Object.assign(PN.rem2, { 6: "2×5 a 70 kg", 7: "1×5 a 62,5 kg", 8: "2×5 a 70 kg" });
+Object.assign(PN.fons, { 6: "2×5 con 10 kg", 7: "1×5 con 5 kg", 8: "2×5 con 10 kg" });
+Object.assign(PN.elev, { 6: "3×8 con 20 kg", 7: "2×8 con 17,5 kg", 8: "3×8 con 20 kg" });
+Object.assign(PN.soli, { 6: 40, 7: 35, 8: 40 });
 // Accesorios: prensa 15 kg/lado, curl de isquios 40 kg × 8, press de hombro 12,5 kg, aductores 40 kg × 12, polea de cadera 10 kg.
-Object.assign(PN.premsa, { 6: 15, 7: 17.5, 8: 17.5 });
-Object.assign(PN.curl, { 6: "2×8 a 40 kg", 7: "2×8 a 42,5 kg", 8: "2×8 a 42,5 kg" });
-Object.assign(PN.espatlla, { 6: "2×10 con 12,5 kg", 7: "2×8 con 15 kg", 8: "2×8 con 15 kg" });
-const ADD_REAL = { 11: "2×12 a 40 kg", 12: "2×12 a 42,5 kg", 13: "2×12 a 42,5 kg" };
+Object.assign(PN.premsa, { 6: 15, 7: 12.5, 8: 15 });
+Object.assign(PN.curl, { 6: "2×8 a 40 kg", 7: "1×8 a 35 kg", 8: "2×8 a 40 kg" });
+Object.assign(PN.espatlla, { 6: "2×10 con 12,5 kg", 7: "2×10 con 10 kg", 8: "2×10 con 12,5 kg" });
+const ADD_REAL = { 11: "2×12 a 40 kg", 12: "2×12 a 35 kg", 13: "2×12 a 40 kg" };
+// Vuelta tras un mes parado (noviembre-diciembre de 2026, molestias de hombro): semana 12 al 85-90 % con una serie pesada, semana 13 a las cargas completas.
 
 const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10, elevaciones de talón 2×10 y, después de la técnica, 2-3 progresivos de 40-60 m subiendo al 80-90 %. Unos 25-30 min antes del primer sprint fuerte; con frío, más trote y mallas puestas"];
 const CALMA = ["Vuelta a la calma", "5 min de trote suave"];
@@ -370,7 +377,7 @@ const PISTA = {
   9: [["Pogos a una pierna", "2×10 por pierna"], ["Saltos horizontales a dos piernas", "3×3, suaves"], ["Zancadas de pierna recta", "2×20 m, suaves"], PROG, ["Aceleraciones largas", "3×30 m al 95 %, 4 min"], ["Carreras de 40 m", "2×40 m al 95 %, 5 min"]],
   10: [["Pogos a una pierna", "2×10 por pierna"], ["Saltos horizontales a dos piernas", "3×4"], ["Zancadas de pierna recta", "3×20 m"], PROG, ["Lanzados de 20 m", "3 repeticiones con 20 m de impulso, al 90-95 %, 5 min" + CRONO], ["Carreras de 40 m", "2×40 m al 95 %, 5 min"]],
   11: [["Zancadas", "2×20 m, amplitud media"], PROG, ["Lanzados de 20 m", "4 repeticiones con 20 m de impulso, al 95-100 %, 5 min" + CRONO], ["Carrera de 50 m", "1×50 m al 95 %"]],
-  12: [["Zancadas", "3×20 m"], PROG, ["Lanzados de 20 m", "4 repeticiones con 25 m de impulso, al 100 %, 5-6 min" + CRONO], ["Carreras de 50 m", "2×50 m al 95 %, 6 min"]],
+  12: [["Zancadas", "2×20 m, suaves"], ["Progresivos", "2×40 m, subiendo hasta el 75 %"], ["Lanzados de 20 m", "4 repeticiones con 20 m de impulso, al 75-80 %, 4 min. Vuelta tras el parón: nada por encima del 80 %" + CRONO], ["Carreras de 50 m", "2×50 m al 75-80 %, 5 min"]],
   14: [["Pogos a dos piernas", "3×10"], ["Progresivos", "6×40 m al 80-90 %. Ningún esfuerzo máximo"]],
   15: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], PROG, ["Lanzados de 20 m", "4 repeticiones con 20 m de impulso, al 95 %, 5 min" + CRONO]],
   16: [["Zancadas", "3×20 m"], ["Saltos horizontales a dos piernas", "3×4"], PROG, ["Lanzados de 20 m", "4 repeticiones con 25 m de impulso, al 100 %, 5-6 min" + CRONO], ["Carrera de 60 m", "1×60 m al 90 %"]],
@@ -381,7 +388,7 @@ const PDIV = {
   9: [["Salidas de tres apoyos", "4×10 m, 2 min"], ["Aceleraciones", "4×20 m al 95 %, 3 min"]],
   10: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"]],
   11: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
-  12: [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "3×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"], ["Trineo ligero", "3×15 m con 5 kg, solo si el test de gemelo da al menos el 90 % de la otra pierna"]]
+  12: [["Salidas de tacos", "3×10 m al 80 %, 2 min"], ["Salidas de tacos", "3×20 m al 80 %, 3 min. Sin trineo esta semana"]],
 };
 const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, elevaciones de talón 2×10, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla. Después, 2-3 progresivos de 40-60 m subiendo al 80-90 %"];
 function diaPista(n, tema) {
@@ -815,6 +822,8 @@ function resum(n) {
       K: [n === 38 ? "Última semana dura: el viernes, 60 m al 100 %; el domingo, muy poco" : "Semana sin carrera: una sesión de calidad en cada pista", "Pierna: una serie pesada al 90 %", n === 37 ? "El 20 de junio se cierra el plazo de marcas. Si aún no tienes la marca, busca un control el 19 o el 20 y haz esta semana como las de carrera" : "Recuperar y afinar"] }[FASE[n]];
     r = { titol: "Semana " + n + ", " + F_TXT[FASE[n]], linies: [...L, kcal] };
   }
+  if (n === 12) r = { titol: "Semana 12, vuelta tras el parón", linies: ["Una sola serie pesada por ejercicio, cargas al 85-90 %", "Pista al 75-80 %, sin trineo", "Martes: test de gemelo", "Hombro: si molesta más de 2/10, sin lastre o fuera", r.linies[r.linies.length - 1]] };
+  if (n === 13) r.linies.unshift("Cargas completas si la semana pasada fue bien. Hombro: si molesta más de 2/10, sin lastre");
   if (n >= 14) r.linies.push(prot);
   const fl = faltan(); if (fl) r.linies.push(fl);
   return r;
