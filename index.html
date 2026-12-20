@@ -550,7 +550,7 @@ function torsoPrim(n) {
     ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", (una ? "1×4" : "2×4") + " con la carga real de la semana 17"],
     ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
     ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", (una ? "1×5" : "2×5") + " con la carga real de la semana 17"],
-    ["Core", "3 series"], ...(CARRERA[n] && n !== 39 ? [["Nórdicos de mantenimiento", "1×4, peso corporal. Con tres semanas seguidas de carreras, una dosis mínima mantiene la fuerza excéntrica"]] : []), BAAR_T("de la banca y el remo") ] };
+    ["Core", "3 series"], ...(CARRERA[n] && n !== 39 ? [["Nórdicos de mantenimiento", "1×4, peso corporal. Con tres semanas seguidas de carreras, una dosis mínima mantiene la fuerza excéntrica"], ["Curl de isquios estirado", "1×6 con la carga de abril, controlado. Mantiene los isquios en semanas de carrera"]] : []), BAAR_T("de la banca y el remo") ] };
 }
 function bessoPrim(n) {
   const f = FASE[n], c = CARRERA[n], ll = !!c || f === "D" || f === "T";
