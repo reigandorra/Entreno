@@ -124,7 +124,7 @@
     <ul>
       <li>Haz el peso que marca cada día. Si no completas las repeticiones, repite el mismo peso la semana siguiente y toda la progresión se retrasa una semana.</li>
       <li>Hasta enero los pesos eran una proyección. La semana 18 (1-7 de febrero) es de re-test: desde entonces, las cargas se fijan con lo que apuntes en «Hecho real» y con el re-test, no con la proyección.</li>
-      <li>Si una carga del plan no sale con 1-2 repeticiones en reserva (por ejemplo, las dominadas lastradas de diciembre y enero están por encima de tus +15 kg × 3-4 actuales), baja hasta la que sí salga y apúntala en «Hecho real». Las cargas proyectadas son un objetivo, no una obligación.</li>
+      <li>Si una carga del plan no sale con 1-2 repeticiones en reserva (las de diciembre y enero ya están ajustadas a lo que movías el 20 de diciembre), baja hasta la que sí salga y apúntala en «Hecho real». Las cargas proyectadas son un objetivo, no una obligación.</li>
       <li>Series pesadas: acaba con 1-2 repeticiones en reserva. Series explosivas: no se sube el peso, se sube la velocidad.</li>
       <li>Autorregulación: si las explosivas van lentas, haz solo una serie pesada o ninguna. Calentamiento largo, con 2-3 series de aproximación rápidas.</li>
       <li>Flexión de cadera en polea: la semana 2 se busca la carga; después sube una placa cada dos semanas si completas las repeticiones.</li>
@@ -341,6 +341,18 @@ const PN = {
   dijous: ["r44", "z2", "c44", "z2", "c44", "z2", "c44", "z2", "z2"]
 };
 const kg = x => String(x).replace(".", ",");
+// Cargas reales a 20 de diciembre de 2026: box squat 80 kg × 6 (RIR 1), hip thrust 35 kg/lado × 6 (RIR 2-3),
+// dominadas +7,5 kg × 5, fondos +10 kg × 5, banca 90 kg × 5, remo 70 kg × 5, elevaciones 20 kg, sóleo 40 kg.
+// Semanas 11-13 re-basadas sobre esas cargas, con progresiones de 2,5 kg.
+Object.assign(PN.squat, { 6: "2×6 a 80 kg", 7: "2×5 a 82,5 kg", 8: "2×6 a 82,5 kg" });
+Object.assign(PN.hip, { 6: "2×6 con 37,5", 7: "2×6 con 40", 8: "2×6 con 40" });
+Object.assign(PN.domin, { 6: "2×5 con 7,5 kg", 7: "2×6 con 7,5 kg", 8: "2×6 con 7,5 kg" });
+Object.assign(PN.banca, { 6: "2×5 a 90 kg", 7: "2×5 a 90 kg", 8: "2×5 a 90 kg" });
+Object.assign(PN.rem2, { 6: "2×5 a 70 kg", 7: "2×5 a 72,5 kg", 8: "2×5 a 72,5 kg" });
+Object.assign(PN.fons, { 6: "2×5 con 10 kg", 7: "2×5 con 12,5 kg", 8: "2×5 con 12,5 kg" });
+Object.assign(PN.elev, { 6: "3×8 con 20 kg", 7: "3×6 con 22,5 kg", 8: "3×6 con 25 kg" });
+Object.assign(PN.soli, { 6: 40, 7: 45, 8: 45 });
+
 const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10, elevaciones de talón 2×10 y, después de la técnica, 2-3 progresivos de 40-60 m subiendo al 80-90 %. Unos 25-30 min antes del primer sprint fuerte; con frío, más trote y mallas puestas"];
 const CALMA = ["Vuelta a la calma", "5 min de trote suave"];
 const tecnica = n => ["Técnica", "2×20 m de cada: marcha A, skipping A, dribbles de tobillo" + (n >= 6 ? ", dribbles de gemelo" : "") + (n >= 8 ? ", dribbles de rodilla" : "") + (n >= 7 ? ", skipping B" : "")];
@@ -384,7 +396,7 @@ function blocBesso(k, lleuger) {
   return b;
 }
 function diesNov(n) {
-  const k = n - 5, bal = n <= 8 ? "52,5" : "55", hb = n <= 8 ? "17,5" : "20", desc = n === 5, duo = n >= 8;
+  const k = n - 5, bal = n <= 8 ? "52,5" : n <= 10 ? "55" : "50", hb = n <= 8 ? "17,5" : "20", desc = n === 5, duo = n >= 8;
   const cardioDt = duo && (n === 9 || n === 11) ? ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"] : ["Remo en zona 2", "40 min, ritmo cómodo"];
   const cama = [
     ["Box squat balístico", "2×5 a " + bal + " kg"], ["Box squat pesado", PN.squat[k]],
@@ -437,22 +449,25 @@ function dies14() {
     diaFmd("Lunes", 4), diaFmd("Martes", 5),
     { nom: "Miércoles", tema: "Transición", trans: true, nota: "Todavía sin entrenar. El peso de hoy no cuenta para la tendencia.", ex: [ ["Paseo suave", "30 min"], ["Estiramientos", "10-15 min"] ] },
     { nom: "Jueves", tema: "Torso, vuelta", nota: "Pesos al 85-90 % de los de diciembre.", ex: [
-      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "1×5 con 20 kg"],
-      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "1×5 a 70 kg"],
-      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "1×5 a 75 kg"],
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "1×5 con 5 kg"],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "1×5 a 80 kg"],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "1×5 a 65 kg"],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Viernes", tema: "Pierna, vuelta", nota: "Una sola serie pesada, al 85-90 %.", ex: [
-      ["Box squat balístico", "2×5 a 50 kg"], ["Box squat pesado", "1×5 a 80 kg"],
-      ["Hip thrust balístico", "2×5 con 17,5 kg por lado"], ["Hip thrust pesado", "1×6 con 40 kg por lado"],
+      ["Box squat balístico", "2×5 a 50 kg"], ["Box squat pesado", "1×5 a 72,5 kg"],
+      ["Hip thrust balístico", "2×5 con 17,5 kg por lado"], ["Hip thrust pesado", "1×6 con 35 kg por lado"],
       ["Nórdicos", "2×5, peso corporal"], ["Curl de isquios estirado", "1×8 a 45 kg"], BAAR_FI ] },
     { nom: "Sábado", tema: "Remo y gemelo", ex: [
-      ["Remo en zona 2", "30 min, suave"], B(["Elevaciones a una pierna en el escalón", "2×8 con 25 kg"]), B(["Sóleo sentado en máquina", "2×8 a 60 kg"]), BAAR ] },
+      ["Remo en zona 2", "30 min, suave"], B(["Elevaciones a una pierna en el escalón", "2×8 con 20 kg"]), B(["Sóleo sentado en máquina", "2×8 a 40 kg"]), BAAR ] },
     diaPista(14, "Pista suave")
   ];
 }
 const PG = {
-  squat: ["1×5 a 90 kg", "1×5 a 92,5 kg", "1×5 a 92,5 kg"], bal: ["57,5", "60", "60"],
-  hip: ["1×6 con 45", "1×6 con 47,5", "1×6 con 47,5"],
+  squat: ["1×5 a 82,5 kg", "1×5 a 85 kg", "1×5 a 85 kg"], bal: ["52,5", "55", "55"],
+  hip: ["1×6 con 40", "1×6 con 42,5", "1×6 con 42,5"],
+  domin: ["2×5 con 10 kg", "2×5 con 10 kg", "2×5 con 12,5 kg"], banca: ["2×5 a 90 kg", "2×5 a 92,5 kg", "2×5 a 92,5 kg"],
+  rem2: ["2×5 a 72,5 kg", "2×5 a 75 kg", "2×5 a 75 kg"], fons: ["1×5 con 12,5 kg", "1×5 con 12,5 kg", "1×5 con 15 kg"],
+  elev: ["3×6 con 25 kg", "3×6 con 27,5 kg", "3×6 con 27,5 kg"], soli: ["3×8 a 50 kg", "3×8 a 52,5 kg", "3×8 a 55 kg"],
   tacs: [
     [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
     [["Salidas de tacos", "3×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "3×30 m, 4 min"]],
@@ -463,13 +478,13 @@ function diesGen(n) {
   const k = n - 15;
   return [
     { nom: "Lunes", tema: "Torso completo", ex: [
-      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "2×5 con 22,5 kg"],
-      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "2×5 a 77,5 kg"],
-      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "2×5 a 85 kg"],
+      ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", PG.domin[k]],
+      ["Press banca explosivo", "2×5 a 45 kg"], ["Press banca pesado", PG.banca[k]],
+      ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", PG.rem2[k]],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
       k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces, en remo o bici: sin impacto para el gemelo. Antes del bloque de gemelo"],
-      B(["Elevaciones a una pierna en el escalón", "3×6 con 35 kg"]),
+      B(["Elevaciones a una pierna en el escalón", PG.elev[k]]),
       B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]),
       ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
     { nom: "Miércoles", tema: "Pierna, conversión a potencia", nota: "Una sola serie pesada y más trabajo balístico.", ex: [
@@ -477,12 +492,12 @@ function diesGen(n) {
       ["Hip thrust balístico", "3×5 con 22,5 kg por lado"], ["Hip thrust pesado", PG.hip[k] + " kg por lado"],
       ["Prensa a una pierna, explosiva", "2×6 por pierna con 40 kg por lado"], flexio(n),
       ["Nórdicos", "2×6, peso corporal"], extensio(n), ["Curl de isquios estirado", "2×6 a 50 kg"],
-      B(["Sóleo sentado en máquina", "3×8 a 70 kg"]), BAAR_FI ] },
+      B(["Sóleo sentado en máquina", PG.soli[k]]), BAAR_FI ] },
     { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [
       ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] },
     { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", ex: [
       ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"],
-      ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con 22,5 kg"],
+      ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PG.fons[k]],
       ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 20 kg"],
       PISTA_TARDA,
       ...PG.tacs[k], CALMA, BAAR ] },
