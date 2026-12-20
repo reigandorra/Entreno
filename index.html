@@ -249,8 +249,8 @@ const FLEX = {
   2: "2×8 por pierna. Hoy busca la carga: 8 repeticiones con 2-3 en reserva, y apúntala", 3: "2×8 por pierna con la carga de la semana 2",
   4: "2×10 por pierna con la misma carga", 5: "1×8 por pierna con la misma carga", 6: "2×8 por pierna con una placa más",
   7: "2×10 por pierna con la carga de la semana 6", 8: "2×8 por pierna con una placa más", 9: "2×10 por pierna con la carga de la semana 8",
-  10: "2×8 por pierna con una placa más", 11: "2×10 por pierna con la carga de la semana 10", 12: "2×8 por pierna con una placa más",
-  13: "2×8 por pierna con la carga de la semana 12", 15: "2×6 por pierna con la carga de la semana 10, a máxima velocidad"
+  10: "2×8 por pierna con una placa más", 11: "2×10 por pierna con 10 kg", 12: "2×8 por pierna con 12,5 kg",
+  13: "2×8 por pierna con 12,5 kg", 15: "2×6 por pierna con 10 kg, a máxima velocidad"
 };
 FLEX[16] = FLEX[17] = FLEX[15];
 const flexio = n => ["Flexión de cadera en polea", "De pie, correa en el tobillo, polea baja. " + (FLEX[n] || "2×6 por pierna con la carga de la semana 17, a máxima velocidad") + ". Sube la rodilla explosivo y vuelve en 2 s"];
@@ -352,6 +352,11 @@ Object.assign(PN.rem2, { 6: "2×5 a 70 kg", 7: "2×5 a 72,5 kg", 8: "2×5 a 72,5
 Object.assign(PN.fons, { 6: "2×5 con 10 kg", 7: "2×5 con 12,5 kg", 8: "2×5 con 12,5 kg" });
 Object.assign(PN.elev, { 6: "3×8 con 20 kg", 7: "3×6 con 22,5 kg", 8: "3×6 con 25 kg" });
 Object.assign(PN.soli, { 6: 40, 7: 45, 8: 45 });
+// Accesorios: prensa 15 kg/lado, curl de isquios 40 kg × 8, press de hombro 12,5 kg, aductores 40 kg × 12, polea de cadera 10 kg.
+Object.assign(PN.premsa, { 6: 15, 7: 17.5, 8: 17.5 });
+Object.assign(PN.curl, { 6: "2×8 a 40 kg", 7: "2×8 a 42,5 kg", 8: "2×8 a 42,5 kg" });
+Object.assign(PN.espatlla, { 6: "2×10 con 12,5 kg", 7: "2×8 con 15 kg", 8: "2×8 con 15 kg" });
+const ADD_REAL = { 11: "2×12 a 40 kg", 12: "2×12 a 42,5 kg", 13: "2×12 a 42,5 kg" };
 
 const ESCALF = ["Calentamiento", "Trote 8 min, movilidad dinámica 5 min, puente de glúteo 2×10, elevaciones de talón 2×10 y, después de la técnica, 2-3 progresivos de 40-60 m subiendo al 80-90 %. Unos 25-30 min antes del primer sprint fuerte; con frío, más trote y mallas puestas"];
 const CALMA = ["Vuelta a la calma", "5 min de trote suave"];
@@ -403,7 +408,7 @@ function diesNov(n) {
     ["Hip thrust balístico", "2×5 con " + hb + " kg por lado"], ["Hip thrust pesado", PN.hip[k] + " kg por lado"],
     ["Nórdicos", (n <= 8 ? "2×5" : "2×6") + ", peso corporal"], extensio(n), ["Prensa a una pierna", "2×8 por pierna con " + kg(PN.premsa[k]) + " kg por lado"],
     ["Curl de isquios estirado", PN.curl[k]],
-    ["Aductores en máquina", "2×12" + (k % 4 >= 2 ? " con una placa más que hace dos semanas" : " con la carga de la semana pasada")]];
+    ["Aductores en máquina", ADD_REAL[n] || ("2×12" + (k % 4 >= 2 ? " con una placa más que hace dos semanas" : " con la carga de la semana pasada"))]];
   if (duo) cama.push(flexio(n));
   const llanc = [
     ["Lanzamiento de balón hacia atrás por encima de la cabeza", "4 lanzamientos con 5 kg, 45-60 s entre cada uno" + (n <= 6 ? ". Sin despegar del suelo" : "")],
@@ -456,7 +461,7 @@ function dies14() {
     { nom: "Viernes", tema: "Pierna, vuelta", nota: "Una sola serie pesada, al 85-90 %.", ex: [
       ["Box squat balístico", "2×5 a 50 kg"], ["Box squat pesado", "1×5 a 72,5 kg"],
       ["Hip thrust balístico", "2×5 con 17,5 kg por lado"], ["Hip thrust pesado", "1×6 con 35 kg por lado"],
-      ["Nórdicos", "2×5, peso corporal"], ["Curl de isquios estirado", "1×8 a 45 kg"], BAAR_FI ] },
+      ["Nórdicos", "2×5, peso corporal"], ["Curl de isquios estirado", "1×8 a 35 kg"], BAAR_FI ] },
     { nom: "Sábado", tema: "Remo y gemelo", ex: [
       ["Remo en zona 2", "30 min, suave"], B(["Elevaciones a una pierna en el escalón", "2×8 con 20 kg"]), B(["Sóleo sentado en máquina", "2×8 a 40 kg"]), BAAR ] },
     diaPista(14, "Pista suave")
@@ -490,15 +495,15 @@ function diesGen(n) {
     { nom: "Miércoles", tema: "Pierna, conversión a potencia", nota: "Una sola serie pesada y más trabajo balístico.", ex: [
       CMJ, ["Box squat balístico", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesado", PG.squat[k]],
       ["Hip thrust balístico", "3×5 con 22,5 kg por lado"], ["Hip thrust pesado", PG.hip[k] + " kg por lado"],
-      ["Prensa a una pierna, explosiva", "2×6 por pierna con 40 kg por lado"], flexio(n),
-      ["Nórdicos", "2×6, peso corporal"], extensio(n), ["Curl de isquios estirado", "2×6 a 50 kg"],
+      ["Prensa a una pierna, explosiva", "2×6 por pierna con 12,5 kg por lado"], flexio(n),
+      ["Nórdicos", "2×6, peso corporal"], extensio(n), ["Curl de isquios estirado", "2×6 a 45 kg"],
       B(["Sóleo sentado en máquina", PG.soli[k]]), BAAR_FI ] },
     { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [
       ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] },
     { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", ex: [
       ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"],
       ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PG.fons[k]],
-      ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 20 kg"],
+      ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 15 kg"],
       PISTA_TARDA,
       ...PG.tacs[k], CALMA, BAAR ] },
     { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real. El trail solo sustituye la pista del viernes si se suspende.", ex: [ ["Movilidad", "15 min"], BAAR ] },
