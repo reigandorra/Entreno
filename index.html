@@ -141,6 +141,7 @@
       <li>Trail: con dos días de pista no cabe. Solo en lugar de la pista del viernes si se suspende, y de nuevo en primavera.</li>
       <li>Dribbles: carrera de amplitud mínima, apoyando bajo la cadera. El pie pasa por encima del tobillo, del gemelo o de la rodilla de la otra pierna.</li>
       <li>Zancadas de pierna recta: rodillas casi estiradas, tirando del suelo hacia atrás. Skips de distancia: largos y bajos, buscando avanzar.</li>
+      <li>Primer sprint al 100 %: solo después de dos sesiones al 95 % sin molestias al día siguiente y con el último test de gemelo al 90 % o más. Mientras no se cumpla, donde ponga 100 % corre al 90-95 %. Vale para lanzados, tacos y trineo.</li>
       <li>Test de gemelo cada dos semanas hasta julio. Zancadas, trineo y sprint al 100 %, solo si la pierna lesionada hace al menos el 90 % de las repeticiones de la otra.</li>
       <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
       <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
@@ -153,6 +154,7 @@
       <li>Nunca una sesión dura la víspera de una carrera. El día antes, descanso; dos días antes, activación corta.</li>
       <li>Fechas: 16 de mayo (FCA), 29 de mayo (FCA), 5 de junio (FCA, opcional), 13 de junio (Campionat de Catalunya) y 2-4 de julio (Campeonato de España). El plazo de marcas acaba el 20 de junio.</li>
       <li>Si ya tienes la mínima o la repesca, salta la carrera opcional del 5 de junio y entrena.</li>
+      <li>Campeonato en julio, con calor: agua con sal durante el día, gorra y sombra entre rondas, y el calentamiento algo más corto si hace mucho calor.</li>
       <li>Confirma en la circular de la RFEA de 2027 la mínima, la repesca y el día de tu 100 m, y ajusta la última semana para que la activación caiga dos días antes de tu serie.</li>
     </ul>
     <h3>Comida</h3>
@@ -181,6 +183,12 @@
       <li>Basal: media de los últimos 90 días, tu estado normal. Aguda: media de los últimos 7 días. Tendencia: aguda de hoy menos la de hace una semana.</li>
       <li>Aguda por debajo de la basal y bajando: descarga con una sola serie pesada hasta que vuelva a subir. Por debajo pero subiendo: mantén la carga, no la aumentes.</li>
       <li>Sensaciones claramente por debajo del readiness varios días seguidos: señal temprana de fatiga.</li>
+    </ul>
+    <h3>Sueño</h3>
+    <ul>
+      <li>7-9 horas cada noche, con horario regular, también el fin de semana. Es lo que más pesa en la recuperación.</li>
+      <li>Con menos de 6 horas, al día siguiente sin series pesadas ni sprint al máximo: haz la versión ligera de la sesión.</li>
+      <li>Cena dentro de la ventana de 12 horas, al menos 3 horas antes de acostarte. Cafeína, solo por la mañana o 60 min antes de una carrera.</li>
     </ul>
     <h3>FMD y salud</h3>
     <ul>
@@ -232,7 +240,7 @@ function etiqueta(n) {
     : a.getDate() + " " + MESOS[a.getMonth()] + "–" + b.getDate() + " " + MESOS[b.getMonth()];
 }
 
-const BAAR = ["Isométricos del protocolo Baar", "Como cada día"];
+const BAAR = ["Isométricos del protocolo Baar", "Como cada día. Apunta en «Hecho real» el dolor de gemelo de hoy, de 0 a 10"];
 const BAAR_FI = ["Isométricos del protocolo Baar", "Al final de la sesión, no entre series de pierna"];
 const BAAR_T = x => ["Isométricos del protocolo Baar", "En los descansos " + x + ": 30 s por pierna y 2 min de descanso, 4 veces"];
 const B = e => [e[0], e[1], true];
@@ -360,7 +368,7 @@ const PDIV = {
 };
 const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, elevaciones de talón 2×10, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla. Después, 2-3 progresivos de 40-60 m subiendo al 80-90 %"];
 function diaPista(n, tema) {
-  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + " Apoya bajo el cuerpo: ataca el suelo hacia abajo y atrás, sin alargar la zancada.",
+  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + " Apoya bajo el cuerpo: ataca el suelo hacia abajo y atrás, sin alargar la zancada." + (n >= 10 && n <= 17 ? " Primer 100 %: solo con dos sesiones previas al 95 % sin molestias y el gemelo al 90 % o más; si no, hoy al 90-95 %." : ""),
     ex: [ESCALF, tecnica(n), ...(PISTA[n] || []), CALMA, BAAR] };
 }
 function cardioDijous(t) {
@@ -460,7 +468,7 @@ function diesGen(n) {
       ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "2×5 a 85 kg"],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
-      k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["4×4 noruego en cinta", "4 min fuertes y 3 min suaves, 4 veces. Antes del bloque de gemelo"],
+      k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces, en remo o bici: sin impacto para el gemelo. Antes del bloque de gemelo"],
       B(["Elevaciones a una pierna en el escalón", "3×6 con 35 kg"]),
       B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]),
       ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
@@ -529,7 +537,7 @@ const VEL = {
   26: [["Progresivos", "3×60 m al 80-90 %"], LANZ(2, 20, "95-100 %"), ["Carrera de 60 m", "1×60 m al 95 %: en la descarga baja el volumen, no la intensidad"]],
   27: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 100 m", "1×100 m al 90 %, 12 min después"]],
   28: [LANZ(2, 20, "100 %"), ["Carrera de 80 m", "1×80 m al 100 %"], ["Carrera de 100 m", "1×100 m al 95 %, 15 min después"]],
-  29: [["Aceleraciones", "2×30 m al 95 %, 4 min"], ["Test de 100 m", "1 intento desde tacos al 100 %, cronometrado (mejor con células). Apunta tiempo y viento en «Hecho real»"]],
+  29: [["Aceleraciones", "2×30 m al 95 %, 4 min"], ["Test de 100 m", "Ensayo de carrera: haz antes el calentamiento completo de competición, sal con voces y corre 1 intento desde tacos al 100 %, cronometrado (mejor con células). Apunta tiempo y viento en «Hecho real»"]],
   30: [["Progresivos", "3×60 m al 80-90 %"], LANZ(2, 20, "95 %"), ["Carrera de 60 m", "1×60 m al 95 %"]],
   31: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
   33: [LANZ(2, 20, "100 %"), ["Carreras de 60 m", "2×60 m al 100 %, 8 min"], ["Carrera de 80 m", "1×80 m al 95 %"]],
@@ -611,11 +619,12 @@ function diesPrim(n) {
   } else {
     const torsCurt = f === "A" ? [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con la carga real de la semana 17"], ["Remo sentado a una mano", "1×8 por brazo"]] : [];
     dies.push({ nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR] },
-      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + NOTA_GEMELO, ex: [
+      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + (n >= 22 ? " La mitad de las salidas, con voces («a sus puestos», «listos» y salida): que alguien te las dé o usa una app de salida." : "") + NOTA_GEMELO, ex: [
         ...(f === "D" ? [] : [llanc]), ...torsCurt, PISTA_TARDA, ...(ACEL[n] || []), ...(TEST30.includes(n) ? [TEST30_EX] : []), CALMA, BAAR] },
       { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real.", ex: [["Movilidad", "15 min"], BAAR] },
       { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A última hora de la mañana. Clavos. Apoya bajo el cuerpo, sin alargar la zancada." + NOTA_GEMELO,
-        ex: [ESCALF, tecnica(n), ...(VEL[n] || []), CALMA, BAAR] });
+        ex: [ESCALF, tecnica(n), ...(n >= 26 && n <= 33 ? [["Pogos y saltos de mantenimiento", "Pogos 2×10 y saltos horizontales a dos piernas 3×3, después de la técnica. Solo si el último test de gemelo da el 90 % o más"]] : []),
+          ...(VEL[n] || []), ...(f === "D" ? [["Vídeo de técnica", "Grábate de lado, a cámara lenta, en un lanzado o un 60 m: postura, pie que apoya bajo la cadera y recuperación de la pierna. Compáralo con el del mes anterior"]] : []), CALMA, BAAR] });
   }
   return dies;
 }
@@ -783,7 +792,7 @@ function resum(n) {
       B: ["Pista: tacos hasta 40-50 m y carreras de 80-100 m al 90-95 %", "Pierna: una serie pesada de 3 repeticiones", "Último ciclo de déficit"],
       C: [n === 29 ? "Domingo: test de 100 m cronometrado" : "Pista: 60 m al 100 % y 100 m al 90-95 %", "Pierna: una serie pesada de 3 repeticiones", "Sin déficit hasta el Campeonato"],
       D: ["Una sola serie pesada y la mitad de volumen en pista", "Tests: 30 m el viernes" + (SETM_TEST.includes(n) ? " y gemelo el martes" : ""), "Llega fresco a la siguiente semana"],
-      K: [n === 38 ? "Última semana dura: el viernes, 60 m al 100 %; el domingo, muy poco" : "Semana sin carrera: una sesión de calidad en cada pista", "Pierna: una serie pesada al 90 %", n === 37 ? "El 20 de junio se cierra el plazo de marcas" : "Recuperar y afinar"] }[FASE[n]];
+      K: [n === 38 ? "Última semana dura: el viernes, 60 m al 100 %; el domingo, muy poco" : "Semana sin carrera: una sesión de calidad en cada pista", "Pierna: una serie pesada al 90 %", n === 37 ? "El 20 de junio se cierra el plazo de marcas. Si aún no tienes la marca, busca un control el 19 o el 20 y haz esta semana como las de carrera" : "Recuperar y afinar"] }[FASE[n]];
     r = { titol: "Semana " + n + ", " + F_TXT[FASE[n]], linies: [...L, kcal] };
   }
   if (n >= 14) r.linies.push(prot);
