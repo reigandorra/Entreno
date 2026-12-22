@@ -320,7 +320,7 @@ function diesOct(w) {
       ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", PO.rem2[w]],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Miércoles", tema: "Gemelo, core y remo", ex: [
-      ...b, ...dx, ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], ["Remo en zona 2", "35-40 min, ritmo cómodo, empujando con todo el pie"], BAAR ] },
+      ...b, ...dx, ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "Press Pallof: de lado a la polea o goma a la altura del pecho, estira los brazos al frente y aguanta 2-3 s sin dejar que te gire; 8-10 repeticiones, 3 series por lado. Peso bajo: si giras tronco o caderas, baja. Sin polea: plancha lateral, 3×20-30 s por lado"], ["Remo en zona 2", "35-40 min, ritmo cómodo, empujando con todo el pie"], BAAR ] },
     { nom: "Jueves", tema: "Pierna potencia", nota: "Hoy sin gemelo pesado.", ex: [
       ["Box squat explosivo", "4×3 a 50 kg"], ["Hip thrust explosivo", "3×5 con 15 kg por lado"],
       ["Búlgara", PO.bulgara[w]], ["Curl de isquios estirado", PO.curl[w]],
@@ -443,7 +443,7 @@ function diesNov(n) {
       ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", PN.rem2[k]],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
-      cardioDt, ...blocBesso(k, false), ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
+      cardioDt, ...blocBesso(k, false), ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "Press Pallof: de lado a la polea o goma a la altura del pecho, estira los brazos al frente y aguanta 2-3 s sin dejar que te gire; 8-10 repeticiones, 3 series por lado. Peso bajo: si giras tronco o caderas, baja. Sin polea: plancha lateral, 3×20-30 s por lado"], BAAR ] },
     { nom: "Miércoles", tema: "Pierna fuerza", ex: [ CMJ, ...cama, BAAR_FI ] },
     dijous, divendres,
     { nom: "Sábado", tema: "Descanso", nota: duo ? "Entre dos días de pista: descanso real. Como mucho, movilidad y un paseo." : "Descanso para llegar fresco a la pista. Como mucho, movilidad y un paseo.", ex: [ ["Movilidad", "15 min"], BAAR ] },
@@ -502,7 +502,7 @@ function diesGen(n) {
       k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces, en remo o bici: sin impacto para el gemelo. Antes del bloque de gemelo"],
       B(["Elevaciones a una pierna en el escalón", PG.elev[k]]),
       B(["Elevaciones con el pie girado", "A dos piernas, rodillas estiradas, en el escalón. 2×10 por posición con 10 kg en total (una mancuerna en una mano y la otra mano en la pared): punta hacia dentro y hacia fuera. Con la punta hacia fuera trabaja más el gemelo interno, el lesionado"]),
-      ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
+      ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "Press Pallof: de lado a la polea o goma a la altura del pecho, estira los brazos al frente y aguanta 2-3 s sin dejar que te gire; 8-10 repeticiones, 3 series por lado. Peso bajo: si giras tronco o caderas, baja. Sin polea: plancha lateral, 3×20-30 s por lado"], BAAR ] },
     { nom: "Miércoles", tema: "Pierna, conversión a potencia", nota: "Una sola serie pesada y más trabajo balístico.", ex: [
       CMJ, ["Box squat balístico", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesado", PG.squat[k]],
       ["Hip thrust balístico", "3×5 con 22,5 kg por lado"], ["Hip thrust pesado", PG.hip[k] + " kg por lado"],
@@ -599,7 +599,7 @@ function bessoPrim(n) {
     B(["Sóleo sentado en máquina", ll ? "2×8 con el 80 % de la carga habitual" : (f === "A" || f === "B" ? "3×8 con la carga de enero" : "2×8 con la carga de marzo")])];
   if (!ll && (f === "A" || f === "B")) ex.push(B(["Elevaciones con el pie girado", "A dos piernas, rodillas estiradas, en el escalón. 2×10 por posición con 10 kg en total (una mancuerna en una mano y la otra mano en la pared): punta hacia dentro y hacia fuera. Con la punta hacia fuera trabaja más el gemelo interno, el lesionado"]));
   if (SETM_TEST.includes(n)) ex.push(TEST_BESSO);
-  ex.push(["Core antirrotación", "3 series por lado"], BAAR);
+  ex.push(["Core antirrotación", "Press Pallof: de lado a la polea o goma a la altura del pecho, estira los brazos al frente y aguanta 2-3 s sin dejar que te gire; 8-10 repeticiones, 3 series por lado. Peso bajo: si giras tronco o caderas, baja. Sin polea: plancha lateral, 3×20-30 s por lado"], BAAR);
   return { nom: "Martes", tema: "Gemelo, core y cardio", nota: c ? "Semana de carrera: gemelo ligero, que llegue fresco." : "", ex };
 }
 function camaPrim(n) {
