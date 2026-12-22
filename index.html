@@ -144,6 +144,7 @@
       <li>Primer sprint al 100 %: solo después de dos sesiones al 95 % sin molestias al día siguiente y con el último test de gemelo al 90 % o más. Mientras no se cumpla, donde ponga 100 % corre al 90-95 %. Vale para lanzados, tacos y trineo.</li>
       <li>Test de gemelo cada dos semanas hasta julio. Zancadas, trineo y sprint al 100 %, solo si la pierna lesionada hace al menos el 90 % de las repeticiones de la otra.</li>
       <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
+      <li>Foco al correr: en salidas, lanzados y carreras, piensa en lo de fuera (el sonido, la pista, la línea), no en tu cuerpo. Una sola frase por repetición. En los estudios, este cambio de instrucción mejora la reacción y el tiempo de salida frente a pensar en el movimiento. La técnica (rodillas, apoyo, brazos) se trabaja en los ejercicios, no en el sprint.</li>
       <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
       <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
       <li>Isométricos: los de pierna, en los descansos de los días de torso; los de tren superior, en los descansos de los días de pierna; en los días de pista y de descanso, ninguno. La víspera de una carrera, 2 series suaves.</li>
@@ -394,9 +395,13 @@ const PDIV = {
   11: [["Salidas de tacos", "4×10 m, 2 min"], ["Salidas de tacos", "4×20 m, 3 min"], ["Salidas de tacos", "2×30 m, 4 min"]],
   12: [["Salidas de tacos", "3×10 m al 80 %, 2 min"], ["Salidas de tacos", "3×20 m al 80 %, 3 min. Sin trineo esta semana"]],
 };
+// Foco externo: pensar en el efecto del movimiento, no en el cuerpo (Li 2022, Ille 2013)
+const FOCO_ACEL = " En cada salida, una sola frase en la cabeza, sobre lo de fuera y no sobre el cuerpo: «reacciona al sonido», «empuja la pista lejos de ti» o «corre hacia la línea». Nada de «extiende la rodilla» o «sube el talón»: la técnica, en los ejercicios.";
+const FOCO_VEL = " En cada lanzado y cada carrera, una sola frase sobre lo de fuera: «pisa el suelo caliente y vete», «empuja la pista hacia atrás» o «corre hacia la línea». No pienses en rodillas, tobillos ni brazos mientras corres: la técnica, en los ejercicios.";
+const FOCO_CARRERA = " En los tacos, una sola frase: «reacciona al sonido». Al salir, «corre hacia la línea». Nada más.";
 const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, elevaciones de talón 2×10, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla. Después, 2-3 progresivos de 40-60 m subiendo al 80-90 %"];
 function diaPista(n, tema) {
-  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + " Apoya bajo el cuerpo: ataca el suelo hacia abajo y atrás, sin alargar la zancada." + (n >= 10 && n <= 17 ? " Primer 100 %: solo con dos sesiones previas al 95 % sin molestias y el gemelo al 90 % o más; si no, hoy al 90-95 %." : ""),
+  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + FOCO_VEL + (n >= 10 && n <= 17 ? " Primer 100 %: solo con dos sesiones previas al 95 % sin molestias y el gemelo al 90 % o más; si no, hoy al 90-95 %." : ""),
     ex: [ESCALF, tecnica(n), ...(PISTA[n] || []), CALMA, BAAR] };
 }
 function cardioDijous(t) {
@@ -428,7 +433,7 @@ function diesNov(n) {
   const torsCurt = [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PN.fons[k]],
     ["Remo sentado a una mano", PN.rem1[k]], ["Press de hombro con mancuernas", PN.espatlla[k] + ", controlado"]];
   const divendres = duo
-    ? { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos solo en las carreras.", ex: [
+    ? { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos solo en las carreras." + FOCO_ACEL, ex: [
         ...llanc, ...torsCurt, PISTA_TARDA, ...(PDIV[n] || []), CALMA, BAAR ] }
     : { nom: "Viernes", tema: "Pierna potencia y torso corto", nota: "Poco volumen y nada pesado de pierna: el domingo hay pista.", ex: [
         ...llanc, ["Box squat explosivo", "4×3 a " + bal + " kg"], ["Hip thrust explosivo", "3×5 con " + hb + " kg por lado"],
@@ -511,7 +516,7 @@ function diesGen(n) {
       B(["Sóleo sentado en máquina", PG.soli[k]]), BAAR_FI ] },
     { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [
       ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] },
-    { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", ex: [
+    { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos en las salidas." + FOCO_ACEL, ex: [
       ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"],
       ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PG.fons[k]],
       ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 15 kg"],
@@ -578,7 +583,7 @@ const VEL = {
 const NOTA_GEMELO = " Si el último test de gemelo no llega al 90 % o hay dolor de más de 2/10, hoy solo progresivos al 80 %.";
 const ACTIVACIO = n => [ESCALF, tecnica(n), ["Salidas de tacos", "3×20 m al 95 %, 3 min"], ["Carrera de 30 m", "1×30 m al 95 %"], CALMA, BAAR];
 const ESCALF_COMP = ["Calentamiento de competición", "Empieza 50-60 min antes: trote 10 min, movilidad, técnica 2×20 m, 3 progresivos de 60 m y 2 salidas de tacos de 20-30 m. La última, 10-15 min antes de la cámara de llamadas. Ropa de abrigo hasta la salida"];
-const DIA_CARRERA = (nom, c) => ({ nom, tema: "CARRERA: " + c.txt, carrera: true, nota: "Corre solo si el último test de gemelo da al menos el 90 % y las dos últimas sesiones al 95 % fueron sin molestias.",
+const DIA_CARRERA = (nom, c) => ({ nom, tema: "CARRERA: " + c.txt, carrera: true, nota: "Corre solo si el último test de gemelo da al menos el 90 % y las dos últimas sesiones al 95 % fueron sin molestias." + FOCO_CARRERA,
   ex: [ESCALF_COMP, ["100 m", "Apunta tiempo y viento en «Hecho real»"], CALMA, BAAR] });
 
 function torsoPrim(n) {
@@ -650,10 +655,10 @@ function diesPrim(n) {
   } else {
     const torsCurt = f === "A" ? [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con la carga real de la semana 17"], ["Remo sentado a una mano", "1×8 por brazo"]] : [];
     dies.push({ nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR] },
-      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + (n >= 22 ? " La mitad de las salidas, con voces («a sus puestos», «listos» y salida): que alguien te las dé o usa una app de salida." : "") + NOTA_GEMELO, ex: [
+      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + FOCO_ACEL + (n >= 22 ? " La mitad de las salidas, con voces («a sus puestos», «listos» y salida): que alguien te las dé o usa una app de salida." : "") + NOTA_GEMELO, ex: [
         ...(f === "D" ? [] : [llanc]), ...torsCurt, PISTA_TARDA, ...(ACEL[n] || []), ...(TEST30.includes(n) ? [TEST30_EX] : []), CALMA, BAAR] },
       { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real.", ex: [["Movilidad", "15 min"], BAAR] },
-      { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A última hora de la mañana. Clavos. Apoya bajo el cuerpo, sin alargar la zancada." + NOTA_GEMELO,
+      { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A última hora de la mañana. Clavos." + FOCO_VEL + NOTA_GEMELO,
         ex: [ESCALF, tecnica(n), ...(n >= 26 && n <= 33 ? [["Pogos y saltos de mantenimiento", "Pogos 2×10 y saltos horizontales a dos piernas 3×3, después de la técnica. Solo si el último test de gemelo da el 90 % o más"]] : []),
           ...(VEL[n] || []), ...(f === "D" ? [["Vídeo de técnica", "Grábate de lado, a cámara lenta, en un lanzado o un 60 m: postura, pie que apoya bajo la cadera y recuperación de la pierna. Compáralo con el del mes anterior"]] : []), CALMA, BAAR] });
   }
