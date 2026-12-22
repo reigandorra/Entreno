@@ -271,7 +271,7 @@ const EXT = {
 EXT[12] = EXT[13] = EXT[11]; EXT[16] = EXT[17] = EXT[15];
 const extensio = n => ["Extensión de cadera en banco de 45°", (EXT[n] || "1×8 con 20 kg") + ". Espalda recta, baja en 3 s" + ((EXT[n] || "kg").includes("kg") ? "; el disco, contra el pecho" : "")];
 const CMJ = ["Test de salto CMJ", "Después del calentamiento, 3 saltos con las manos en la cadera. Mídelos con una app de salto y apunta el mejor en «Hecho real»"];
-const TEST_BESSO = ["Test de gemelo", "Elevaciones a una pierna hasta el fallo, peso corporal, con las dos piernas. Apunta las repeticiones de cada una en «Hecho real» (por ejemplo, «izq. 24 / der. 22»)", true];
+const TEST_BESSO = ["Test de gemelo", "Hazlo el primero, después del calentamiento y antes del resto de ejercicios de gemelo. Elevaciones a una pierna hasta el fallo, peso corporal, con las dos piernas. Apunta las repeticiones de cada una en «Hecho real» (por ejemplo, «izq. 24 / der. 22»)", true];
 const SETM_TEST = [2, 4, 6, 8, 10, 12, 16, 18, 20, 22, 24, 26, 28, 30, 31, 33, 37];
 const CRONO = ". Cronométralos y apunta el mejor tiempo en «Hecho real»";
 
@@ -408,7 +408,7 @@ function blocBesso(k, lleuger) {
   const rot = k >= 4 ? "2×10 por posición con 10 kg" : "2×10 por posición, peso corporal";
   const b = [B(["Elevaciones a una pierna en el escalón", (lleuger ? "2×8 con el peso del martes: " : "") + PN.elev[k]]),
     B(["Sóleo sentado en máquina", "3×8 a " + PN.soli[k] + " kg"])];
-  if (!lleuger) b.push(B(["Elevaciones con el pie girado", rot + ": punta hacia dentro y hacia fuera"]));
+  if (!lleuger) b.push(B(["Elevaciones con el pie girado", "A dos piernas, rodillas estiradas, en el escalón. " + rot + " en total (una mancuerna en una mano y la otra mano en la pared): punta hacia dentro y hacia fuera. Con la punta hacia fuera trabaja más el gemelo interno, el lesionado"]));
   return b;
 }
 function diesNov(n) {
@@ -501,7 +501,7 @@ function diesGen(n) {
     { nom: "Martes", tema: "Gemelo, core y cardio", ex: [
       k === 1 ? ["Remo en zona 2", "40 min, ritmo cómodo"] : ["Remo 4×4", "4 min fuertes y 3 min suaves, 4 veces, en remo o bici: sin impacto para el gemelo. Antes del bloque de gemelo"],
       B(["Elevaciones a una pierna en el escalón", PG.elev[k]]),
-      B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]),
+      B(["Elevaciones con el pie girado", "A dos piernas, rodillas estiradas, en el escalón. 2×10 por posición con 10 kg en total (una mancuerna en una mano y la otra mano en la pared): punta hacia dentro y hacia fuera. Con la punta hacia fuera trabaja más el gemelo interno, el lesionado"]),
       ...(SETM_TEST.includes(n) ? [TEST_BESSO] : []), ["Core antirrotación", "3 series por lado"], BAAR ] },
     { nom: "Miércoles", tema: "Pierna, conversión a potencia", nota: "Una sola serie pesada y más trabajo balístico.", ex: [
       CMJ, ["Box squat balístico", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesado", PG.squat[k]],
@@ -597,7 +597,7 @@ function bessoPrim(n) {
   const ex = [cardio,
     B(["Elevaciones a una pierna en el escalón", ll ? "2×6 con el 80 % de la carga habitual" : (f === "A" || f === "B" ? "3×6 con la carga de enero; +2,5 kg cada dos semanas si va sin dolor" : "2×6 con la carga de marzo")]),
     B(["Sóleo sentado en máquina", ll ? "2×8 con el 80 % de la carga habitual" : (f === "A" || f === "B" ? "3×8 con la carga de enero" : "2×8 con la carga de marzo")])];
-  if (!ll && (f === "A" || f === "B")) ex.push(B(["Elevaciones con el pie girado", "2×10 por posición con 10 kg: punta hacia dentro y hacia fuera"]));
+  if (!ll && (f === "A" || f === "B")) ex.push(B(["Elevaciones con el pie girado", "A dos piernas, rodillas estiradas, en el escalón. 2×10 por posición con 10 kg en total (una mancuerna en una mano y la otra mano en la pared): punta hacia dentro y hacia fuera. Con la punta hacia fuera trabaja más el gemelo interno, el lesionado"]));
   if (SETM_TEST.includes(n)) ex.push(TEST_BESSO);
   ex.push(["Core antirrotación", "3 series por lado"], BAAR);
   return { nom: "Martes", tema: "Gemelo, core y cardio", nota: c ? "Semana de carrera: gemelo ligero, que llegue fresco." : "", ex };
