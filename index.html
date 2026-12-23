@@ -137,7 +137,7 @@
       <li>Octubre: nada de trineo, saltos con carga ni trail. Ecografía de control antes de la semana 3.</li>
       <li>Pista y pliometría, nunca en días seguidos. Zapatillas hasta la semana 6; clavos desde la 7, solo en las aceleraciones.</li>
       <li>Con frío, mallas largas y ropa de abrigo hasta las carreras. Si el gemelo protesta, repite la semana de pista en lugar de avanzar.</li>
-      <li>Dos días de pista desde la semana 8, viernes por la tarde y domingo por la mañana, si las pistas de las semanas 5 a 7 han ido sin molestias. Si no, sigue con una sola pista hasta que el gemelo esté claramente bien.</li>
+      <li>Dos días de pista desde la semana 8, viernes a las 16:00 y domingo a las 12:00, si las pistas de las semanas 5 a 7 han ido sin molestias. Si no, sigue con una sola pista hasta que el gemelo esté claramente bien.</li>
       <li>Trail: con dos días de pista no cabe. Solo en lugar de la pista del viernes si se suspende, y de nuevo en primavera.</li>
       <li>Dribbles: carrera de amplitud mínima, apoyando bajo la cadera. El pie pasa por encima del tobillo, del gemelo o de la rodilla de la otra pierna.</li>
       <li>Zancadas de pierna recta: rodillas casi estiradas, tirando del suelo hacia atrás. Skips de distancia: largos y bajos, buscando avanzar.</li>
@@ -145,6 +145,11 @@
       <li>Test de gemelo cada dos semanas hasta julio. Zancadas, trineo y sprint al 100 %, solo si la pierna lesionada hace al menos el 90 % de las repeticiones de la otra.</li>
       <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
       <li>Foco al correr: en salidas, lanzados y carreras, piensa en lo de fuera (el sonido, la pista, la línea), no en tu cuerpo. Una sola frase por repetición. En los estudios, este cambio de instrucción mejora la reacción y el tiempo de salida frente a pensar en el movimiento. La técnica (rodillas, apoyo, brazos) se trabaja en los ejercicios, no en el sprint.</li>
+      <li>Isométricos de Aquiles (de enero a abril, lunes, martes y miércoles; desde mayo, solo el lunes): empujes de 3 s al 85-90 % contra una barra bloqueada. Hacen el tendón más rígido, y un tendón más rígido transmite la fuerza al suelo más rápido. Las dos primeras semanas, al 70 % y al 80 %.</li>
+      <li>Cuestas (miércoles por la tarde, febrero y marzo) y saltos de potencia (viernes alternos, de febrero a mayo): solo con el test de gemelo al 90 % o más y sin dolor. Pogos suaves en cada pista: si el gemelo protesta, son lo primero que se quita.</li>
+      <li>Nórdicos dos veces por semana, lunes y miércoles. En semanas de carrera, solo el lunes y en dosis mínima.</li>
+      <li>Velocidad-resistencia: de marzo a junio, casi cada domingo hay 1-2 carreras de 80-100 m al 90-95 % con mucha recuperación. Objetivo: mantener la postura y la frecuencia en los últimos 30 m, no cansarte.</li>
+      <li>Perfil fuerza-velocidad con MySprint en los tests de 30 m de las semanas 18 y 26.</li>
       <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
       <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
       <li>Isométricos: los de pierna, en los descansos de los días de torso; los de tren superior, en los descansos de los días de pierna; en los días de pista y de descanso, ninguno. La víspera de una carrera, 2 series suaves.</li>
@@ -202,7 +207,7 @@
       <li>FMD del 1 al 5 de enero: descanso total, solo estiramientos y paseos suaves. Sal desde el primer día.</li>
       <li>El 6 de enero no cuenta para las tendencias: el peso y el CMJ salen bajos por la FMD.</li>
       <li>Creatina: 3-5 g al día, todos los días, también los de descanso.</li>
-      <li>Colágeno: 10-15 g con unos 50 mg de vitamina C (medio kiwi o media naranja), 30-60 min antes de entrenar. Si entrenas a las 6:00, a las 5:00; si entrenas a las 17:30, hacia las 16:30-17:00. Con sello de análisis independiente (Informed Sport o similar), igual que la creatina.</li>
+      <li>Colágeno: 10-15 g con unos 50 mg de vitamina C (medio kiwi o media naranja), 30-60 min antes de entrenar. Si entrenas a las 6:00, a las 5:00; pista del viernes a las 16:00, hacia las 15:00-15:30; pista del domingo a las 12:00, hacia las 11:00-11:30. Con sello de análisis independiente (Informed Sport o similar), igual que la creatina.</li>
       <li>Cafeína en carreras (opcional): unos 200 mg (3 mg/kg) 60 min antes. Pruébala antes en dos entrenamientos de pista; si te altera el sueño o el estómago, nada.</li>
       <li>Omega-3: las dos cápsulas no deben sumar más de 1 g de EPA y DHA. Con más dosis aumenta el riesgo de fibrilación auricular en mayores.</li>
       <li>Analítica en enero con cistatina C, avisando de que tomas creatina, y además perfil lipídico, glucosa y HbA1c, ferritina, vitamina D (25-OH) y B12.</li>
@@ -401,7 +406,7 @@ const FOCO_VEL = " En cada lanzado y cada carrera, una sola frase sobre lo de fu
 const FOCO_CARRERA = " En los tacos, una sola frase: «reacciona al sonido». Al salir, «corre hacia la línea». Nada más.";
 const PISTA_TARDA = ["Pista: calentamiento y técnica", "Trote 8 min, movilidad, elevaciones de talón 2×10, y 2×20 m de marcha A, skipping A y B, y dribbles de tobillo, de gemelo y de rodilla. Después, 2-3 progresivos de 40-60 m subiendo al 80-90 %"];
 function diaPista(n, tema) {
-  return { nom: "Domingo", tema: tema || "Pista", nota: "A última hora de la mañana. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + FOCO_VEL + (n >= 10 && n <= 17 ? " Primer 100 %: solo con dos sesiones previas al 95 % sin molestias y el gemelo al 90 % o más; si no, hoy al 90-95 %." : ""),
+  return { nom: "Domingo", tema: tema || "Pista", nota: "A las 12:00. " + (n <= 6 ? "Zapatillas, sin clavos." : "Clavos solo en las aceleraciones.") + FOCO_VEL + (n >= 10 && n <= 17 ? " Primer 100 %: solo con dos sesiones previas al 95 % sin molestias y el gemelo al 90 % o más; si no, hoy al 90-95 %." : ""),
     ex: [ESCALF, tecnica(n), ...(PISTA[n] || []), CALMA, BAAR] };
 }
 function cardioDijous(t) {
@@ -433,7 +438,7 @@ function diesNov(n) {
   const torsCurt = [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PN.fons[k]],
     ["Remo sentado a una mano", PN.rem1[k]], ["Press de hombro con mancuernas", PN.espatlla[k] + ", controlado"]];
   const divendres = duo
-    ? { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos solo en las carreras." + FOCO_ACEL, ex: [
+    ? { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración a las 16:00. Clavos solo en las carreras." + FOCO_ACEL, ex: [
         ...llanc, ...torsCurt, PISTA_TARDA, ...(PDIV[n] || []), CALMA, BAAR ] }
     : { nom: "Viernes", tema: "Pierna potencia y torso corto", nota: "Poco volumen y nada pesado de pierna: el domingo hay pista.", ex: [
         ...llanc, ["Box squat explosivo", "4×3 a " + bal + " kg"], ["Hip thrust explosivo", "3×5 con " + hb + " kg por lado"],
@@ -512,11 +517,11 @@ function diesGen(n) {
       CMJ, ["Box squat balístico", "3×4 a " + PG.bal[k] + " kg"], ["Box squat pesado", PG.squat[k]],
       ["Hip thrust balístico", "3×5 con 22,5 kg por lado"], ["Hip thrust pesado", PG.hip[k] + " kg por lado"],
       ["Prensa a una pierna, explosiva", "2×6 por pierna con 12,5 kg por lado"], flexio(n),
-      ["Nórdicos", "2×6, peso corporal"], extensio(n), ["Curl de isquios estirado", "2×6 a 45 kg"],
+      ["Nórdicos", NOR_TXT(n)], extensio(n), ["Curl de isquios estirado", "2×6 a 45 kg"],
       B(["Sóleo sentado en máquina", PG.soli[k]]), BAAR_FI ] },
     { nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [
       ["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR ] },
-    { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración por la tarde. Clavos en las salidas." + FOCO_ACEL, ex: [
+    { nom: "Viernes", tema: "Torso corto por la mañana, pista por la tarde", nota: "Pista de aceleración a las 16:00. Clavos en las salidas." + FOCO_ACEL, ex: [
       ["Lanzamientos de balón", "3 de cada tipo con 5 kg: hacia atrás, hacia delante y de pecho"],
       ["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", PG.fons[k]],
       ["Remo sentado a una mano", "1×8 por brazo a 40 kg"], ["Press de hombro con mancuernas", "1×8 con 15 kg"],
@@ -613,7 +618,7 @@ function camaPrim(n) {
     CMJ, ["Box squat balístico", "2×4 a 55 kg"],
     ["Box squat: re-test", "Sube en series de 3 hasta la carga que muevas 3 veces con 1 en reserva. Apúntala en «Hecho real»: será " + REF],
     ["Hip thrust balístico", "2×5 con 20 kg por lado"], ["Hip thrust: re-test", "Igual: la carga de 5 repeticiones con 1 en reserva, y apúntala"],
-    ["Nórdicos", "1×5, peso corporal"], ["Curl de isquios estirado", "1×8 con la carga real de la semana 17"],
+    ["Nórdicos", NOR_TXT(18)], ["Curl de isquios estirado", "1×8 con la carga real de la semana 17"],
     B(["Sóleo sentado en máquina", "2×8 con la carga real de la semana 17"]), BAAR_FI ] };
   if (c || f === "T") return { nom: "Miércoles", tema: "Pierna corta, semana de carrera", nota: "Solo balístico y rápido: nada pesado esta semana.", ex: [
     CMJ, ["Box squat balístico", "2×3 al peso habitual, máxima velocidad"], ["Hip thrust balístico", "2×3 con 20 kg por lado"], flexio(39), BAAR_FI ] };
@@ -627,7 +632,7 @@ function camaPrim(n) {
   return { nom: "Miércoles", tema: f === "D" ? "Pierna, descarga" : "Pierna fuerza y potencia", nota: "Una sola serie pesada: la fuerza ya está, ahora se convierte en velocidad.", ex: [
     CMJ, ["Box squat balístico", P.bal], ["Box squat pesado", P.sq],
     ["Hip thrust balístico", P.hb], ["Hip thrust pesado", P.hip], flexio(n),
-    ["Nórdicos", P.nor + ", peso corporal"], ["Curl de isquios estirado", P.curl],
+    ["Nórdicos", NOR_TXT(n)], ["Curl de isquios estirado", P.curl],
     B(["Sóleo sentado en máquina", P.sol]), BAAR_FI ] };
 }
 function diesPrim(n) {
@@ -655,18 +660,74 @@ function diesPrim(n) {
   } else {
     const torsCurt = f === "A" ? [["Fondos explosivos", "2×5, peso corporal"], ["Fondos lastrados", "1×5 con la carga real de la semana 17"], ["Remo sentado a una mano", "1×8 por brazo"]] : [];
     dies.push({ nom: "Jueves", tema: "Suave", nota: "Mañana hay pista: nada de gemelo pesado.", ex: [["Remo en zona 2", "30 min, suave"], ["Core y movilidad", "15 min"], BAAR] },
-      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "Clavos en las salidas." + FOCO_ACEL + (n >= 22 ? " La mitad de las salidas, con voces («a sus puestos», «listos» y salida): que alguien te las dé o usa una app de salida." : "") + NOTA_GEMELO, ex: [
+      { nom: "Viernes", tema: f === "A" ? "Torso corto por la mañana, pista por la tarde" : "Pista de aceleración", nota: "A las 16:00. Clavos en las salidas." + FOCO_ACEL + (n >= 22 ? " La mitad de las salidas, con voces («a sus puestos», «listos» y salida): que alguien te las dé o usa una app de salida." : "") + NOTA_GEMELO, ex: [
         ...(f === "D" ? [] : [llanc]), ...torsCurt, PISTA_TARDA, ...(ACEL[n] || []), ...(TEST30.includes(n) ? [TEST30_EX] : []), CALMA, BAAR] },
       { nom: "Sábado", tema: "Descanso", nota: "Entre dos días de pista: descanso real.", ex: [["Movilidad", "15 min"], BAAR] },
-      { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A última hora de la mañana. Clavos." + FOCO_VEL + NOTA_GEMELO,
-        ex: [ESCALF, tecnica(n), ...(n >= 26 && n <= 33 ? [["Pogos y saltos de mantenimiento", "Pogos 2×10 y saltos horizontales a dos piernas 3×3, después de la técnica. Solo si el último test de gemelo da el 90 % o más"]] : []),
-          ...(VEL[n] || []), ...(f === "D" ? [["Vídeo de técnica", "Grábate de lado, a cámara lenta, en un lanzado o un 60 m: postura, pie que apoya bajo la cadera y recuperación de la pierna. Compáralo con el del mes anterior"]] : []), CALMA, BAAR] });
+      { nom: "Domingo", tema: f === "D" ? "Pista suave y tests" : "Pista, velocidad", nota: "A las 12:00. Clavos." + FOCO_VEL + NOTA_GEMELO,
+        ex: [ESCALF, tecnica(n), ...(VEL[n] || []), ...(f === "D" ? [["Vídeo de técnica", "Grábate de lado, a cámara lenta, en un lanzado o un 60 m: postura, pie que apoya bajo la cadera y recuperación de la pierna. Compáralo con el del mes anterior"]] : []), CALMA, BAAR] });
+  }
+  return dies;
+}
+
+/* ---------- Revisión de diciembre: añadidos de las semanas 15-38 ---------- */
+// Nórdicos dos veces por semana (lunes y miércoles). Van Dyk 2019 es un metaanálisis: no fija una dosis; la mayoría de
+// los estudios usó el protocolo de Petersen 2011 (hasta 3×12-10-8). Aquí, su progresión a volumen bajo, compatible con el sprint.
+const NOR = { 15: "2×5", 16: "2×6", 17: "3×6", 18: "2×4", 19: "3×6", 20: "3×6", 21: "3×6", 22: "2×4", 23: "3×5", 24: "3×5", 25: "3×5",
+  26: "2×4", 27: "2×5", 28: "2×5", 29: "2×5", 30: "2×4", 31: "2×4", 33: "2×4", 37: "2×4", 38: "1×4" };
+const NOR_TXT = n => (NOR[n] || "2×4") + ", peso corporal. Baja lo más lento que puedas; cuando ya no puedas frenar, déjate caer sobre las manos";
+// Isométricos de Aquiles (protocolo Arampatzis): 90 % del máximo, 4 empujes de 3 s por serie
+const PCT_AQ = n => n === 15 ? "70 %" : n === 16 ? "80 %" : "85-90 %";
+const ISO_AQ = (n, ser) => ["Isométricos de Aquiles", "Rodilla estirada: " + ser + " series de 4 empujes de 3 s, con 3 s de pausa entre empujes y 2 min entre series, al " + PCT_AQ(n) + " de tu fuerza máxima. En el multipower: barra bloqueada en los topes justo por encima de donde llega cuando subes de puntillas; ponte de puntillas y empuja hacia arriba contra la barra, que no se mueve. Después, rodilla doblada (sóleo): 3 series de 4 × 3 s, sentado, con la barra bloqueada sobre las rodillas. Sin dolor. En semana de test de gemelo, primero el test" + (n <= 16 ? ". Semanas de adaptación: no pases del " + PCT_AQ(n) : "")];
+const CUESTA = { 19: 4, 20: 5, 21: 6, 23: 5, 24: 6, 25: 6 };
+const WICK = [19, 20, 21, 23, 24, 25, 27, 28, 31, 33];
+const WICKETS = ["Wickets (minivallas)", "Después de la técnica: 6-8 minivallas separadas 1,6-1,8 m, con 20 m de entrada. Empieza a 1,6 m y ajústalas para pisar en el centro sin alargar ni acortar la zancada. 3-4 pasadas al 85-90 %, volviendo andando. Rodillas arriba y pie que apoya bajo la cadera; si las tocas o vas forzado, acércalas 5 cm"];
+const POGOS = n => ["Pogos suaves", (n <= 17 ? "2×15" : "2×20") + " saltitos seguidos sobre las puntas, rodillas casi estiradas, poca altura y contacto rápido, 1 min entre series. Solo si el último test de gemelo da el 90 % o más y sin dolor"];
+const PLIO = { 19: [4, 4, 3, 4], 21: [4, 5, 3, 5], 23: [5, 5, 3, 5], 25: [5, 5, 4, 5], 27: [5, 5, 4, 5], 29: [4, 5, 3, 5], 31: [4, 4, 3, 4], 33: [4, 4, 3, 4] };
+const SALTS = n => { const [a, b, c, d] = PLIO[n]; return ["Saltos de potencia", "Después de los pogos y antes de las salidas. Multisaltos: " + a + " series de " + b + " saltos alternos hacia delante, buscando distancia con contacto rápido. Caída de cajón de 20-25 cm: " + c + " series de " + d + " (caes y rebotas hacia arriba lo más rápido posible). Unos " + (a * b + c * d) + " contactos; 1-2 min entre series. Solo si el último test de gemelo da el 90 % o más y sin dolor"]; };
+const PEU = ["Por la tarde, en casa: pie", "10 min, descalzo y sin material. 1) Toalla en el suelo: sentado, arrástrala hacia ti encogiendo los dedos, 3×10 por pie. 2) Pie corto: de pie, sube el arco acercando la base del dedo gordo al talón sin encoger los dedos, 3×8 de 5 s por pie. 3) Elevaciones de talón a dos piernas con los dedos apoyados en un libro gordo (dedos hacia arriba), 3×10 lentas. 4) Dedo gordo abajo y los otros arriba, y al revés, 2×10. Sin dolor de gemelo"];
+const FV = ["Perfil fuerza-velocidad con MySprint", "En uno de los dos intentos del test de 30 m, grábate con MySprint (móvil de lado, en cámara lenta, con los conos que pide la app). Apunta F0, V0 y Pmax en «Hecho real». F0 bajo: más peso a las salidas y las cuestas; V0 bajo: más a los lanzados. Un solo test no cambia el plan"];
+const abansDe = (ex, x) => { const i = ex.length - 1; ex.splice(i >= 0 ? i : 0, 0, x); };
+function extres(n, dies) {
+  if (n < 15 || n > 38) return dies;
+  const c = CARRERA[n], f = FASE[n] || "G", desc = f === "D", dia = nom => dies.find(d => d.nom === nom);
+  const dl = dia("Lunes"), dm = dia("Martes"), dx = dia("Miércoles"), dj = dia("Jueves"), dv = dia("Viernes"), dd = dia("Domingo");
+  const post = n === 33 || n === 37;
+  // Isométricos de Aquiles: 3 días/semana de enero a abril (2 en descarga), 1 día desde mayo
+  if (n <= 30) {
+    abansDe(dl.ex, ISO_AQ(n, desc ? 3 : 5));
+    if (!desc) dm.ex.splice(1, 0, ISO_AQ(n, 5));
+    abansDe(dx.ex, ISO_AQ(n, desc ? 3 : 5));
+  } else if (post) dm.ex.splice(1, 0, ISO_AQ(n, 4));
+  else abansDe(dl.ex, ISO_AQ(n, 4));
+  // Nórdicos también el lunes (las semanas de carrera ya llevan los de mantenimiento)
+  if (!c && !post) abansDe(dl.ex, ["Nórdicos", NOR_TXT(n)]);
+  // Pie en casa, lunes y jueves por la tarde
+  dl.ex.push(PEU);
+  if (dj && dj.tema === "Suave") dj.ex.push(PEU);
+  // Cuestas el miércoles por la tarde
+  if (CUESTA[n]) {
+    dx.tema += " + cuestas por la tarde";
+    dx.ex.push(["Por la tarde: cuestas", "Calienta 10 min: trote suave, movilidad, skipping y 2 progresivos en llano. Después, " + CUESTA[n] + " subidas de 15-20 m al 90 %, bajando andando, 3 min entre subidas. Pendiente suave (3-5 %); si tu cuesta es más empinada, solo 10-15 m. Zapatillas, sin clavos. Cuerpo inclinado desde los tobillos y empuja la cuesta hacia atrás. Solo si el último test de gemelo da el 90 % o más y sin dolor; si las piernas van muy cargadas de la mañana, haz 4"]);
+  }
+  // Viernes de pista: pogos, saltos y perfil fuerza-velocidad
+  if (dv) {
+    const i = dv.ex.indexOf(PISTA_TARDA);
+    if (i >= 0) {
+      const nous = [POGOS(n), ...(PLIO[n] ? [SALTS(n)] : [])];
+      dv.ex.splice(i + 1, 0, ...nous);
+      if (n === 18 || n === 26) { const t = dv.ex.indexOf(TEST30_EX); if (t >= 0) dv.ex.splice(t + 1, 0, FV); }
+    }
+  }
+  // Domingo de pista: wickets y pogos después de la técnica
+  if (dd && !dd.carrera) {
+    const t = dd.ex.findIndex(e => e[0] === "Técnica");
+    if (t >= 0) dd.ex.splice(t + 1, 0, ...(WICK.includes(n) ? [WICKETS] : []), POGOS(n));
   }
   return dies;
 }
 function diesDe(n) {
   const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
-  return ambEscalf(ambMenjar(d, n));
+  return ambEscalf(ambMenjar(extres(n, d), n));
 }
 
 /* ---------- Calentamiento y aproximaciones ---------- */
@@ -818,7 +879,7 @@ function resum(n) {
   else if (n <= 12) r = { titol: "Semana " + n + ", pico de fuerza", linies: ["Box squat pesado: " + PN.squat[n - 5], "Viernes por la tarde: aceleración" + (n >= 10 ? " con tacos" : "") + (n === 12 ? " y trineo ligero" : ""), "Domingo por la mañana: velocidad" + (n >= 10 ? ", con carreras lanzadas" : ""), n === 12 ? "Semana de Navidad. " + kcal + "; las comidas de fiesta sustituyen la comida o la cena" : kcal] };
   else if (n === 13) r = { titol: "Semana 13, final de año e inicio de la FMD", linies: ["De lunes a jueves, entrenamiento normal: último día pesado el miércoles", "El viernes 1 de enero empieza la FMD: descanso total", kcal + " hasta el jueves"] };
   else if (n === 14) r = { titol: "Semana 14, FMD y vuelta", linies: ["Lunes y martes: días 4 y 5 de la FMD", "Miércoles: transición, realimentación suave", "Jueves a domingo: pesos al 85-90 %, ningún sprint máximo", "Proteína a 115-120 g desde el jueves. El peso que cuenta es la media de la semana 15"] };
-  else if (n <= 17) r = { titol: "Semana " + n + ", conversión a potencia", linies: ["Una sola serie pesada y más trabajo balístico", "Dos días de pista: tacos el viernes por la tarde y velocidad lanzada el domingo", "Torso en mantenimiento", kcal] };
+  else if (n <= 17) r = { titol: "Semana " + n + ", conversión a potencia", linies: ["Una sola serie pesada y más trabajo balístico", "Dos días de pista: tacos el viernes a las 16:00 y velocidad lanzada el domingo a las 12:00", "Torso en mantenimiento", kcal] };
   else if (n === 18) r = { titol: "Semana 18, descarga y re-test", linies: ["Re-test de fuerza el miércoles: fija las cargas hasta julio", "Test de 30 m el viernes y lanzados el domingo: tu punto de partida", "Test de gemelo el martes", kcal] };
   else if (n === 39) r = { titol: "Semana 39, Campeonato de España", linies: ["Lunes a miércoles: muy poco volumen; activación dos días antes de tu serie", "Viernes a domingo: Campeonato. Confirma el día y la hora de tu 100 m", "Come normal, con hidratos, y sin probar nada nuevo"] };
   else if (c) r = { titol: "Semana " + n + ", carrera" + (c.opc ? " opcional" : ""), linies: [c.txt, "Pierna corta el miércoles, sin nada pesado", "Activación dos días antes; el día anterior, descanso", c.opc ? "Si ya tienes la mínima o la repesca, salta la carrera y haz la semana normal" : "Para correr: test de gemelo ≥ 90 % y sesiones al 95 % sin molestias", kcal] };
