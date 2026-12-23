@@ -147,8 +147,9 @@
       <li>Test de gemelo cada dos semanas hasta julio. Zancadas, trineo y sprint al 100 %, solo si la pierna lesionada hace al menos el 90 % de las repeticiones de la otra.</li>
       <li>Mide: CMJ cada miércoles, tiempos de los lanzados y test de 30 m cada dos semanas. Si el CMJ cae más de un 7 % respecto a tu media, quita una serie pesada.</li>
       <li>Foco al correr: en salidas, lanzados y carreras, piensa en lo de fuera (el sonido, la pista, la línea), no en tu cuerpo. Una sola frase por repetición. En los estudios, este cambio de instrucción mejora la reacción y el tiempo de salida frente a pensar en el movimiento. La técnica (rodillas, apoyo, brazos) se trabaja en los ejercicios, no en el sprint.</li>
-      <li>Isométricos de Aquiles (de enero a abril, lunes, martes y miércoles; desde mayo, solo el lunes): empujes de 3 s al 85-90 % contra una barra bloqueada. Hacen el tendón más rígido, y un tendón más rígido transmite la fuerza al suelo más rápido. Las dos primeras semanas, al 70 % y al 80 %.</li>
-      <li>Cuestas (miércoles por la tarde, febrero y marzo) y saltos de potencia (viernes alternos, de febrero a mayo): solo con el test de gemelo al 90 % o más y sin dolor. Pogos suaves en cada pista: si el gemelo protesta, son lo primero que se quita.</li>
+      <li>Tarde en casa, sin material, desde el 23 de diciembre: lunes, martes y miércoles hasta abril (en descarga, solo lunes y miércoles); desde mayo, lunes y miércoles. Orden: pie, pogos e isométricos de Aquiles. Pogos solo lunes y miércoles: el martes hay gemelo pesado por la mañana, y los miércoles de cuestas no hacen falta.</li>
+      <li>Isométricos de Aquiles: empujes de 3 s casi al máximo, sin moverte. Hacen el tendón más rígido, y un tendón más rígido transmite la fuerza al suelo más rápido. Las primeras semanas, más suaves. Desde mayo, un solo día.</li>
+      <li>Cuestas (miércoles por la tarde, febrero y marzo) y saltos de potencia (viernes alternos, de febrero a mayo): solo con el test de gemelo al 90 % o más y sin dolor. Si el gemelo protesta, lo primero que se quita son los pogos y los saltos.</li>
       <li>Nórdicos dos veces por semana, lunes y miércoles. En semanas de carrera, solo el lunes y en dosis mínima.</li>
       <li>Velocidad-resistencia: de marzo a junio, casi cada domingo hay 1-2 carreras de 80-100 m al 90-95 % con mucha recuperación. Objetivo: mantener la postura y la frecuencia en los últimos 30 m, no cansarte.</li>
       <li>Perfil fuerza-velocidad con MySprint en los tests de 30 m de las semanas 18 y 26.</li>
@@ -677,53 +678,56 @@ function diesPrim(n) {
 const NOR = { 15: "2×5", 16: "2×6", 17: "3×6", 18: "2×4", 19: "3×6", 20: "3×6", 21: "3×6", 22: "2×4", 23: "3×5", 24: "3×5", 25: "3×5",
   26: "2×4", 27: "2×5", 28: "2×5", 29: "2×5", 30: "2×4", 31: "2×4", 33: "2×4", 37: "2×4", 38: "1×4" };
 const NOR_TXT = n => (NOR[n] || "2×4") + ", peso corporal. Baja lo más lento que puedas; cuando ya no puedas frenar, déjate caer sobre las manos";
-// Isométricos de Aquiles (protocolo Arampatzis): 90 % del máximo, 4 empujes de 3 s por serie
-const PCT_AQ = n => n === 15 ? "70 %" : n === 16 ? "80 %" : "85-90 %";
-const ISO_AQ = (n, ser) => ["Isométricos de Aquiles", "Rodilla estirada: " + ser + " series de 4 empujes de 3 s, con 3 s de pausa entre empujes y 2 min entre series, al " + PCT_AQ(n) + " de tu fuerza máxima. En el multipower: barra bloqueada en los topes justo por encima de donde llega cuando subes de puntillas; ponte de puntillas y empuja hacia arriba contra la barra, que no se mueve. Después, rodilla doblada (sóleo): 3 series de 4 × 3 s, sentado, con la barra bloqueada sobre las rodillas. Sin dolor. En semana de test de gemelo, primero el test" + (n <= 16 ? ". Semanas de adaptación: no pases del " + PCT_AQ(n) : "")];
+// Isométricos de Aquiles (protocolo Arampatzis), en casa y sin material: cerca del máximo, 4 empujes de 3 s por serie
+const PCT_AQ = n => n === 12 ? "6 de 10 (unos 70 %)" : n === 13 || n === 15 ? "7-8 de 10 (unos 80 %)" : "8-9 de 10: casi tu máximo";
+const ISO_AQ = (n, ser) => ["Por la tarde, en casa: isométricos de Aquiles", "Gemelo (rodilla estirada), a una pierna: de puntillas hasta media altura, agárrate por arriba al marco de una puerta o a la barandilla y tira hacia abajo con los brazos mientras empujas hacia arriba con la punta del pie, sin moverte. 4 empujes de 3 s con 3 s de pausa = 1 serie; " + ser + " series con cada pierna, alternando piernas. Sóleo (rodilla doblada): sentado debajo de una mesa pesada que no se mueva, puntas en el suelo y rodillas contra la parte de abajo de la mesa; empuja las rodillas hacia arriba levantando los talones. 3 series de 4 × 3 s. Intensidad: " + PCT_AQ(n) + ". Sin dolor" + (n <= 15 ? ". Semanas de adaptación: no pases de esa intensidad" : "")];
 const CUESTA = { 19: 4, 20: 5, 21: 6, 23: 5, 24: 6, 25: 6 };
 const WICK = [19, 20, 21, 23, 24, 25, 27, 28, 31, 33];
 const WICKETS = ["Wickets (minivallas)", "Después de la técnica: 6-8 minivallas separadas 1,6-1,8 m, con 20 m de entrada. Empieza a 1,6 m y ajústalas para pisar en el centro sin alargar ni acortar la zancada. 3-4 pasadas al 85-90 %, volviendo andando. Rodillas arriba y pie que apoya bajo la cadera; si las tocas o vas forzado, acércalas 5 cm"];
-const POGOS = n => ["Pogos suaves", (n <= 17 ? "2×15" : "2×20") + " saltitos seguidos sobre las puntas, rodillas casi estiradas, poca altura y contacto rápido, 1 min entre series. Solo si el último test de gemelo da el 90 % o más y sin dolor"];
+const POGOS = n => ["Por la tarde, en casa: pogos", (n <= 17 ? "2×15" : "2×20") + " saltitos seguidos sobre las puntas, rodillas casi estiradas, poca altura y contacto rápido, 1 min entre series. En el suelo de casa o en la calle, con zapatillas. Después del pie y antes de los isométricos. Solo si el último test de gemelo da el 90 % o más y sin dolor"];
 const PLIO = { 19: [4, 4, 3, 4], 21: [4, 5, 3, 5], 23: [5, 5, 3, 5], 25: [5, 5, 4, 5], 27: [5, 5, 4, 5], 29: [4, 5, 3, 5], 31: [4, 4, 3, 4], 33: [4, 4, 3, 4] };
-const SALTS = n => { const [a, b, c, d] = PLIO[n]; return ["Saltos de potencia", "Después de los pogos y antes de las salidas. Multisaltos: " + a + " series de " + b + " saltos alternos hacia delante, buscando distancia con contacto rápido. Caída de cajón de 20-25 cm: " + c + " series de " + d + " (caes y rebotas hacia arriba lo más rápido posible). Unos " + (a * b + c * d) + " contactos; 1-2 min entre series. Solo si el último test de gemelo da el 90 % o más y sin dolor"]; };
-const PEU = ["Por la tarde, en casa: pie", "10 min, descalzo y sin material. 1) Toalla en el suelo: sentado, arrástrala hacia ti encogiendo los dedos, 3×10 por pie. 2) Pie corto: de pie, sube el arco acercando la base del dedo gordo al talón sin encoger los dedos, 3×8 de 5 s por pie. 3) Elevaciones de talón a dos piernas con los dedos apoyados en un libro gordo (dedos hacia arriba), 3×10 lentas. 4) Dedo gordo abajo y los otros arriba, y al revés, 2×10. Sin dolor de gemelo"];
+const SALTS = n => { const [a, b, c, d] = PLIO[n]; return ["Saltos de potencia", "Después de la técnica y antes de las salidas. Multisaltos: " + a + " series de " + b + " saltos alternos hacia delante, buscando distancia con contacto rápido. Caída de cajón de 20-25 cm: " + c + " series de " + d + " (caes y rebotas hacia arriba lo más rápido posible). Unos " + (a * b + c * d) + " contactos; 1-2 min entre series. Solo si el último test de gemelo da el 90 % o más y sin dolor"]; };
+const PEU = ["Por la tarde, en casa: pie", "Lo primero de la tarde, 10 min, descalzo y sin material. 1) Toalla en el suelo: sentado, arrástrala hacia ti encogiendo los dedos, 3×10 por pie. 2) Pie corto: de pie, sube el arco acercando la base del dedo gordo al talón sin encoger los dedos, 3×8 de 5 s por pie. 3) Elevaciones de talón a dos piernas con los dedos apoyados en un libro gordo (dedos hacia arriba), 3×10 lentas. 4) Dedo gordo abajo y los otros arriba, y al revés, 2×10. Sin dolor de gemelo"];
 const FV = ["Perfil fuerza-velocidad con MySprint", "En uno de los dos intentos del test de 30 m, grábate con MySprint (móvil de lado, en cámara lenta, con los conos que pide la app). Apunta F0, V0 y Pmax en «Hecho real». F0 bajo: más peso a las salidas y las cuestas; V0 bajo: más a los lanzados. Un solo test no cambia el plan"];
 const abansDe = (ex, x) => { const i = ex.length - 1; ex.splice(i >= 0 ? i : 0, 0, x); };
+function casa(d, items) { if (d) d.ex.push(...items); }
 function extres(n, dies) {
-  if (n < 15 || n > 38) return dies;
-  const c = CARRERA[n], f = FASE[n] || "G", desc = f === "D", dia = nom => dies.find(d => d.nom === nom);
+  const dia = nom => dies.find(d => d.nom === nom);
   const dl = dia("Lunes"), dm = dia("Martes"), dx = dia("Miércoles"), dj = dia("Jueves"), dv = dia("Viernes"), dd = dia("Domingo");
-  const post = n === 33 || n === 37;
-  // Isométricos de Aquiles: 3 días/semana de enero a abril (2 en descarga), 1 día desde mayo
-  if (n <= 30) {
-    abansDe(dl.ex, ISO_AQ(n, desc ? 3 : 5));
-    if (!desc) dm.ex.splice(1, 0, ISO_AQ(n, 5));
-    abansDe(dx.ex, ISO_AQ(n, desc ? 3 : 5));
-  } else if (post) dm.ex.splice(1, 0, ISO_AQ(n, 4));
-  else abansDe(dl.ex, ISO_AQ(n, 4));
+  // Tarde en casa: pie, pogos e isométricos de Aquiles. Empieza el miércoles 23 de diciembre
+  if (n === 12) { casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); return dies; }
+  if (n === 13) { casa(dl, [PEU, POGOS(n), ISO_AQ(n, 5)]); casa(dm, [PEU, ISO_AQ(n, 5)]); casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); return dies; }
+  if (n < 15 || n > 38) return dies;
+  const c = CARRERA[n], f = FASE[n] || "G", desc = f === "D", post = n === 33 || n === 37;
   // Nórdicos también el lunes (las semanas de carrera ya llevan los de mantenimiento)
   if (!c && !post) abansDe(dl.ex, ["Nórdicos", NOR_TXT(n)]);
-  // Pie en casa, lunes y jueves por la tarde
-  dl.ex.push(PEU);
-  if (dj && dj.tema === "Suave") dj.ex.push(PEU);
-  // Cuestas el miércoles por la tarde
+  // Cuestas el miércoles por la tarde, antes de lo de casa
   if (CUESTA[n]) {
     dx.tema += " + cuestas por la tarde";
-    dx.ex.push(["Por la tarde: cuestas", "Calienta 10 min: trote suave, movilidad, skipping y 2 progresivos en llano. Después, " + CUESTA[n] + " subidas de 15-20 m al 90 %, bajando andando, 3 min entre subidas. Pendiente suave (3-5 %); si tu cuesta es más empinada, solo 10-15 m. Zapatillas, sin clavos. Cuerpo inclinado desde los tobillos y empuja la cuesta hacia atrás. Solo si el último test de gemelo da el 90 % o más y sin dolor; si las piernas van muy cargadas de la mañana, haz 4"]);
+    dx.ex.push(["Por la tarde: cuestas", "Calienta 10 min: trote suave, movilidad, skipping y 2 progresivos en llano. Después, " + CUESTA[n] + " subidas de 15-20 m al 90 %, bajando andando, 3 min entre subidas. Pendiente suave (3-5 %); si tu cuesta es más empinada, solo 10-15 m. Zapatillas, sin clavos. Cuerpo inclinado desde los tobillos y empuja la cuesta hacia atrás. Solo si el último test de gemelo da el 90 % o más y sin dolor; si las piernas van muy cargadas de la mañana, haz 4. Hoy sin pogos: las cuestas ya los sustituyen"]);
   }
-  // Viernes de pista: pogos, saltos y perfil fuerza-velocidad
+  if (n <= 30) {
+    // Enero-abril: lunes, martes y miércoles (en descarga, lunes y miércoles); pogos lunes y miércoles
+    casa(dl, [PEU, POGOS(n), ISO_AQ(n, desc ? 3 : 5)]);
+    if (!desc) casa(dm, [PEU, ISO_AQ(n, 5)]);
+    casa(dx, [PEU, ...(CUESTA[n] ? [] : [POGOS(n)]), ISO_AQ(n, desc ? 3 : 5)]);
+  } else {
+    // Mayo-junio: isométricos solo un día; pie y pogos lunes y miércoles
+    if (post) { casa(dm, [PEU, ISO_AQ(n, 4)]); casa(dx, [PEU, POGOS(n)]); }
+    else { casa(dl, [PEU, POGOS(n), ISO_AQ(n, 4)]); casa(dx, [PEU, POGOS(n)]); }
+  }
+  // Viernes de pista: saltos de potencia y perfil fuerza-velocidad
   if (dv) {
     const i = dv.ex.indexOf(PISTA_TARDA);
     if (i >= 0) {
-      const nous = [POGOS(n), ...(PLIO[n] ? [SALTS(n)] : [])];
-      dv.ex.splice(i + 1, 0, ...nous);
+      if (PLIO[n]) dv.ex.splice(i + 1, 0, SALTS(n));
       if (n === 18 || n === 26) { const t = dv.ex.indexOf(TEST30_EX); if (t >= 0) dv.ex.splice(t + 1, 0, FV); }
     }
   }
-  // Domingo de pista: wickets y pogos después de la técnica
-  if (dd && !dd.carrera) {
+  // Domingo de pista: wickets después de la técnica
+  if (dd && !dd.carrera && WICK.includes(n)) {
     const t = dd.ex.findIndex(e => e[0] === "Técnica");
-    if (t >= 0) dd.ex.splice(t + 1, 0, ...(WICK.includes(n) ? [WICKETS] : []), POGOS(n));
+    if (t >= 0) dd.ex.splice(t + 1, 0, WICKETS);
   }
   return dies;
 }
