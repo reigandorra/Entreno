@@ -75,6 +75,8 @@
   .avis { margin: 8px 0 0; font-size: 14px; color: var(--suau); }
   input.real { display: block; width: 100%; margin: 0 0 10px 36px; max-width: calc(100% - 36px); padding: 7px 9px; font: inherit; font-size: 16px; border: 1px solid var(--vora); background: var(--fons); color: var(--tinta); }
   .fila { border-top: 1px solid var(--vora); }
+  .franja { margin-top: 10px; padding: 7px 10px; background: var(--pista); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+  .franja.tarde { background: var(--pista-fosc); }
   .fila label.ex { border-top: 0; }
   .peu { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 12px; }
   .estat { font-size: 13px; color: var(--suau); }
@@ -1132,6 +1134,19 @@ function pintaNav() {
     s.appendChild(b);
   });
 }
+// Mañana / tarde: etiqueta de cada fila del día, para no hacerlo todo a las 6:00
+function franges(d, files) {
+  if (d.carrera || d.fmd || d.trans || /Descanso/.test(d.tema)) return files.map(() => null);
+  const esPista = d.ex.some(e => e === ESCALF || e[0] === "Técnica") && !d.ex.some(e => e === PISTA_TARDA);
+  if (d.tema === "Activación") return files.map(() => ["Pista" + (d.nom === "Viernes" ? " · 16:00" : ""), false]);
+  if (d.nom === "Domingo" && esPista) return files.map(() => ["Pista · 12:00", false]);
+  let tarde = !d.calent && d.ex.includes(PISTA_TARDA) ? ["Tarde · pista a las 16:00", true] : null;
+  return files.map(([e]) => {
+    if (!tarde && e === PISTA_TARDA) tarde = ["Tarde · pista a las 16:00", true];
+    else if (!tarde && /^Por la tarde/.test(e[0])) tarde = ["Tarde · " + (/cuestas/.test(e[0]) ? "cuestas" : "en casa"), true];
+    return tarde || ["Mañana · 6:00", false];
+  });
+}
 function pinta() {
   pintaNav();
   const r = resum(setmana);
@@ -1159,7 +1174,12 @@ function pinta() {
       sum.querySelector(".compte").textContent = k + " de " + files.length;
       det.classList.toggle("complet", k === files.length);
     };
-    files.forEach(([e, id]) => {
+    const fr = franges(d, files); let ultFr = "";
+    files.forEach(([e, id], fi) => {
+      if (fr[fi] && fr[fi][0] !== ultFr) {
+        const h = document.createElement("div"); h.className = "franja" + (fr[fi][1] ? " tarde" : ""); h.textContent = fr[fi][0];
+        ll.appendChild(h); ultFr = fr[fi][0];
+      }
       const fila = document.createElement("div"); fila.className = "fila";
       const lab = document.createElement("label"); lab.className = "ex" + (e[2] ? " besso-ex" : "");
       const inp = document.createElement("input"); inp.type = "checkbox"; inp.checked = !!fets[id];
