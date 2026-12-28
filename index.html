@@ -361,12 +361,12 @@ const PN = {
 };
 const kg = x => String(x).replace(".", ",");
 // Cargas reales a 20 de diciembre de 2026: box squat 80 kg × 6 (RIR 1), hip thrust 35 kg/lado × 6 (RIR 2-3),
-// dominadas +7,5 kg × 5, fondos +10 kg × 5, banca 90 kg × 5, remo 70 kg × 5, elevaciones 20 kg, sóleo 40 kg.
+// dominadas +7,5 kg × 5, fondos +10 kg × 5, banca 75 kg × 5 con 2-3 en recámara (28 dic: 90 kg no salía), remo 70 kg × 5, elevaciones 20 kg, sóleo 40 kg.
 // Semanas 11-13 re-basadas sobre esas cargas, con progresiones de 2,5 kg.
 Object.assign(PN.squat, { 6: "2×6 a 80 kg", 7: "1×5 a 72,5 kg", 8: "2×6 a 80 kg" });
 Object.assign(PN.hip, { 6: "2×6 con 37,5", 7: "1×6 con 32,5", 8: "2×6 con 37,5" });
 Object.assign(PN.domin, { 6: "2×5 con 7,5 kg", 7: "1×5 con 5 kg", 8: "2×5 con 7,5 kg" });
-Object.assign(PN.banca, { 6: "2×5 a 90 kg", 7: "1×5 a 80 kg", 8: "2×5 a 90 kg" });
+Object.assign(PN.banca, { 6: "2×5 a 90 kg", 7: "1×5 a 80 kg", 8: "1×5 a 75 kg (la carga real del 28 de diciembre)" });
 Object.assign(PN.rem2, { 6: "2×5 a 70 kg", 7: "1×5 a 62,5 kg", 8: "2×5 a 70 kg" });
 Object.assign(PN.fons, { 6: "2×5 con 10 kg", 7: "1×5 con 5 kg", 8: "2×5 con 10 kg" });
 Object.assign(PN.elev, { 6: "3×8 con 20 kg", 7: "2×8 con 17,5 kg", 8: "3×8 con 20 kg" });
@@ -479,7 +479,7 @@ function dies14() {
     { nom: "Miércoles", tema: "Transición", trans: true, nota: "Todavía sin entrenar. El peso de hoy no cuenta para la tendencia.", ex: [ ["Paseo suave", "30 min"], ["Estiramientos", "10-15 min"] ] },
     { nom: "Jueves", tema: "Torso, vuelta", nota: "Pesos al 85-90 % de los de diciembre.", ex: [
       ["Dominadas explosivas", "2×5, peso corporal"], ["Dominadas lastradas", "1×5 con 5 kg"],
-      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "1×5 a 80 kg"],
+      ["Press banca explosivo", "2×5 a 40 kg"], ["Press banca pesado", "1×5 a 70 kg"],
       ["Remo sentado a dos manos, explosivo", "2×5 a 35 kg"], ["Remo sentado a dos manos, pesado", "1×5 a 65 kg"],
       ["Core", "3 series"], BAAR_T("de la banca y el remo") ] },
     { nom: "Viernes", tema: "Pierna, vuelta", nota: "Una sola serie pesada, al 85-90 %.", ex: [
@@ -494,7 +494,7 @@ function dies14() {
 const PG = {
   squat: ["1×5 a 82,5 kg", "1×5 a 85 kg", "1×5 a 85 kg"], bal: ["52,5", "55", "55"],
   hip: ["1×6 con 40", "1×6 con 42,5", "1×6 con 42,5"],
-  domin: ["2×5 con 10 kg", "2×5 con 10 kg", "2×5 con 12,5 kg"], banca: ["2×5 a 90 kg", "2×5 a 92,5 kg", "2×5 a 92,5 kg"],
+  domin: ["2×5 con 10 kg", "2×5 con 10 kg", "2×5 con 12,5 kg"], banca: ["2×5 a 77,5 kg", "2×5 a 77,5 kg", "2×5 a 80 kg"],
   rem2: ["2×5 a 72,5 kg", "2×5 a 75 kg", "2×5 a 75 kg"], fons: ["1×5 con 12,5 kg", "1×5 con 12,5 kg", "1×5 con 15 kg"],
   elev: ["3×6 con 25 kg", "3×6 con 27,5 kg", "3×6 con 27,5 kg"], soli: ["3×8 a 50 kg", "3×8 a 52,5 kg", "3×8 a 55 kg"],
   tacs: [
