@@ -680,7 +680,7 @@ const NOR = { 15: "2×5", 16: "2×6", 17: "3×6", 18: "2×4", 19: "3×6", 20: "3
   26: "2×4", 27: "2×5", 28: "2×5", 29: "2×5", 30: "2×4", 31: "2×4", 33: "2×4", 37: "2×4", 38: "1×4" };
 const NOR_TXT = n => (NOR[n] || "2×4") + ", peso corporal. Baja lo más lento que puedas; cuando ya no puedas frenar, déjate caer sobre las manos";
 // Isométricos de Aquiles (protocolo Arampatzis), en casa y sin material: cerca del máximo, 4 empujes de 3 s por serie
-const PCT_AQ = n => n === 12 ? "6 de 10 (unos 70 %)" : n === 13 || n === 15 ? "7-8 de 10 (unos 80 %)" : "8-9 de 10: casi tu máximo";
+const PCT_AQ = n => n === 12 ? "6 de 10 (unos 70 %)" : n === 13 || n === 14 || n === 15 ? "7-8 de 10 (unos 80 %)" : "8-9 de 10: casi tu máximo";
 const ISO_AQ = (n, ser) => ["Por la tarde, en casa: isométricos de Aquiles", "Gemelo (rodilla estirada), a una pierna: de puntillas hasta media altura, agárrate por arriba al marco de una puerta o a la barandilla y tira hacia abajo con los brazos mientras empujas hacia arriba con la punta del pie, sin moverte. 4 empujes de 3 s con 3 s de pausa = 1 serie; " + ser + " series con cada pierna, alternando piernas. Sóleo (rodilla doblada): sentado debajo de una mesa pesada que no se mueva, puntas en el suelo y rodillas contra la parte de abajo de la mesa; empuja las rodillas hacia arriba levantando los talones. 3 series de 4 × 3 s. Intensidad: " + PCT_AQ(n) + ". Sin dolor" + (n <= 15 ? ". Semanas de adaptación: no pases de esa intensidad" : "")];
 const CUESTA = { 19: 4, 20: 5, 21: 6, 23: 5, 24: 6, 25: 6 };
 const WICK = [19, 20, 21, 23, 24, 25, 27, 28, 31, 33];
@@ -708,7 +708,7 @@ function extres(n, dies) {
   // Tarde en casa: pie, pogos e isométricos de Aquiles. Empieza el miércoles 23 de diciembre
   if (n === 12) { casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); return dies; }
   if (n === 13) { casa(dl, [PEU, POGOS(n), ISO_AQ(n, 5)]); casa(dm, [PEU, ISO_AQ(n, 5)]); casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); posicions(n, dies); return dies; }
-  if (n === 14) { posicions(n, dies); return dies; }
+  if (n === 14) { casa(dj, [PEU, ISO_AQ(n, 4)]); casa(dia("Sábado"), [PEU, ISO_AQ(n, 4)]); posicions(n, dies); return dies; }
   if (n < 15 || n > 38) return dies;
   const c = CARRERA[n], f = FASE[n] || "G", desc = f === "D", post = n === 33 || n === 37;
   // Nórdicos también el lunes (las semanas de carrera ya llevan los de mantenimiento)
