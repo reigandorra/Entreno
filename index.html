@@ -746,9 +746,20 @@ function extres(n, dies) {
   posicions(n, dies);
   return dies;
 }
+// Sábado por la tarde: remo muy suave como descanso activo (del 16 de enero a junio, salvo fines de semana de carrera)
+const REMO_SAB = ["Por la tarde: remo muy suave", "30-40 min en zona 2: a ritmo de poder hablar o respirando solo por la nariz. Es descanso activo entre las dos pistas, no un entrenamiento: si acabas cansado, ha sido demasiado. Empuja primero con las piernas, luego la espalda y al final los brazos, sin redondear la zona lumbar. Si llegas cargado de la pista del viernes, 20 min o nada"];
+function remoDissabte(n, dies) {
+  if (n < 15 || n > 38 || CARRERA[n]) return dies;
+  const d = dies.find(x => x.nom === "Sábado");
+  if (!d || d.fmd || d.trans || d.carrera) return dies;
+  d.ex.push(REMO_SAB);
+  if (d.tema === "Descanso") d.tema = "Descanso activo";
+  if (d.nota) d.nota = d.nota.replace("descanso real. Como mucho, movilidad y un paseo.", "descanso real.").replace(/ ?El trail/, " Por la tarde, solo remo muy suave. El trail");
+  return dies;
+}
 function diesDe(n) {
   const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
-  return ambEscalf(ambMenjar(extres(n, d), n));
+  return ambEscalf(ambMenjar(remoDissabte(n, extres(n, d)), n));
 }
 
 /* ---------- Calentamiento y aproximaciones ---------- */
