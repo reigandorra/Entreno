@@ -153,6 +153,7 @@
       <li>Salida de tacos: desde el 28 de diciembre, posiciones en casa cada tarde (lunes a jueves y sábado), sin correr. Desde el 18 de enero, los miércoles por la tarde, salidas técnicas en pista al 60-70 % y de 3-5 pasos (salvo los miércoles de cuestas). Las salidas a tope, solo el viernes.</li>
       <li>Nórdicos dos veces por semana, lunes y miércoles. En semanas de carrera, solo el lunes y en dosis mínima.</li>
       <li>Velocidad-resistencia: de marzo a junio, casi cada domingo hay 1-2 carreras de 80-100 m al 90-95 % con mucha recuperación. Objetivo: mantener la postura y la frecuencia en los últimos 30 m, no cansarte.</li>
+      <li>Test de pogos (rebote del Aquiles): 30 de diciembre, 1 de febrero y 29 de marzo, por la tarde en casa. Mismo suelo, mismas zapatillas.</li>
       <li>Perfil fuerza-velocidad con MySprint en los tests de 30 m de las semanas 18 y 26.</li>
       <li>Un test suelto no dice nada: una mejora de 2-3 centésimas puede ser ruido. Mira la tendencia de tres tests seguidos, siempre con el mismo método de cronometraje.</li>
       <li>Hinchazón visible, calor o dolor en reposo en la pantorrilla: médico sin esperar.</li>
@@ -694,6 +695,7 @@ const abansDe = (ex, x) => { const i = ex.length - 1; ex.splice(i >= 0 ? i : 0, 
 function casa(d, items) { if (d) d.ex.push(...items); }
 const POSIC = ["Por la tarde, en casa: posiciones de salida", "5 min, sin tacos y sin correr. Apoya el pie de atrás contra la pared, como si fuera el taco trasero (punta en el suelo, planta contra la pared). Pon una cinta en el suelo a tres pies de la pared: esa es la línea. 10 repeticiones: «a sus puestos» (pie delantero a dos pies de la línea y un pie por delante del de la pared, rodilla trasera en el suelo, manos detrás de la línea a la anchura de los hombros, brazos verticales con los hombros encima) y aguanta 3 s; «listos» (cadera un poco por encima de los hombros, pierna delantera a 90°, la trasera doblada, nunca estirada) y aguanta 3 s; vuelve a empezar. Aprieta la pared con el pie, pero no salgas empujando: solo posiciones. Grábate de lado con el portátil, a 2-3 m y a la altura de la cadera"];
 const SAL_TEC = ["Por la tarde: salidas técnicas en pista", "Unos 20 min. Calienta 10 min (trote, movilidad, skipping). Después, 8-10 salidas desde tacos al 60-70 %, solo 3-5 pasos (unos 5 m), volviendo andando, 1-2 min entre salidas. No es velocidad: es técnica. Cada salida, una cosa: brazos verticales, pierna trasera doblada en «listos», pierna delantera estirada del todo al salir. Grábate de lado. Hoy sin pogos. Solo si el último test de gemelo da el 90 % o más y sin dolor; si al día siguiente el gemelo está cargado, vuelve a solo las posiciones en casa"];
+const TEST_POGO = ["Por la tarde, en casa: test de pogos", "Antes de los pogos. iPhone en cámara lenta (240 fps), de lado, en el suelo o a la altura del tobillo, a 2 m. 10 pogos seguidos, lo más alto posible con el contacto más corto, rodillas casi estiradas, siempre con las mismas zapatillas y en el mismo suelo. En el vídeo, en 3 saltos del medio, cuenta los fotogramas que el pie está en el suelo y los que está en el aire. Contacto en ms = fotogramas × 4,2. Apunta en «Hecho real» el contacto y el vuelo medios (por ejemplo, «contacto 180 ms, vuelo 400 ms»). Si el contacto baja con el mismo vuelo o más, el muelle ha mejorado"];
 const SAL_W = n => n >= 16 && n <= 38 && !CUESTA[n];
 function posicions(n, dies) {
   for (const nom of ["Lunes", "Martes", "Miércoles", "Jueves", "Sábado"]) {
@@ -707,7 +709,7 @@ function extres(n, dies) {
   const dl = dia("Lunes"), dm = dia("Martes"), dx = dia("Miércoles"), dj = dia("Jueves"), dv = dia("Viernes"), dd = dia("Domingo");
   // Tarde en casa: pie, pogos e isométricos de Aquiles. Empieza el miércoles 23 de diciembre
   if (n === 12) { casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); return dies; }
-  if (n === 13) { casa(dl, [PEU, POGOS(n), ISO_AQ(n, 5)]); casa(dm, [PEU, ISO_AQ(n, 5)]); casa(dx, [PEU, POGOS(n), ISO_AQ(n, 5)]); posicions(n, dies); return dies; }
+  if (n === 13) { casa(dl, [PEU, POGOS(n), ISO_AQ(n, 5)]); casa(dm, [PEU, ISO_AQ(n, 5)]); casa(dx, [PEU, TEST_POGO, POGOS(n), ISO_AQ(n, 5)]); posicions(n, dies); return dies; }
   if (n === 14) { casa(dj, [PEU, ISO_AQ(n, 4)]); casa(dia("Sábado"), [PEU, ISO_AQ(n, 4)]); posicions(n, dies); return dies; }
   if (n < 15 || n > 38) return dies;
   const c = CARRERA[n], f = FASE[n] || "G", desc = f === "D", post = n === 33 || n === 37;
@@ -720,7 +722,7 @@ function extres(n, dies) {
   }
   if (n <= 30) {
     // Enero-abril: lunes, martes y miércoles (en descarga, lunes y miércoles); pogos lunes y miércoles
-    casa(dl, [PEU, POGOS(n), ISO_AQ(n, desc ? 3 : 5)]);
+    casa(dl, [PEU, ...(n === 18 || n === 26 ? [TEST_POGO] : []), POGOS(n), ISO_AQ(n, desc ? 3 : 5)]);
     if (!desc) casa(dm, [PEU, ISO_AQ(n, 5)]);
     casa(dx, [...(SAL_W(n) ? [SAL_TEC] : []), PEU, ...(CUESTA[n] || SAL_W(n) ? [] : [POGOS(n)]), ISO_AQ(n, desc ? 3 : 5)]);
   } else {
