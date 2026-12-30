@@ -746,20 +746,29 @@ function extres(n, dies) {
   posicions(n, dies);
   return dies;
 }
-// Sábado por la tarde: remo muy suave como descanso activo (del 16 de enero a junio, salvo fines de semana de carrera)
-const REMO_SAB = ["Por la tarde: remo muy suave", "30-40 min en zona 2: a ritmo de poder hablar o respirando solo por la nariz. Es descanso activo entre las dos pistas, no un entrenamiento: si acabas cansado, ha sido demasiado. Empuja primero con las piernas, luego la espalda y al final los brazos, sin redondear la zona lumbar. Si llegas cargado de la pista del viernes, 20 min o nada"];
-function remoDissabte(n, dies) {
-  if (n < 15 || n > 38 || CARRERA[n]) return dies;
-  const d = dies.find(x => x.nom === "Sábado");
-  if (!d || d.fmd || d.trans || d.carrera) return dies;
-  d.ex.push(REMO_SAB);
-  if (d.tema === "Descanso") d.tema = "Descanso activo";
-  if (d.nota) d.nota = d.nota.replace("descanso real. Como mucho, movilidad y un paseo.", "descanso real.").replace(/ ?El trail/, " Por la tarde, solo remo muy suave. El trail");
+// Remo muy suave en casa (del 11 de enero a junio): lunes, sábado y domingo por la tarde; el martes, el remo en zona 2 pasa a 40 min.
+// Nada el miércoles (pierna), el jueves ni el viernes (doble sesión), ni los martes de 4×4, ni los fines de semana de carrera.
+const REMO_TXT = "En zona 2: a ritmo de poder hablar o respirando solo por la nariz. Es descanso activo, no un entrenamiento: si acabas cansado, ha sido demasiado. Damper en 3-5. Empuja primero con las piernas, luego la espalda y al final los brazos, sin redondear la zona lumbar. Si las piernas o la espalda van cargadas, hoy nada";
+const REMO_CASA = ["Por la tarde, en casa: remo muy suave", "40 min. " + REMO_TXT];
+const REMO_SAB = ["Por la tarde, en casa: remo muy suave", "30-40 min. " + REMO_TXT + ". Si llegas cargado de la pista del viernes, 20 min o nada"];
+const REMO_DOM = ["Por la tarde, en casa: remo muy suave", "40 min, después de la pista, nunca antes. " + REMO_TXT];
+function remoSuau(n, dies) {
+  if (n < 15 || n > 38) return dies;
+  const c = CARRERA[n], dia = nom => { const d = dies.find(x => x.nom === nom); return d && !d.fmd && !d.trans && !d.carrera ? d : null; };
+  const dl = dia("Lunes"), dm = dia("Martes"), ds = dia("Sábado"), dd = dia("Domingo");
+  if (dl) dl.ex.push(REMO_CASA);
+  if (dm && !c && FASE[n] !== "T") dm.ex = dm.ex.map(e => e[0] === "Remo en zona 2" ? [e[0], "40 min, muy suave, por la mañana o por la tarde en casa. " + REMO_TXT, e[2]] : e);
+  if (!c && ds) {
+    ds.ex.push(REMO_SAB);
+    if (ds.tema === "Descanso") ds.tema = "Descanso activo";
+    if (ds.nota) ds.nota = ds.nota.replace("descanso real. Como mucho, movilidad y un paseo.", "descanso real.").replace(/ ?El trail/, " Por la tarde, solo remo muy suave. El trail");
+  }
+  if (!c && dd && !/Descanso/.test(dd.tema)) dd.ex.push(REMO_DOM);
   return dies;
 }
 function diesDe(n) {
   const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
-  return ambEscalf(ambMenjar(remoDissabte(n, extres(n, d)), n));
+  return ambEscalf(ambMenjar(remoSuau(n, extres(n, d)), n));
 }
 
 /* ---------- Calentamiento y aproximaciones ---------- */
@@ -1169,7 +1178,7 @@ function franges(d, files) {
   if (d.carrera || d.fmd || d.trans || /Descanso/.test(d.tema)) return files.map(() => null);
   const esPista = d.ex.some(e => e === ESCALF || e[0] === "Técnica") && !d.ex.some(e => e === PISTA_TARDA);
   if (d.tema === "Activación") return files.map(() => ["Pista" + (d.nom === "Viernes" ? " · 16:00" : ""), false]);
-  if (d.nom === "Domingo" && esPista) return files.map(() => ["Pista · 12:00", false]);
+  if (d.nom === "Domingo" && esPista) { let t = false; return files.map(([e]) => { if (/^Por la tarde/.test(e[0])) t = true; return t ? ["Tarde · en casa", true] : ["Pista · 12:00", false]; }); }
   let tarde = !d.calent && d.ex.includes(PISTA_TARDA) ? ["Tarde · pista a las 16:00", true] : null;
   return files.map(([e]) => {
     if (!tarde && e === PISTA_TARDA) tarde = ["Tarde · pista a las 16:00", true];
