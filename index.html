@@ -171,6 +171,7 @@
       <li>Nunca una sesión dura la víspera de una carrera. El día antes, descanso; dos días antes, activación corta.</li>
       <li>Fechas: 16 de mayo (FCA), 29 de mayo (FCA), 5 de junio (FCA, opcional), 13 de junio (Campionat de Catalunya) y 2-4 de julio (Campeonato de España). El plazo de marcas acaba el 20 de junio.</li>
       <li>Si ya tienes la mínima o la repesca, salta la carrera opcional del 5 de junio y entrena.</li>
+      <li>Salidas: en 2026, los controles de la FCA solo dejaban salir a los máster de pie o de tres apoyos, sin tacos. Por eso, de abril a principios de mayo hay salidas de tres apoyos los domingos. El Campionat de Catalunya Màster y el de España son con tacos. Confirma el reglamento de 2027 cuando salga.</li>
       <li>Campeonato en julio, con calor: agua con sal durante el día, gorra y sombra entre rondas, y el calentamiento algo más corto si hace mucho calor.</li>
       <li>Confirma en la circular de la RFEA de 2027 la mínima, la repesca y el día de tu 100 m, y ajusta la última semana para que la activación caiga dos días antes de tu serie.</li>
     </ul>
@@ -766,9 +767,22 @@ function remoSuau(n, dies) {
   if (!c && dd && !/Descanso/.test(dd.tema)) dd.ex.push(REMO_DOM);
   return dies;
 }
+// Salidas de tres apoyos los domingos de abril y principios de mayo: en 2026, los controles de la FCA no admitían tacos a los máster
+const TRES_TXT = "Para los controles de la FCA del 16 y el 29 de mayo y del 5 de junio: en 2026 no admitían tacos a los máster. Pies como en los tacos (el izquierdo delante); la mano derecha en el suelo, justo detrás de la línea, y el brazo izquierdo atrás; cadera un poco por encima de los hombros, peso sobre la mano y la pierna delantera. Al sonido, empuja el suelo lejos de ti y saca el brazo izquierdo adelante con fuerza. Antes de cada carrera, confirma en el reglamento de 2027 si los máster pueden usar tacos";
+function tresSuports(n, dies) {
+  const reps = { 27: "3×15 m al 90-95 %, 3 min", 28: "3×15 m al 90-95 %, 3 min", 29: "2×15 m al 90 %, 3 min, como parte del calentamiento del test", 30: "2×10 m al 90 %, 2 min", 31: "3×20 m al 95 %, 3 min" }[n];
+  const dd = dies.find(x => x.nom === "Domingo");
+  if (reps && dd && !dd.carrera) {
+    let i = dd.ex.findIndex(e => /^(Lanzados|Aceleraciones|Test)/.test(e[0]));
+    if (i < 0) i = dd.ex.findIndex(e => e[0] === "Vuelta a la calma");
+    if (i >= 0) dd.ex.splice(i, 0, ["Salidas de tres apoyos", reps + ". " + TRES_TXT]);
+  }
+  dies.forEach(d => { if (d.carrera && /Control FCA/.test(d.tema)) d.nota += " Si el control no admite tacos para máster, sal de tres apoyos, como lo has practicado en abril."; });
+  return dies;
+}
 function diesDe(n) {
   const d = n <= 4 ? diesOct(n - 1) : n <= 12 ? diesNov(n) : n === 13 ? dies13() : n === 14 ? dies14() : n <= 17 ? diesGen(n) : diesPrim(n);
-  return ambEscalf(ambMenjar(remoSuau(n, extres(n, d)), n));
+  return ambEscalf(ambMenjar(tresSuports(n, remoSuau(n, extres(n, d))), n));
 }
 
 /* ---------- Calentamiento y aproximaciones ---------- */
